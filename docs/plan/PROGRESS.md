@@ -28,14 +28,21 @@
 
 全部等使用者（技術端沒有待辦）：
 
-1. 建立 Tally 追思投稿表單，把網址交給 Sonnet（填入 `site.config.ts` 的 `MEMORY_FORM_URL`）。
+1. 照 `docs/plan/TALLY_SETUP.md` 建立 Tally 表單，把 `tally.so/r/…` 網址交給 Claude（填入 `site.config.ts` 的 `MEMORY_FORM_URL`）。
 2. 提供首頁照片：教授書房的書和杯子，或家屬／UF 授權的肖像。
-3. 填寫並寄出 `docs/plan/outreach/` 的信件（家屬、UF School Psychology Program）。
-4. 收到同意後：`PREVIEW` 改 false；在 GitHub 把 repo 設為 Template repository。
+3. 寄信：先寄請託信（`letter-forwarding-*.md`）附家屬信，依私下提供的聯絡清單順序（UF 學程主任 → 葬儀社 → 悼念文作者）。不搜尋家屬私人聯絡資料。
+4. 到 GitHub Branches 頁手動刪除 `prep/contacts` 分支（含公開機構電郵；本環境無法刪除遠端分支）。
+5. 收到同意後：`PREVIEW` 改 false；在 GitHub 把 repo 設為 Template repository。
 
 可選（不需使用者）：外部 AI 審閱（`docs/plan/EXTERNAL_REVIEW_BRIEF.md`）回來後，由 Opus 篩選採用。
 
 ## 紀錄
+
+### 2026-12-06 第二輪：聯絡管道與 Tally
+
+- 聯絡：Sonnet 整理公開機構管道（UF 學程主任、葬儀社、Jimerson、Fagan、APA Div 16、ISPA），附來源網址。Opus 決定：清單只私下交給使用者，不放公開 repo；請託信 `letter-forwarding-*.md` 合併。
+- Tally：`docs/plan/TALLY_SETUP.md`、按鈕連結（帶 `?lang=`，不嵌入第三方 script）、`scripts/import-memories.mjs`（只匯入同意公開且已核准；不寫電郵；去重）、追思牆與隱私說明。Opus 修正：回憶一律以純文字輸出，網址不變連結（已用惡意測試資料驗證）。
+
 
 ### 2026-12-06 Opus 協調一輪（5 個 Sonnet 子代理）
 
