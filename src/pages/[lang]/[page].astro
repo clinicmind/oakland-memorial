@@ -2,6 +2,7 @@
 import { getCollection, getEntry, render } from 'astro:content';
 import Page from '../../layouts/Page.astro';
 import SourceRefs from '../../components/SourceRefs.astro';
+import PlacesMap from '../../components/PlacesMap.astro';
 import { MEMORY_FORM_URL, site, type Lang } from '../../../site.config';
 import { ps } from '../../i18n/pages';
 import { url } from '../../i18n/url';
@@ -20,10 +21,12 @@ const { Content } = await render(entry);
 const facts = new Map((await getCollection('facts')).map((f) => [f.id, f.data]));
 const sources = (await getCollection('sources')).sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }));
 const timeline = (await getCollection('timeline')).sort((a, b) => a.data.year - b.data.year || (a.data.month ?? 0) - (b.data.month ?? 0));
+const mapCss = `${import.meta.env.BASE_URL}assets/fx-map/component.css`.replace(/\/{2,}/g, '/');
 const longform = ['macau', 'legacy', 'memories'].includes(slug);
 const kinds = [...new Set(timeline.map((x) => x.data.kind))];
 ---
 <Page lang={lang} title={entry.data.title} description={entry.data.description ?? ''} path={`${slug}/`}>
+  {slug === 'places' && <link slot="head" rel="stylesheet" href={mapCss} />}
   <div class="doc-block page-head">
     <div class="wrap">
       <div class="prose">
@@ -82,10 +85,11 @@ const kinds = [...new Set(timeline.map((x) => x.data.kind))];
   ) : (
     <div class="doc-block">
       <div class="wrap">
+        {slug === 'places' && <PlacesMap lang={lang} groups={entry.data.groups} facts={facts} />}
         <div class="prose">
-          {entry.data.groups.map((g) => (
+          {entry.data.groups.map((g, gi) => (
             <div class="fact-group">
-              <h2>{g.title}</h2>
+              <h2>{slug === 'places' && <span class="pm-no" aria-hidden="true">{gi + 1}</span>}{g.title}</h2>
               <ul class="fact-list">
                 {g.factIds.map((id) => {
                   const f = facts.get(id);

@@ -1,0 +1,69 @@
+{
+  "note": "City-level coordinates only. Each marker is backed by status V facts in src/content/data/facts.yaml; the page checks this at build time. 'chip' is where the numbered chip sits (lat, lon in degrees, so leader lines stay readable at small widths); 'side' is the side of the chip the text label sits on.",
+  "projection": "equirectangular",
+  "crop": { "lonMin": -125, "lonMax": 140, "latMax": 60, "latMin": -35 },
+  "land": {
+    "source": "Natural Earth 110m land (public domain)",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_land.geojson",
+    "bake": "scripts/bake-world-land.mjs"
+  },
+  "markers": [
+    {
+      "factIds": ["F2"], "label": { "en": "Kenosha", "zh-hant": "Kenosha" },
+      "lat": 42.58222222, "lon": -87.84555556, "place": "Kenosha, Wisconsin",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Kenosha,_Wisconsin",
+      "apiUrl": "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&titles=Kenosha%2C_Wisconsin&format=json",
+      "chip": { "lat": 54, "lon": -102 }, "side": "l"
+    },
+    {
+      "factIds": ["F5"], "label": { "en": "Indiana", "zh-hant": "Indiana 州" },
+      "lat": 39.1667, "lon": -86.5347, "place": "Bloomington, Indiana",
+      "note": "F5 names Indiana University without a campus. The pin sits at Bloomington (Wikipedia coordinates), the city of the university's main campus; the user should confirm.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bloomington,_Indiana",
+      "apiUrl": "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&titles=Bloomington%2C_Indiana&format=json",
+      "chip": { "lat": 54, "lon": -76 }, "side": "r"
+    },
+    {
+      "factIds": ["F7", "F6"], "label": { "en": "Austin", "zh-hant": "Austin" },
+      "lat": 30.26722222, "lon": -97.74305556, "place": "Austin, Texas",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Austin,_Texas",
+      "apiUrl": "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&titles=Austin%2C_Texas&format=json",
+      "chip": { "lat": 20, "lon": -114 }, "side": "r"
+    },
+    {
+      "factIds": ["F8"], "label": { "en": "Gainesville", "zh-hant": "Gainesville" },
+      "lat": 29.65194444, "lon": -82.325, "place": "Gainesville, Florida",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Gainesville,_Florida",
+      "apiUrl": "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&titles=Gainesville%2C_Florida&format=json",
+      "chip": { "lat": 26, "lon": -62 }, "side": "r"
+    },
+    {
+      "factIds": ["F13"], "label": { "en": "Brasilia", "zh-hant": "Brasilia" },
+      "lat": -15.79388889, "lon": -47.88277778, "place": "Brasília",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bras%C3%ADlia",
+      "apiUrl": "https://en.wikipedia.org/api/rest_v1/page/summary/Bras%C3%ADlia",
+      "chip": { "lat": -24, "lon": -36 }, "side": "r"
+    },
+    {
+      "factIds": ["F14"], "label": { "en": "Hong Kong", "zh-hant": "香港" },
+      "lat": 22.3, "lon": 114.2, "place": "Hong Kong",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hong_Kong",
+      "apiUrl": "https://en.wikipedia.org/api/rest_v1/page/summary/Hong_Kong",
+      "chip": { "lat": 38, "lon": 130 }, "side": "l"
+    },
+    {
+      "factIds": ["F15"], "label": { "en": "San Jose", "zh-hant": "San Jose" },
+      "lat": 9.9325, "lon": -84.08, "place": "San José, Costa Rica",
+      "sourceUrl": "https://en.wikipedia.org/wiki/San_Jos%C3%A9,_Costa_Rica",
+      "apiUrl": "https://en.wikipedia.org/api/rest_v1/page/summary/San_Jos%C3%A9,_Costa_Rica",
+      "chip": { "lat": -2, "lon": -102 }, "side": "l"
+    },
+    {
+      "factIds": ["F16"], "label": { "en": "Macau", "zh-hant": "澳門" },
+      "lat": 22.19, "lon": 113.54, "place": "Macau",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Macau",
+      "apiUrl": "https://en.wikipedia.org/api/rest_v1/page/summary/Macau",
+      "chip": { "lat": 8, "lon": 122 }, "side": "l"
+    }
+  ]
+}

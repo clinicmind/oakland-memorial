@@ -1,0 +1,56 @@
+---
+// 足跡頁的靜態世界地圖。框架、陸海、標籤沿用 kit 的 fx-map（public/assets/fx-map/component.css）。
+// fx-map 本身是街道圖，不能畫世界；這裡改用烘好的 Natural Earth 陸地 path（scripts/bake-world-land.mjs）。
+// 不動、不用 JS。每個標記必須對應狀態 V 的事實，否則建置失敗。
+import map from '../i18n/places-map.json';
+import land from '../i18n/world-land.json';
+import type { Lang } from '../../site.config';
+import '../styles/places-map.css';
+
+interface Props {
+  lang: Lang;
+  groups: { title: string; factIds: string[] }[];
+  facts: Map<string, { status: string }>;
+}
+const { lang, groups, facts } = Astro.props;
+const { lonMin, lonMax, latMax, latMin } = map.crop;
+const U = land.unit;
+const X = (lon: number) => (lon - lonMin) * U;
+const Y = (lat: number) => (latMax - lat) * U;
+const pctX = (lon: number) => `${(((lon - lonMin) / (lonMax - lonMin)) * 100).toFixed(2)}%`;
+const pctY = (lat: number) => `${(((latMax - lat) / (latMax - latMin)) * 100).toFixed(2)}%`;
+
+// 標記依頁面群組順序編號，和下方清單的編號一致。
+const items = groups.map((g, i) => {
+  const m = map.markers.find((x) => x.factIds.join() === g.factIds.join());
+  if (!m) throw new Error(`places map: no marker for group "${g.title}"`);
+  for (const id of m.factIds) {
+    const f = facts.get(id);
+    if (!f || f.status !== 'V') throw new Error(`places map: ${id} is not status V`);
+  }
+  return { n: i + 1, m, label: m.label[lang] };
+});
+const names = items.map((x) => x.label).join(lang === 'en' ? ', ' : '、');
+const aria = lang === 'en'
+  ? `World map marking ${items.length} places: ${names}. The list below gives the same information.`
+  : `世界地圖，標出 ${items.length} 個地方：${names}。下方清單有相同的資訊。`;
+---
+<div class="cx-map pm">
+  <div class="cx-map__ground pm__ground" role="img" aria-label={aria}>
+    <svg class="pm__svg" viewBox={`0 0 ${land.width} ${land.height}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path class="pm__land" d={land.d} />
+      {items.map(({ m }) => (
+        <line class="pm__lead" x1={X(m.lon)} y1={Y(m.lat)} x2={X(m.chip.lon)} y2={Y(m.chip.lat)} vector-effect="non-scaling-stroke" />
+      ))}
+    </svg>
+    {items.map(({ n, m, label }) => (
+      <>
+        <span class="pm__pt" style={`left:${pctX(m.lon)};top:${pctY(m.lat)}`} aria-hidden="true"></span>
+        <span class="cx-map__pin pm__chip" data-side={m.side} style={`left:${pctX(m.chip.lon)};top:${pctY(m.chip.lat)}`} aria-hidden="true">
+          <span class="cx-map__dot">{n}</span>
+          <span class="cx-map__tag">{label}</span>
+        </span>
+      </>
+    ))}
+  </div>
+</div>
