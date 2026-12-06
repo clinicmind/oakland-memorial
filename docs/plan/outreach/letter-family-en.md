@@ -6,7 +6,7 @@
 
 Dear [Name],
 
-My name is [Your name]. I am a clinical psychologist in Macau. In 2011 I completed the Master of Clinical Psychology at the University of Macau. Professor Oakland taught our Cognitive Assessment course as a visiting professor. He treated every student with sincerity and respect. His example shaped my career, and I remain very grateful to him.
+My name is [Your name]. I am a clinical psychologist. In 2011 I was a student in the Master of Clinical Psychology program at the University of Macau. Professor Oakland taught our Cognitive Assessment course as a visiting professor. He treated every student with sincerity and respect. His example shaped my career, and I remain very grateful to him.
 
 I am writing with care and respect. I have built a small, non-commercial website in English and Traditional Chinese. It honors his life and work. It also has a learning section that explains his work for students and young psychologists. It carries no advertising and sells nothing.
 
