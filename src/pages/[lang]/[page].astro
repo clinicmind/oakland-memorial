@@ -3,9 +3,9 @@ import { getCollection, getEntry, render } from 'astro:content';
 import Page from '../../layouts/Page.astro';
 import SourceRefs from '../../components/SourceRefs.astro';
 import PlacesMap from '../../components/PlacesMap.astro';
-import { MEMORY_FORM_URL, site, type Lang } from '../../../site.config';
+import { site, type Lang } from '../../../site.config';
 import { ps } from '../../i18n/pages';
-import { url } from '../../i18n/url';
+import { url, memoryFormHref } from '../../i18n/url';
 
 // life、honors、places、sources：由 src/content/pages/<lang>/<slug>.md 產生。
 export function getStaticPaths() {
@@ -23,6 +23,23 @@ const sources = (await getCollection('sources')).sort((a, b) => a.id.localeCompa
 const timeline = (await getCollection('timeline')).sort((a, b) => a.data.year - b.data.year || (a.data.month ?? 0) - (b.data.month ?? 0));
 const mapCss = `${import.meta.env.BASE_URL}assets/fx-map/component.css`.replace(/\/{2,}/g, '/');
 const longform = ['macau', 'legacy', 'memories'].includes(slug);
+const other: Lang = lang === 'en' ? 'zh-hant' : 'en';
+const formHref = memoryFormHref(lang);
+const relLabel = {
+  student: { en: 'Student', 'zh-hant': '學生' },
+  colleague: { en: 'Colleague', 'zh-hant': '同事' },
+  friend: { en: 'Friend', 'zh-hant': '朋友' },
+  family: { en: 'Family', 'zh-hant': '家屬' },
+  other: { en: 'Other', 'zh-hant': '其他' },
+} as const;
+// 追思牆：只顯示同語言、已同意公開的回憶，新的在前。
+const allMemories = slug === 'memories' ? (await getCollection('memories')).filter((m) => m.data.consentToPublish === true) : [];
+const langOf = (m: (typeof allMemories)[number]) => m.data.lang ?? m.id.split('/')[0];
+const memories = allMemories
+  .filter((m) => langOf(m) === lang)
+  .sort((a, b) => (b.data.date ?? '').localeCompare(a.data.date ?? '') || b.id.localeCompare(a.id));
+const memoryBodies = await Promise.all(memories.map(async (m) => ({ m, Body: (await render(m)).Content })));
+const otherCount = allMemories.filter((m) => langOf(m) === other).length;
 const kinds = [...new Set(timeline.map((x) => x.data.kind))];
 ---
 <Page lang={lang} title={entry.data.title} description={entry.data.description ?? ''} path={`${slug}/`}>
@@ -51,11 +68,40 @@ const kinds = [...new Set(timeline.map((x) => x.data.kind))];
             </div>
           )}
           {slug === 'memories' && (
-            <p style="margin-top:32px">
-              {MEMORY_FORM_URL
-                ? <a class="btn btn--primary" href={MEMORY_FORM_URL} rel="noopener" target="_blank">{lang === 'en' ? 'Share a memory' : '分享回憶'}</a>
-                : <span class="t-small">{lang === 'en' ? 'The sharing form opens soon.' : '投稿表單即將開放。'}</span>}
-            </p>
+            <>
+              <p style="margin-top:32px">
+                {formHref
+                  ? <a class="btn btn--primary" href={formHref} rel="noopener" target="_blank">{lang === 'en' ? 'Share a memory' : '分享回憶'}</a>
+                  : <span class="t-small">{lang === 'en' ? 'The sharing form opens soon.' : '投稿表單即將開放。'}</span>}
+              </p>
+              <section class="mem-wall" aria-labelledby="mem-h">
+                <h2 id="mem-h">{lang === 'en' ? 'Memories' : '回憶'}</h2>
+                {otherCount > 0 && (
+                  <p class="t-small mem-other">
+                    {lang === 'en' ? 'Some memories are written in Chinese. ' : '有些回憶以英文寫成。'}
+                    <a class="link" href={url(other, 'memories/')} lang={other === 'en' ? 'en' : 'zh-Hant'}>{lang === 'en' ? '閱讀中文頁' : 'Read the English page'}</a>
+                  </p>
+                )}
+                {memoryBodies.length === 0 ? (
+                  <p class="mem-empty">{lang === 'en'
+                    ? 'No memories yet. You can be the first: use the Share a memory button above.'
+                    : '目前還沒有回憶。你可以是第一位：請按上方的「分享回憶」。'}</p>
+                ) : (
+                  <ol class="mem-list">
+                    {memoryBodies.map(({ m, Body }) => (
+                      <li class="mem">
+                        <div class="mem__text"><Body /></div>
+                        <p class="mem__by">
+                          <span class="mem__name">{m.data.title}</span>
+                          {m.data.relationship && <span> · {relLabel[m.data.relationship][lang]}</span>}
+                          {m.data.context && <span> · {m.data.context}</span>}
+                        </p>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+              </section>
+            </>
           )}
         </div>
       </div>

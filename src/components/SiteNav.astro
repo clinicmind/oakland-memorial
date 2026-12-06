@@ -1,13 +1,13 @@
 ---
 import { copy } from '../i18n/home';
-import { HTML_LANG, MEMORY_FORM_URL, site, type Lang } from '../../site.config';
-import { url } from '../i18n/url';
+import { HTML_LANG, site, type Lang } from '../../site.config';
+import { url, shareHref } from '../i18n/url';
 interface Props { lang: Lang; home?: boolean; path?: string }
 const { lang, home = false, path = '' } = Astro.props;
 const c = copy[lang];
 const other: Lang = lang === 'en' ? 'zh-hant' : 'en';
 const at = (id: string) => (id === 'work' ? url(lang, 'works/') : id === 'life' ? url(lang, 'life/') : home ? `#${id}` : `${url(lang)}#${id}`);
-const share = MEMORY_FORM_URL ?? url(lang, 'memories/');
+const share = shareHref(lang);
 const top = home ? '#top' : url(lang);
 const items = [['life', c.nav.life], ['work', c.nav.work], ['learn', c.nav.learn], ['memories', c.nav.memories]] as const;
 ---

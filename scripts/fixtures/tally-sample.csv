@@ -1,0 +1,11 @@
+Submission ID,Respondent ID,Submitted at,Name to display / 顯示姓名,Relationship / 與他的關係,Where and when you knew him / 在何時何地認識他,Your memory / 你的回憶,Language of your memory / 回憶語言,Contact email / 聯絡信箱,Publish my memory on the site after review / 同意審核後公開我的回憶,May be lightly edited for length and spelling / 同意略作編修,lang,approved
+s1,r1,2026-12-01 09:10:00,Jane Example,Student / 學生,"University, 2011","He asked us to look at the child first, and the score second.
+
+I still do this, ten years on.",English (en),jane@example.com,true,true,en,yes
+s2,r2,2026-12-02 11:00:00,王小明,Colleague / 同事,澳門 2010,"他上課很安靜，但每個問題都會認真回答。",中文 (zh-Hant),wang@example.com,true,false,zh-Hant,TRUE
+s3,r3,2026-12-03 08:30:00,,Friend / 朋友,,"An anonymous note with <script>alert(1)</script> and [a link](http://spam.example) and a # heading.",English (en),anon@example.com,true,false,en,yes
+s4,r4,2026-12-04 08:30:00,Not Approved,Other / 其他,,This one has consent but the owner did not approve it.,English (en),na@example.com,true,false,en,
+s5,r5,2026-12-04 09:30:00,No Consent,Family / 家屬,,This one was approved but the contributor did not consent.,English (en),nc@example.com,false,false,en,yes
+s6,r6,2026-12-05 10:00:00,Jane Example,Student / 學生,,"He asked us to look at the child first, and the score second.
+
+I still do this, ten years on.",English (en),jane@example.com,true,true,en,yes

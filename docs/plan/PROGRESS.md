@@ -172,3 +172,10 @@
 - Lighthouse（手機模擬，`astro preview`）。前：en 78／100／100／66，zh 79／100／100／66（Perf／A11y／BP／SEO）。後：en 85／100／100／66，zh 92／100／100／66。LCP en 5.6 s 到 4.1 s，zh 5.3 s 到 3.2 s。SEO 66 是 `noindex` 所致，公開後回升。
 - 還沒到 90（en 85）：剩下的瓶頸是頁面載入的非 hero 照片（kit 的 `system.js` 會把 lazy 圖片改 eager）與 `_page_.css` 內 Noto Sans TC 的 @font-face 規則（約 108 KB）。要再降需改 kit 或換真照片時壓小。
 - `npm run check`、`npm run build`、`npm run check:links`（44 頁）、`scripts/e2e.cjs` 通過。
+
+### 2026-12-06 追思投稿（Tally）準備
+
+- 新增 `docs/plan/TALLY_SETUP.md`（建表單、設定、審核流程）。`MEMORY_FORM_URL` 仍為 `null`，站主貼網址即可。
+- 按鈕連結改由 `src/i18n/url.ts` 的 `shareHref`／`memoryFormHref` 產生：有網址時帶 `?lang=zh-Hant` 或 `?lang=en`，純連結；`null` 時維持原行為。
+- `scripts/import-memories.mjs`：讀 Tally CSV，只收同意公開且 `approved` = yes 的列，不寫信箱，雜湊去重。測試 `scripts/import-memories.test.mjs`。
+- 追思牆在 `memories` 頁，只顯示同語言回憶，另一語言有回憶時顯示連結。`check-content` 不再要求 memories 雙語對等。

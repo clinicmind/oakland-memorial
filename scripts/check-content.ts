@@ -72,6 +72,8 @@ export function checkContent(root: string, forbiddenNames: string[]): Problem[] 
       for (const s of fm.sourceIds ?? [])
         if (!sourceIds.has(s)) problems.push(`[來源] ${coll}/${r.join('/')}: sourceId ${s} 不存在`);
     }
+    // 追思牆的回憶只以原文語言出現，不要求雙語對等。
+    if (coll !== 'memories')
     for (const [slug, langs] of rel)
       for (const l of LANGS)
         if (!langs.has(l)) problems.push(`[雙語] ${coll}/${slug}: 缺少 ${l} 版本`);
