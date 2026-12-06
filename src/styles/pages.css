@@ -28,3 +28,14 @@
 .work-list { list-style: none; margin: 0; padding: 0; }
 .work-list li { padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
 .work-list .wmeta { display: block; color: var(--muted); font-size: var(--t-small); }
+.dl-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); margin: 0 0 var(--s-4); }
+.dl-row[hidden] { display: none; }
+.dl-btn, .copy-apa { font: 500 var(--t-small, 14px) var(--font-text); color: var(--ink); background: var(--bg); border: 1px solid var(--line-strong); border-radius: 999px; padding: 4px 12px; min-height: 32px; cursor: pointer; }
+.copy-apa { margin-top: var(--s-2); }
+.copy-apa[hidden] { display: none; }
+.dl-btn:hover, .copy-apa:hover { border-color: var(--ink); }
+.dl-btn:focus-visible, .copy-apa:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.cite-this { margin: var(--s-6, 40px) 0 var(--s-4); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+.unit .prose .cite-this h2 { font: 500 var(--t-small, 14px) var(--font-text); margin: 0 0 var(--s-2); color: var(--muted); }
+.cite-this p { font-size: var(--t-small, 14px); color: var(--muted); margin: 0; overflow-wrap: anywhere; }

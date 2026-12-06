@@ -18,6 +18,13 @@ export const site = {
     'zh-hant': 'Thomas D. Oakland 教授紀念網站',
     en: 'In Memoriam: Thomas D. Oakland',
   },
+  // 「如何引用本頁」用（APA 7 網頁格式）。作者是網站經營者，年份是網站發布年。
+  cite: {
+    author: '臨床心語 (ClinicMind)',
+    year: 2026,
+    origin: 'https://clinicmind.github.io',
+    heading: { 'zh-hant': '如何引用本頁', en: 'How to cite this page' },
+  },
   // 教授沒有中文名字。內容不可出現的中文譯名樣式（供 check-content 使用）。
   forbiddenNames: ['奧克蘭', '歐克蘭', '奥克兰', '欧克兰', '奧克蘭德'],
 } as const;
