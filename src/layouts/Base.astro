@@ -48,6 +48,7 @@ const zh = lang === 'zh-hant';
     <link rel="stylesheet" href={a('icons/icon.css')} />
     <link rel="stylesheet" href={a('ui/base.css')} />
     <link rel="stylesheet" href={a('diagrams/diagram.css')} />
+    <slot name="head" />
     <style is:inline set:html={`:root {
   --p-bg: #f7f9fa; --p-surface: #ecf0f2; --p-ink: #1f3038; --p-muted: #5d6b72;
   --p-accent: #0d7480; --p-accent-ink: #ffffff; --p-action: #0d7480; --p-action-ink: #ffffff;

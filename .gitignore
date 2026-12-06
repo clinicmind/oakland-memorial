@@ -9,3 +9,4 @@ dist/
 shots/
 .taste-skill/chrome-*
 shots/
+!docs/plan/shots/

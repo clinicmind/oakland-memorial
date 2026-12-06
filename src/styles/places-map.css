@@ -1,0 +1,39 @@
+/* 足跡頁世界地圖。疊在 kit 的 fx-map（public/assets/fx-map/component.css）之上。
+   只用站上既有 token（--bg、--ink、--accent）和它們的混色，不加新顏色，沒有動畫。 */
+.pm {
+  --cx-line: var(--line);
+  --cx-shadow: 0 2px 10px -4px color-mix(in oklab, var(--ink) 35%, transparent);
+  --map-land: color-mix(in oklab, var(--ink) 16%, var(--bg));
+  --map-sea: color-mix(in oklab, var(--accent) 7%, var(--bg));
+  margin: 0 0 var(--s-7, 48px);
+}
+.pm__ground { height: auto; aspect-ratio: 1060 / 380; background: var(--map-sea); }
+.pm__svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pm__land { fill: var(--map-land); }
+.pm__lead { stroke: color-mix(in oklab, var(--ink) 55%, var(--bg)); stroke-width: 1px; }
+
+/* 真實位置：小點。編號圓章：用 kit 的 pin 圓點，改成帶數字。 */
+.pm__pt {
+  position: absolute; z-index: 1; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 99px;
+  background: var(--ink); border: 1.5px solid var(--bg);
+}
+.pm__chip { z-index: 2; }
+.pm__chip .cx-map__dot {
+  left: -11px; top: -11px; width: 22px; height: 22px; box-sizing: border-box; display: grid; place-items: center;
+  border-width: 2px; font: 600 11px/1 var(--font-text); color: var(--accent-ink, #fff);
+}
+.pm__chip .cx-map__tag { left: 20px; top: -13px; height: 26px; font-size: 14px; font-weight: 500; }
+.pm__chip[data-side="l"] .cx-map__tag { left: auto; right: 20px; }
+
+/* 窄版：標籤收起，圓章的編號對應下方清單的編號 */
+@container (max-width: 639px) {
+  .pm__ground { aspect-ratio: 1060 / 440; }
+  .pm__chip .cx-map__tag { display: none; }
+  .pm__chip .cx-map__dot { left: -10px; top: -10px; width: 20px; height: 20px; font-size: 10.5px; }
+}
+
+/* 清單標題前的編號：和地圖圓章同形 */
+.pm-no {
+  display: inline-grid; place-items: center; width: 1.3em; height: 1.3em; margin-right: .5em; border-radius: 99px; vertical-align: .08em;
+  background: var(--accent); color: var(--accent-ink, #fff); font: 600 .55em/1 var(--font-text);
+}
