@@ -2,10 +2,10 @@
 import { getCollection } from 'astro:content';
 import Page from '../../../layouts/Page.astro';
 import { url } from '../../../i18n/url';
-import type { Lang } from '../../../../site.config';
+import { site, type Lang } from '../../../../site.config';
 export function getStaticPaths() { return (['zh-hant', 'en'] as const).map((lang) => ({ params: { lang } })); }
 const lang = Astro.params.lang as Lang;
-const t = { en: { title: 'Learning units', lead: 'Five units, each built on a work Thomas D. Oakland co-authored or edited. For education only.', empty: 'The units are being prepared.' }, 'zh-hant': { title: '學習單元', lead: '五個單元，每個都以 Thomas D. Oakland 合著或主編的一項作品為基礎。僅供教育用途。', empty: '單元準備中。' } }[lang];
+const t = { en: { title: 'Learning units', lead: 'Five units, each built on a work ' + site.person.name + ' co-authored or edited. For education only.', empty: 'The units are being prepared.' }, 'zh-hant': { title: '學習單元', lead: '五個單元，每個都以 ' + site.person.name + ' 合著或主編的一項作品為基礎。僅供教育用途。', empty: '單元準備中。' } }[lang];
 const order = ['adaptive-behavior', 'temperament-styles', 'test-adaptation', 'international-school-psychology', 'professional-ethics'];
 const units = (await getCollection('learn')).filter((e) => e.id.startsWith(`${lang}/`)).sort((a, b) => order.indexOf(a.id.split('/')[1]) - order.indexOf(b.id.split('/')[1]));
 ---

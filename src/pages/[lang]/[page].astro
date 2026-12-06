@@ -91,7 +91,7 @@ const kinds = [...new Set(timeline.map((x) => x.data.kind))];
                   const f = facts.get(id);
                   if (!f) throw new Error(`Unknown fact ${id}`);
                   return <li>{f.claim[lang]}<SourceRefs ids={f.sourceIds} lang={lang} />
-                    {id === 'F29' && <> <a class="link" href="https://education.ufl.edu/news/2015/03/09/coe-responds-to-tragic-death-of-professor-emeritus-thomas-oakland/" rel="noopener" target="_blank" lang="en">{t.deathLink}</a></>}</li>;
+                    {site.deathNotice && id === site.deathNotice.factId && <> <a class="link" href={site.deathNotice.url} rel="noopener" target="_blank" lang="en">{site.deathNotice.label[lang]}</a></>}</li>;
                 })}
               </ul>
             </div>
