@@ -38,7 +38,9 @@ const langOf = (m: (typeof allMemories)[number]) => m.data.lang ?? m.id.split('/
 const memories = allMemories
   .filter((m) => langOf(m) === lang)
   .sort((a, b) => (b.data.date ?? '').localeCompare(a.data.date ?? '') || b.id.localeCompare(a.id));
-const memoryBodies = await Promise.all(memories.map(async (m) => ({ m, Body: (await render(m)).Content })));
+// 追思內容一律當純文字輸出（不轉 Markdown、不自動變連結），避免投稿中的網址或標記被渲染。
+const memPlain = (b: string) => b.replace(/\\([\\`*_\[\]<>#|~+\-.)])/g, '$1').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+const memoryBodies = memories.map((m) => ({ m, paras: memPlain(m.body ?? '').split(/\n{2,}/).map((x) => x.trim()).filter(Boolean) }));
 const otherCount = allMemories.filter((m) => langOf(m) === other).length;
 const kinds = [...new Set(timeline.map((x) => x.data.kind))];
 ---
@@ -88,9 +90,9 @@ const kinds = [...new Set(timeline.map((x) => x.data.kind))];
                     : '目前還沒有回憶。你可以是第一位：請按上方的「分享回憶」。'}</p>
                 ) : (
                   <ol class="mem-list">
-                    {memoryBodies.map(({ m, Body }) => (
+                    {memoryBodies.map(({ m, paras }) => (
                       <li class="mem">
-                        <div class="mem__text"><Body /></div>
+                        <div class="mem__text" style="white-space: pre-line">{paras.map((x) => <p>{x}</p>)}</div>
                         <p class="mem__by">
                           <span class="mem__name">{m.data.title}</span>
                           {m.data.relationship && <span> · {relLabel[m.data.relationship][lang]}</span>}
