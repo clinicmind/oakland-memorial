@@ -39,3 +39,14 @@
 .cite-this { margin: var(--s-6, 40px) 0 var(--s-4); padding-top: var(--s-4); border-top: 1px solid var(--line); }
 .unit .prose .cite-this h2 { font: 500 var(--t-small, 14px) var(--font-text); margin: 0 0 var(--s-2); color: var(--muted); }
 .cite-this p { font-size: var(--t-small, 14px); color: var(--muted); margin: 0; overflow-wrap: anywhere; }
+
+/* 追思牆：安靜的清單，沿用既有 token，沒有新顏色與字型 */
+.mem-wall { margin-top: var(--s-7, 48px); }
+.mem-other { color: var(--muted); }
+.mem-empty { color: var(--muted); }
+.mem-list { list-style: none; margin: 0; padding: 0; }
+.mem { padding: var(--s-5, 24px) 0; border-top: 1px solid var(--line); }
+.mem:last-child { border-bottom: 1px solid var(--line); }
+.mem__text p { margin: 0 0 var(--s-3, 12px); }
+.mem__by { margin: 0; font-size: var(--t-small, 14px); color: var(--muted); }
+.mem__name { color: var(--ink); font-weight: 500; }

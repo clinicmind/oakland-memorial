@@ -12,3 +12,7 @@ Students, colleagues and friends can send a few lines about him: what he taught 
 4. We read every memory before it goes up. We do not publish anything without that tick.
 
 Please do not name other people unless they have agreed. Please do not include details of his death.
+
+## Privacy
+
+We read every memory before it goes up. We never publish your email address. It is used only if we need to ask you a question. To remove a memory later, send the form again, write "Please remove" and give your name and the first words of the memory. We will take it down.

@@ -86,6 +86,13 @@ export const collections = {
   glossary: defineCollection({ loader: md('src/content/glossary'), schema: longform() }),
   memories: defineCollection({
     loader: md('src/content/memories'),
-    schema: longform().extend({ consentToPublish: z.boolean().optional() }),
+    schema: longform().extend({
+      consentToPublish: z.boolean().optional(),
+      lang: z.enum(['zh-hant', 'en']).optional(),
+      relationship: z.enum(['student', 'colleague', 'friend', 'family', 'other']).optional(),
+      context: z.string().optional(),
+      date: z.string().optional(),
+      hash: z.string().optional(),
+    }),
   }),
 };
