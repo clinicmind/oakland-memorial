@@ -10,37 +10,42 @@
 | M0 | 環境準備（P1–P4、Q9–Q13） | ✅ 完成（P4、Q13 延後） | 使用者 | 2026-11-20 |
 | M1 | 事實查證 | ✅ 完成（有限制） | Sonnet | 2026-11-20 |
 | M2 | 著作目錄 | ✅ 完成（有限制） | Sonnet | 2026-11-20 |
-| M3 | 專案骨架＋檢查腳本 | 🔄 程式完成；待 P4 與 CI 實跑 | Sonnet | |
+| M3 | 專案骨架＋檢查腳本 | ✅ 完成（CI 與部署皆成功） | Sonnet | 2026-12-06 |
 | M4 | 設計系統 v2（taste-skill）＋首頁 | ✅ 完成（gate PASS：英文、中文） | Sonnet | 2026-11-20 |
 | M5 | 首頁＋生平區 | ✅ 完成（有限制：足跡用清單，沒有 SVG 地圖） | Sonnet | 2026-11-20 |
 | M6 | 學術貢獻區 | ✅ 完成（測驗 2 套） | Sonnet | 2026-11-20 |
 | M7 | 學習中心 | ✅ 完成（內容 Opus；版面與整合 Sonnet） | Opus 內容／Sonnet 頁面 | 2026-11-23 |
-| M8 | 澳門歲月、傳承、追思牆 | 🔄 頁面完成；待 Tally 網址與真照片 | Sonnet＋使用者 | |
-| M9 | 翻譯審校 | 🔄 已合併 27 項修正＋Opus 決定；1 項待使用者（訪問學者／訪問教授）；learn 與 glossary 待複審 | Opus | |
-| M10 | 上線前檢查、預覽部署 | 🔄 大部分完成；剩 sitemap 於公開時啟用 robots、Lighthouse 首頁效能 | Sonnet | |
-| M11 | 聯絡家屬提醒、公開、模板化 | ⬜ | Sonnet＋使用者 | |
+| M8 | 澳門歲月、傳承、追思牆 | 🔄 頁面完成；等使用者：Tally 網址、真照片 | Sonnet＋使用者 | |
+| M9 | 翻譯審校 | ✅ 完成（27 項修正、Opus 決定、learn／glossary 已審；「訪問教授」已統一） | Opus／Sonnet | 2026-11-24 |
+| M10 | 上線前檢查、預覽部署 | ✅ 完成（預覽開關、404、分享圖、效能 zh 92／en 85、連結 44 頁無斷鏈） | Sonnet | 2026-12-06 |
+| M11 | 聯絡家屬、公開、模板化 | 🔄 信件草稿與模板指南完成；等使用者寄信與回覆 | Sonnet＋使用者 | |
 
-進度：8/12 ▓▓▓▓▓▓▓▓░░░░ 67%（M0–M7）
+進度：10/12 ▓▓▓▓▓▓▓▓▓▓░░ 83%（M0–M7、M9、M10）
 
-預計：約 11–13 個工作 session；使用者及時回覆時約 1.5–2 週完成預覽版。
+預計：技術工作已完成。剩下的步驟都等使用者：投稿表單、真照片、寄信給家屬或 UF、同意公開。
 
 ## 下一個任務
 
-1. **M9**：1 項待使用者決定（訪問學者／訪問教授，見 `M9-translation-review.md`）；learn 與 glossary 的中英複審由 Opus 做。
-2. **M8**：Tally 網址與真照片（見下）。
-3. **M10 收尾**：公開時啟用 sitemap 的 robots 行、重測 Lighthouse（換真照片後）。
-4. **M11**：提醒使用者聯絡家屬或 UF；使用者同意後把 `PREVIEW` 改 false、設 Template repository、更新 README。
+全部等使用者（技術端沒有待辦）：
 
-## 待使用者回答
+1. 建立 Tally 追思投稿表單，把網址交給 Sonnet（填入 `site.config.ts` 的 `MEMORY_FORM_URL`）。
+2. 提供首頁照片：教授書房的書和杯子，或家屬／UF 授權的肖像。
+3. 填寫並寄出 `docs/plan/outreach/` 的信件（家屬、UF School Psychology Program）。
+4. 收到同意後：`PREVIEW` 改 false；在 GitHub 把 repo 設為 Template repository。
 
-- **Tally 表單網址**：使用者建立表單後給我，我填入 `site.config.ts` 的 `MEMORY_FORM_URL`。欄位設計：姓名（可匿名）、與教授的關係（學生／同事／朋友）、留言、「同意公開」勾選（必填）。在此之前，按鈕連到 `/[lang]/memories/` 說明頁，頁面寫「投稿表單即將開放」。
-- 替代照片換成真照片：hero（書和杯子，或有授權的肖像）、其他。
-
-- Q13 `MACAU_STORY.md` 草稿是否同意（M8 前）
-- P4 Repo Settings → Pages → Source 選 GitHub Actions（M3 部署前）
-- 照片（M8 前）
+可選（不需使用者）：外部 AI 審閱（`docs/plan/EXTERNAL_REVIEW_BRIEF.md`）回來後，由 Opus 篩選採用。
 
 ## 紀錄
+
+### 2026-12-06 Opus 協調一輪（5 個 Sonnet 子代理）
+
+- M11 信件草稿：`docs/plan/outreach/`（家屬中英、UF 英文＋中文參考譯本、寄出說明）。Opus 修正：刪除未查證的「2011 年完成碩士」與執業地點。
+- 模板化：個人資料移到 `site.config.ts`、`site.deploy.mjs`；新增 `docs/TEMPLATE_GUIDE.md`、`scripts/new-memorial-checklist.mjs`。改動前後 dist 完全相同。
+- 足跡頁：靜態世界地圖（Natural Earth，公有領域），8 個標記全部對應 V 事實；座標來源記在 `src/i18n/places-map.json`。Indiana 標在 Bloomington，標籤只寫 Indiana。
+- 引用：著作 BibTeX／RIS 下載（235 筆，已驗證）、複製 APA 7、學習單元「如何引用本頁」。Opus 修正：兩位作者 APA 逗號、無期刊名的多餘句點。
+- M10：PREVIEW 單一開關（含 robots.txt）、中英 404、分享圖、效能（zh 79→92、en 78→85）。Opus 修正合併衝突與重複的 head slot。
+- CI 與部署：commit 2336397 皆成功。
+
 
 ### 2026-11-23 M9 決定 8、9 與其他
 
