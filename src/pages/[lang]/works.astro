@@ -15,6 +15,8 @@ const tests = all.filter((w) => w.type === 'test');
 const rest = all.filter((w) => w.type !== 'test');
 const books = rest.filter((w) => w.type === 'book');
 const testPage: Record<string, string> = { T001: 'tests/ssq/', T002: 'tests/abas-3/' };
+const bibHref = `${import.meta.env.BASE_URL}/works.bib`.replace(/\/{2,}/g, '/');
+const risHref = `${import.meta.env.BASE_URL}/works.ris`.replace(/\/{2,}/g, '/');
 const topicKeys = Object.keys(t.topics) as (keyof typeof t.topics)[];
 ---
 <Page lang={lang} title={t.title} description={t.description} path="works/">
@@ -23,6 +25,11 @@ const topicKeys = Object.keys(t.topics) as (keyof typeof t.topics)[];
       <h1 class="t-h2">{t.title}</h1>
       <p class="t-lead">{t.lead}</p>
       <p class="t-small">{t.note}</p>
+      <p class="dl-row t-small">
+        <span>{t.dlAll} ({all.length}):</span>
+        <a class="link" href={bibHref} download>{t.bib}</a>
+        <a class="link" href={risHref} download>{t.ris}</a>
+      </p>
     </div></div>
   </div>
 
@@ -75,16 +82,23 @@ const topicKeys = Object.keys(t.topics) as (keyof typeof t.topics)[];
         </label>
       </form>
       <p class="t-small" id="wb-count" role="status" aria-live="polite">{t.count(rest.length, rest.length)}</p>
+      <p class="dl-row t-small" id="wb-dl" hidden>
+        <span>{t.dlSel}:</span>
+        <button type="button" class="dl-btn" data-fmt="bib" data-src={bibHref}>{t.bib}</button>
+        <button type="button" class="dl-btn" data-fmt="ris" data-src={risHref}>{t.ris}</button>
+      </p>
+      <p class="t-small" id="wb-copy-status" role="status" aria-live="polite"></p>
       <ol class="work-list" id="wb-list">
         {rest.map((w) => (
-          <li data-type={w.type} data-topics={w.topics.join(' ')} data-text={`${w.title} ${w.authors.join(' ')} ${w.venue ?? ''} ${w.year}`.toLowerCase()}>
-            <span lang="en">{authorList(w.authors)} ({w.year}). {w.title}. {w.venue ? <i>{w.venue}</i> : null}.</span>
+          <li data-id={w.id} data-type={w.type} data-topics={w.topics.join(' ')} data-text={`${w.title} ${w.authors.join(' ')} ${w.venue ?? ''} ${w.year}`.toLowerCase()}>
+            <span lang="en">{authorList(w.authors)} ({w.year}). {w.title}.{w.venue ? <> <i>{w.venue}</i>.</> : null}</span>
             {w.doi ? <> <a class="link" href={w.url ?? `https://doi.org/${w.doi}`} rel="noopener" target="_blank">{t.doi}</a></> : null}
             <span class="wmeta">{t.types[w.type]}{w.year > 2015 ? ` · ${t.after}` : ''}</span>
+            <button type="button" class="copy-apa" data-copy-apa hidden>{t.copy}<span class="sr-only">: {w.title}</span></button>
           </li>
         ))}
       </ol>
-      <script define:vars={{ countTpl: lang }}>
+      <script define:vars={{ countTpl: lang, msg: { copied: t.copied, fail: t.copyFail } }}>
         const q = document.getElementById('wb-q'), ty = document.getElementById('wb-type'), tp = document.getElementById('wb-topic');
         const items = [...document.querySelectorAll('#wb-list > li')];
         const out = document.getElementById('wb-count');
@@ -100,6 +114,40 @@ const topicKeys = Object.keys(t.topics) as (keyof typeof t.topics)[];
           out.textContent = fmt(n);
         };
         [q, ty, tp].forEach((el) => el.addEventListener('input', run));
+
+        // 漸進增強：沒有 JS 時，按鈕保持隱藏，下載連結照常運作。
+        const status = document.getElementById('wb-copy-status');
+        const say = (m) => { status.textContent = ''; setTimeout(() => { status.textContent = m; }, 30); };
+        const apaOf = (li) => li.querySelector('span[lang]').textContent.replace(/\s+/g, ' ').replace(/\s+\./g, '.').replace(/(?<!\.)\.\.(?!\.)/g, '.').trim();
+        const copyText = async (text) => {
+          if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return; }
+          const ta = document.createElement('textarea');
+          ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          const ok = document.execCommand('copy'); ta.remove();
+          if (!ok) throw new Error('copy');
+        };
+        items.forEach((li) => {
+          const b = li.querySelector('[data-copy-apa]');
+          b.hidden = false;
+          b.addEventListener('click', async () => {
+            try { await copyText(apaOf(li)); say(msg.copied); } catch { say(msg.fail); }
+          });
+        });
+        const dl = document.getElementById('wb-dl');
+        dl.hidden = false;
+        dl.querySelectorAll('button').forEach((b) => b.addEventListener('click', async () => {
+          const ids = new Set(items.filter((li) => !li.hidden).map((li) => li.dataset.id));
+          const text = await (await fetch(b.dataset.src)).text();
+          const keep = text.split(/\n\n+/).filter((rec) => {
+            const m = b.dataset.fmt === 'bib' ? /^@\w+\{([^,]+),/.exec(rec.trim()) : /^ID  - (.+)$/m.exec(rec);
+            return m && ids.has(m[1]);
+          });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([keep.join('\n\n') + '\n'], { type: 'text/plain;charset=utf-8' }));
+          a.download = `oakland-works-selection.${b.dataset.fmt}`;
+          document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(a.href);
+        }));
       </script>
     </div></div>
   </div>
