@@ -26,7 +26,8 @@ A bilingual (Traditional Chinese / English) memorial and learning website for Pr
 
 ## Reuse as a template / 當作模板
 
-1. Create a new repo from this template.
-2. Replace `site.config.ts` and everything in `src/content/`. Keep components and `scripts/`.
-3. Set `site` and `base` in `astro.config.mjs`.
-4. Repo Settings → Pages → Source: GitHub Actions.
+This repo is a template for memorial sites of other late professors. Person-specific data lives in `site.config.ts`, `site.deploy.mjs` and `src/content/`. Run `node scripts/new-memorial-checklist.mjs` to list leftover Oakland strings.
+
+本 repo 可當作其他已故教授紀念網站的模板。人物資料放在 `site.config.ts`、`site.deploy.mjs` 與 `src/content/`。執行 `node scripts/new-memorial-checklist.mjs` 可列出殘留的 Oakland 字串。
+
+- Guide / 使用指南：[`docs/TEMPLATE_GUIDE.md`](docs/TEMPLATE_GUIDE.md)

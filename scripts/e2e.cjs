@@ -3,9 +3,10 @@ const { chromium } = require('playwright');
 const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
-const base = 'http://localhost:4322/oakland-memorial';
+let base;
 const pages = ['', 'life/', 'honors/', 'places/', 'sources/', 'works/', 'tests/abas-3/', 'tests/ssq/', 'credits/', 'search/', 'macau/', 'legacy/', 'memories/', 'learn/', 'learn/adaptive-behavior/', 'learn/professional-ethics/', 'glossary/', 'learn-demo/'];
 (async () => {
+  base = `http://localhost:4322${(await import('../site.deploy.mjs')).BASE_PATH}`;
   const srv = spawn('npx', ['astro', 'preview', '--port', '4322'], { stdio: 'ignore' });
   await new Promise((r) => setTimeout(r, 4000));
   const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });

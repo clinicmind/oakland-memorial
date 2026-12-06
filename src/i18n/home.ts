@@ -1,4 +1,7 @@
-import type { Lang } from '../../site.config';
+import { site, type Lang } from '../../site.config';
+
+const { name: NAME, born: BORN, died: DIED } = site.person;
+const YEARS = `${BORN}-${DIED}`;
 
 // 首頁文案。每一句事實都對應 facts.yaml 的編號（見各項 facts 註解）。
 // 只用狀態 V 的事實。不用長破折號。年份範圍用 1939-2015。
@@ -23,15 +26,15 @@ export const factIds = ['F1','F5','F6','F8','F9','F10','F11','F16','F17','F19','
 
 export const copy: Record<Lang, HomeCopy> = {
   en: {
-    title: 'Thomas D. Oakland, 1939-2015: school psychologist',
-    description: 'A memorial and learning site for Thomas D. Oakland, a school psychologist who co-authored tests of adaptive behavior and student styles.',
+    title: `${NAME}, ${YEARS}: school psychologist`,
+    description: `A memorial and learning site for ${NAME}, a school psychologist who co-authored tests of adaptive behavior and student styles.`,
     skip: 'Skip to content', menu: 'Menu',
     nav: { life: 'History', work: 'Works', learn: 'Learning', writing: 'Works', macau: 'Macau', memories: 'Memorial' },
     share: 'Share a memory', readLife: 'Read his life',
     otherLang: { label: '繁體中文', href: '' },
     hero: {
-      h1: 'Thomas D. Oakland',
-      lead: 'School psychologist, 1939-2015. He co-authored tests and worked in more than 40 countries.',
+      h1: NAME,
+      lead: `School psychologist, ${YEARS}. He co-authored tests and worked in more than 40 countries.`,
       alt: 'The University of Texas at Austin Main Building',
     },
     life: {
@@ -99,7 +102,7 @@ export const copy: Record<Lang, HomeCopy> = {
     close: { h2: 'Share a memory', p: 'A few lines about what he taught you. Each one is read before it goes up.' },
     footer: {
       lede: 'A memorial and learning site. Every fact on it has a source.',
-      made: 'ClinicMind, clinical psychologist',
+      made: site.organizer.en,
       credits: 'Photographs via Wikimedia Commons',
       colA: 'Story', colB: 'Reference',
       links: { life: 'Life and timeline', honors: 'Honors', places: 'Places', works: 'Works', macau: 'The Macau years', legacy: 'Legacy', learn: 'Learning units', memorial: 'Memorial notes', sources: 'Sources', search: 'Search' },
@@ -107,15 +110,15 @@ export const copy: Record<Lang, HomeCopy> = {
     more: { life: 'Read the full timeline', work: 'See the tests', writing: 'See all works', macau: 'Read the Macau story', legacy: 'See how his work continues', glossary: 'Open the glossary' },
   },
   'zh-hant': {
-    title: 'Thomas D. Oakland（1939-2015）：學校心理學家',
-    description: '紀念與學習網站，獻給學校心理學家 Thomas D. Oakland。他共同編製適應行為與學生風格的測驗，足跡遍及 40 多個國家。',
+    title: `${NAME}（${YEARS}）：學校心理學家`,
+    description: `紀念與學習網站，獻給學校心理學家 ${NAME}。他共同編製適應行為與學生風格的測驗，足跡遍及 40 多個國家。`,
     skip: '跳到主要內容', menu: '選單',
     nav: { life: '生平', work: '學術貢獻', learn: '學習', writing: '著作', macau: '澳門', memories: '追思' },
     share: '分享回憶', readLife: '閱讀他的生平',
     otherLang: { label: 'English', href: '' },
     hero: {
-      h1: 'Thomas D. Oakland',
-      lead: '學校心理學家（1939-2015）。他共同編製測驗，足跡遍及 40 多個國家。',
+      h1: NAME,
+      lead: `學校心理學家（${YEARS}）。他共同編製測驗，足跡遍及 40 多個國家。`,
       alt: 'The University of Texas at Austin 主樓',
     },
     life: {
@@ -183,7 +186,7 @@ export const copy: Record<Lang, HomeCopy> = {
     close: { h2: '分享回憶', p: '寫幾行他教過你的事。每一則都先經過閱讀，才會公開。' },
     footer: {
       lede: '紀念與學習網站。所有事實都有來源。',
-      made: '臨床心語（ClinicMind），臨床心理師',
+      made: site.organizer['zh-hant'],
       credits: '照片來自 Wikimedia Commons',
       colA: '故事', colB: '參考',
       links: { life: '生平與年表', honors: '榮譽', places: '足跡', works: '學術貢獻', macau: '澳門歲月', legacy: '傳承', learn: '學習單元', memorial: '追思紀念', sources: '資料來源', search: '搜尋' },

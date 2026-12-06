@@ -1,9 +1,9 @@
 // 內部連結檢查：掃描 dist 的 HTML，每個站內 href／src 都要指到存在的檔案，# 錨點要存在。
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
+import { BASE_PATH as base } from '../site.deploy.mjs';
 
 const dist = 'dist';
-const base = '/oakland-memorial';
 const walk = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? walk(p) : p.endsWith('.html') ? [p] : []; });
 const files = walk(dist);
 const ids = new Map(files.map((f) => [f, new Set([...readFileSync(f, 'utf8').matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]))]));

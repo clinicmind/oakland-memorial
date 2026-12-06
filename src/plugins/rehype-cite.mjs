@@ -1,8 +1,9 @@
 // 把內文裡的 [N-T1-1] 或 [N-T1-1, N-T1-2] 轉成指向來源頁的小標籤。
 import { visit } from 'unist-util-visit';
+import { BASE_PATH } from '../../site.deploy.mjs';
 
 const RE = /\[(N-[A-Z0-9]+-\d+(?:\s*[,;]\s*N-[A-Z0-9]+-\d+)*)\]/g;
-const base = process.env.CHECK_BUILD ? '' : '/oakland-memorial';
+const base = process.env.CHECK_BUILD ? '' : BASE_PATH;
 
 export default function rehypeCite() {
   return (tree, file) => {
