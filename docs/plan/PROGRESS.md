@@ -156,3 +156,14 @@
 - 原型驗證：桌面 1360px（中、英）、手機 390px（中）、360px（英）。無 console 錯誤、無橫向捲動；年表篩選正常。
 - 新查證（搜尋摘要層級）：SSQ（F30）、Handbook of International School Psychology（F32）、ABAS-II 2003（F31a）、ABAS-3 年齡範圍（F20）。
 - 限制：本 session 無法打開原文網頁（網域被封鎖）。
+
+
+### 2026-12-06 M10 上線前準備（不公開）
+
+- 公開／預覽單一開關：`site.config.ts` 的 `PREVIEW`。`robots.txt` 改由 `src/pages/robots.txt.ts` 產生（原 `public/robots.txt` 已刪）。`PREVIEW = true`：全站 `noindex`、robots `Disallow: /`。`PREVIEW = false`：不輸出 `noindex`、robots `Allow: /` 並指向 `sitemap-index.xml`。兩種都已建置並檢查 `dist`；提交時維持 `true`。404 與 learn-demo 一律 `noindex`。注意：GitHub Pages 專案頁的 robots.txt 在 `/oakland-memorial/` 底下，搜尋引擎只讀網域根目錄，所以預覽期真正擋索引的是 `noindex` meta。
+- 404：`src/pages/404.astro`（輸出 `dist/404.html`），中英雙語，連到兩種語言的首頁與搜尋頁。
+- 分享圖：`scripts/make-og.ts`（`npm run og`，Playwright 截圖）產生 `public/assets/og/og-en.png`、`og-zh-hant.png`（1200x630）。用站台色、標題、hero 替代照片（Insightwm，CC BY-SA 4.0；圖上標示作者與授權，credits 頁加一句說明）。沒有教授影像。`Base.astro` 輸出 `og:title/description/url/image/locale(zh_HK、en_US)/locale:alternate`、`twitter:*`。
+- 效能改動：首頁 hero 加 `preload`（含 srcset）、手機 `sizes` 從 150vw 改 120vw、preload Albert Sans 字型、建置後用 esbuild 壓縮 `dist/assets` 的 CSS／JS（`scripts/minify-dist.mjs`，480 KB 到 258 KB；`public/` 原始檔不動）。Noto Sans TC 已由 fontsource 依 unicode-range 切片，不另做 subset。CLS 本來就是 0。
+- Lighthouse（手機模擬，`astro preview`）。前：en 78／100／100／66，zh 79／100／100／66（Perf／A11y／BP／SEO）。後：en 85／100／100／66，zh 92／100／100／66。LCP en 5.6 s 到 4.1 s，zh 5.3 s 到 3.2 s。SEO 66 是 `noindex` 所致，公開後回升。
+- 還沒到 90（en 85）：剩下的瓶頸是頁面載入的非 hero 照片（kit 的 `system.js` 會把 lazy 圖片改 eager）與 `_page_.css` 內 Noto Sans TC 的 @font-face 規則（約 108 KB）。要再降需改 kit 或換真照片時壓小。
+- `npm run check`、`npm run build`、`npm run check:links`（44 頁）、`scripts/e2e.cjs` 通過。

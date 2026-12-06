@@ -1,0 +1,25 @@
+---
+import Page from '../layouts/Page.astro';
+import { DEFAULT_LANG } from '../../site.config';
+import { url } from '../i18n/url';
+const blocks = [
+  { lang: 'zh-hant' as const, htmlLang: 'zh-Hant', h: '找不到這一頁', p: '這個網址沒有內容。頁面可能已搬移，或網址有誤。', home: '回到首頁', search: '搜尋本站' },
+  { lang: 'en' as const, htmlLang: 'en', h: 'Page not found', p: 'This address has no page. The page may have moved, or the address may be wrong.', home: 'Back to the home page', search: 'Search this site' },
+];
+---
+<Page lang={DEFAULT_LANG} title="找不到頁面 | Page not found" description="找不到這一頁。Page not found." path="" noindex alternates={false} ignoreSearch>
+  <div class="doc-block page-head">
+    <div class="wrap grid">
+      {blocks.map((b) => (
+        <section class="span-6" lang={b.htmlLang} aria-labelledby={`nf-${b.lang}`}>
+          <h1 class="t-h2" id={`nf-${b.lang}`}>{b.h}</h1>
+          <p class="t-lead">{b.p}</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href={url(b.lang)}>{b.home}</a>
+            <a class="btn btn--secondary" href={url(b.lang, 'search/')}>{b.search}</a>
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+</Page>

@@ -33,17 +33,19 @@ const P = {
   writing: 'photo-f1177377.webp',
   memories: 'photo-f131588403.webp',
 };
+const heroImg = pa(P.hero, '(max-width: 639px) 120vw, 100vw');
 const chapterImgs = [P.indiana, P.ut, P.uf, P.macau];
 const nav = [['life', c.nav.life], ['work', c.nav.work], ['learn', c.nav.learn], ['writing', c.nav.writing], ['macau', c.nav.macau], ['memories', c.nav.memories]];
 const diagramSpec = JSON.stringify({ layout: 'hub', alt: c.work.diagram.alt, center: { label: c.work.diagram.center }, spokes: c.work.diagram.spokes.map((label) => ({ label })) });
 const arrow = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>`;
 ---
 <Base lang={lang} title={c.title} description={c.description} path="">
+  <link slot="head" rel="preload" as="image" href={heroImg.src} imagesrcset={heroImg.srcset} imagesizes={heroImg.sizes} fetchpriority="high" />
   <SiteNav lang={lang} home />
 
   <main id="top" data-facts={factIds.join(',')}>
     <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
-      <img class="hero__bg" {...pa(P.hero, '(max-width: 639px) 150vw, 100vw')} alt={c.hero.alt} data-source="commons" data-subject="landmark" style="--ly-pos: 50% 50%; --ly-pos-phone: 50% 50%" fetchpriority="high" />
+      <img class="hero__bg" {...heroImg} alt={c.hero.alt} data-source="commons" data-subject="landmark" style="--ly-pos: 50% 50%; --ly-pos-phone: 50% 50%" fetchpriority="high" />
       <div class="wrap"><div class="hero-text">
         <div class="hero__text">
           <h1 id="hero-h">{c.hero.h1}</h1>

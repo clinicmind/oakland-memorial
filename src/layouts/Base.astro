@@ -2,7 +2,8 @@
 import '@fontsource-variable/albert-sans';
 import '@fontsource/noto-sans-tc/400.css';
 import '@fontsource/noto-sans-tc/500.css';
-import { DEFAULT_LANG, HTML_LANG, LOCALES, PREVIEW, type Lang } from '../../site.config';
+import albertLatin from '@fontsource-variable/albert-sans/files/albert-sans-latin-wght-normal.woff2?url';
+import { DEFAULT_LANG, HTML_LANG, LOCALES, PREVIEW, site, type Lang } from '../../site.config';
 import { url } from '../i18n/url';
 
 interface Props {
@@ -12,9 +13,15 @@ interface Props {
   path?: string;
   noindex?: boolean;
   ogImage?: string;
+  // false：不輸出 canonical 與 hreflang（404 頁用）。
+  alternates?: boolean;
 }
-const { lang, title, description, path = '', noindex = false, ogImage } = Astro.props;
+const { lang, title, description, path = '', noindex = false, ogImage, alternates = true } = Astro.props;
 const a = (p: string) => `${import.meta.env.BASE_URL}assets/${p}`.replace(/\/{2,}/g, '/');
+const OG_LOCALE: Record<Lang, string> = { 'zh-hant': 'zh_HK', en: 'en_US' };
+const pageUrl = new URL(url(lang, path), Astro.site).href;
+// 分享圖：每種語言一張 1200x630 PNG（scripts/make-og.mjs 產生，放在 public/assets/og/）。
+const shareImage = ogImage ?? new URL(a(`og/og-${lang}.png`), Astro.site).href;
 const zh = lang === 'zh-hant';
 ---
 <!doctype html>
@@ -28,19 +35,32 @@ const zh = lang === 'zh-hant';
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.title[lang]} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    {ogImage && <meta property="og:image" content={ogImage} />}
+    {alternates && <meta property="og:url" content={pageUrl} />}
+    <meta property="og:locale" content={OG_LOCALE[lang]} />
+    {alternates && LOCALES.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={OG_LOCALE[l]} />)}
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={site.title[lang]} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareImage} />
     <link rel="icon" href={a('favicon.svg')} type="image/svg+xml" />
     <meta name="theme-color" content="#f7f9fa" />
     <meta name="site-kind" content="other" />
     <meta name="page-type" content="service" />
-    {/* 預覽期間全站 noindex。M11 使用者同意公開後，把 PREVIEW 改成 false。 */}
+    {/* 公開與預覽只靠 site.config.ts 的 PREVIEW 一個開關：true 全站 noindex（robots.txt 也全擋），false 才可被索引。 */}
     {(PREVIEW || noindex) && <meta name="robots" content="noindex, nofollow" />}
-    <link rel="canonical" href={new URL(url(lang, path), Astro.site).href} />
-    <link rel="alternate" hreflang="x-default" href={new URL(url(DEFAULT_LANG, path), Astro.site).href} />
-    {LOCALES.map((l) => <link rel="alternate" hreflang={HTML_LANG[l]} href={new URL(url(l, path), Astro.site).href} />)}
+    {alternates && <link rel="canonical" href={pageUrl} />}
+    {alternates && <link rel="alternate" hreflang="x-default" href={new URL(url(DEFAULT_LANG, path), Astro.site).href} />}
+    {alternates && LOCALES.map((l) => <link rel="alternate" hreflang={HTML_LANG[l]} href={new URL(url(l, path), Astro.site).href} />)}
+    <link rel="preload" as="font" type="font/woff2" href={albertLatin} crossorigin />
+    <slot name="head" />
     <link rel="stylesheet" href={a('system.css')} />
     <link rel="stylesheet" href={a('ui/cards.css')} />
     <link rel="stylesheet" href={a('motion/motion.css')} />
