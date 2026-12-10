@@ -1,0 +1,26 @@
+---
+// 各主題標籤第一次與最後一次出現的年份。建置時產生的靜態 SVG。
+import type { Insights } from '../../i18n/insights';
+interface Props { data: Insights; topicLabels: Record<string, string>; range: (a: number, b: number) => string; alt: string }
+const { data, topicLabels, range, alt } = Astro.props;
+const W = 340, X0 = 8, X1 = 332, ROW = 44;
+const rows = data.topicRanges.filter((r) => r.topic in topicLabels);
+const y0 = data.minYear, y1 = data.maxYear;
+const xOf = (yr: number) => X0 + ((yr - y0) / (y1 - y0)) * (X1 - X0);
+const decades: number[] = [];
+for (let d = Math.ceil(y0 / 10) * 10; d <= y1; d += 10) decades.push(d);
+const H = rows.length * ROW + 24;
+---
+<svg class="ins-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={alt} focusable="false">
+  {decades.map((d) => <line class="ins-grid" x1={xOf(d)} x2={xOf(d)} y1="0" y2={rows.length * ROW} />)}
+  {rows.map((r, i) => (
+    <g>
+      <text class="ins-t" x={X0} y={i * ROW + 14}>{topicLabels[r.topic]}</text>
+      <text class="ins-l" x={X1} y={i * ROW + 14} text-anchor="end">{range(r.first, r.last)}</text>
+      <line class="ins-span" x1={xOf(r.first)} x2={xOf(r.last)} y1={i * ROW + 30} y2={i * ROW + 30} />
+      {r.years.map((yr) => <line class="ins-tick" x1={xOf(yr)} x2={xOf(yr)} y1={i * ROW + 24} y2={i * ROW + 36} />)}
+    </g>
+  ))}
+  <line class="ins-axis" x1={X0} x2={X1} y1={rows.length * ROW} y2={rows.length * ROW} />
+  {decades.map((d, i) => <text class="ins-l" x={Math.min(Math.max(xOf(d), X0 + 14), X1 - 14)} y={rows.length * ROW + 16} text-anchor="middle">{d}</text>)}
+</svg>
