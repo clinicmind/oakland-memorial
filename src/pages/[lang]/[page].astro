@@ -1,6 +1,7 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content';
 import Page from '../../layouts/Page.astro';
+import BookDownload from '../../components/BookDownload.astro';
 import SourceRefs from '../../components/SourceRefs.astro';
 import PlacesMap from '../../components/PlacesMap.astro';
 import { site, type Lang } from '../../../site.config';
@@ -176,6 +177,7 @@ const kinds = [...new Set(timeline.map((x) => x.data.kind))];
             </script>
           </div>
         )}
+        {slug === 'life' && <BookDownload lang={lang} />}
       </div>
     </div>
   )}

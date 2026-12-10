@@ -18,8 +18,8 @@ export interface HomeCopy {
   macau: { h2: string; p: string; quote: string; alt: string; signAlt: string };
   memories: { alt: string; h2: string; p: string };
   close: { h2: string; p: string };
-  footer: { lede: string; made: string; credits: string; colA: string; colB: string; links: { life: string; honors: string; places: string; works: string; macau: string; legacy: string; learn: string; memorial: string; sources: string; search: string } };
-  more: { life: string; work: string; writing: string; macau: string; legacy: string; glossary: string };
+  footer: { lede: string; made: string; credits: string; colA: string; colB: string; colC: string; res: { data: string; insights: string; book: string; kits: string; oral: string; reuse: string }; links: { life: string; honors: string; places: string; works: string; macau: string; legacy: string; learn: string; memorial: string; sources: string; search: string } };
+  more: { kits: string; insights: string; data: string; life: string; work: string; writing: string; macau: string; legacy: string; glossary: string };
 }
 
 export const factIds = ['F1','F5','F6','F8','F9','F10','F11','F16','F17','F19','F20','F28','F30','F32'];
@@ -104,10 +104,11 @@ export const copy: Record<Lang, HomeCopy> = {
       lede: 'A memorial and learning site. Every fact on it has a source.',
       made: site.organizer.en,
       credits: 'Photographs via Wikimedia Commons',
-      colA: 'Story', colB: 'Reference',
+      colA: 'Story', colB: 'Reference', colC: 'Resources',
+      res: { data: 'Open data', insights: 'Catalogue insights', book: 'Memorial book PDF', kits: 'Teaching kits', oral: 'Oral history kit', reuse: 'Reuse this site' },
       links: { life: 'Life and timeline', honors: 'Honors', places: 'Places', works: 'Works', macau: 'The Macau years', legacy: 'Legacy', learn: 'Learning units', memorial: 'Memorial notes', sources: 'Sources', search: 'Search' },
     },
-    more: { life: 'Read the full timeline', work: 'See the tests', writing: 'See all works', macau: 'Read the Macau story', legacy: 'See how his work continues', glossary: 'Open the glossary' },
+    more: { kits: 'Each unit has a teaching kit.', insights: 'Catalogue insights', data: 'Open data', life: 'Read the full timeline', work: 'See the tests', writing: 'See all works', macau: 'Read the Macau story', legacy: 'See how his work continues', glossary: 'Open the glossary' },
   },
   'zh-hant': {
     title: `${NAME}（${YEARS}）：學校心理學家`,
@@ -188,9 +189,10 @@ export const copy: Record<Lang, HomeCopy> = {
       lede: '紀念與學習網站。所有事實都有來源。',
       made: site.organizer['zh-hant'],
       credits: '照片來自 Wikimedia Commons',
-      colA: '故事', colB: '參考',
+      colA: '故事', colB: '參考', colC: '資源',
+      res: { data: '開放資料', insights: '著作目錄分析', book: '紀念冊 PDF', kits: '教學套件', oral: '口述歷史工具包', reuse: '重用本站' },
       links: { life: '生平與年表', honors: '榮譽', places: '足跡', works: '學術貢獻', macau: '澳門歲月', legacy: '傳承', learn: '學習單元', memorial: '追思紀念', sources: '資料來源', search: '搜尋' },
     },
-    more: { life: '閱讀完整年表', work: '查看測驗', writing: '查看全部著作', macau: '閱讀澳門的故事', legacy: '看他的工作如何延續', glossary: '開啟詞彙表' },
+    more: { kits: '每個單元都附教學套件。', insights: '著作目錄分析', data: '開放資料', life: '閱讀完整年表', work: '查看測驗', writing: '查看全部著作', macau: '閱讀澳門的故事', legacy: '看他的工作如何延續', glossary: '開啟詞彙表' },
   },
 };
