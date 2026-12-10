@@ -1,21 +1,4 @@
 - type: article
-  year: 1999
-  authors:
-  - Nussbaum, N.
-  - Browne, R.
-  - Black, J.L.
-  - Oakland, T.
-  - Stanford, G.
-  - Balise, R.R.
-  title: Neuropsychological characteristics of severely dyslexic children who demonstrate substantial improvement in reading
-  venue: Archives of Clinical Neuropsychology
-  doi: 10.1093/arclin/14.8.686a
-  url: https://doi.org/10.1093/arclin/14.8.686a
-  topics:
-  - other
-  sourceIds:
-  - S19
-- type: article
   year: 2005
   authors:
   - Oakland, Thomas
@@ -27,3 +10,216 @@
   - other
   sourceIds:
   - S19
+- type: article
+  year: 1995
+  authors:
+  - Oakland, Thomas L.
+  - Cunningham, Jacqueline L.
+  title: Survey of School Psychology in Developed and Developing Countries, 1987-1990
+  venue: ICPSR Data Holdings
+  doi: 10.3886/icpsr09768
+  url: https://doi.org/10.3886/icpsr09768
+  reason: ICPSR data deposit. Crossref gives the middle initial "L." (Thomas L. Oakland), which differs from "D." Duplicate of the v1 record (#15). Co-author Cunningham is in works.yaml, but the identity is not settled.
+  foundIn:
+  - crossref
+- type: article
+  year: 1995
+  authors:
+  - Oakland, Thomas L.
+  - Cunningham, Jacqueline L.
+  title: Survey of School Psychology in Developed and Developing Countries, 1987-1990
+  venue: ICPSR Data Holdings
+  doi: 10.3886/icpsr09768.v1
+  url: https://doi.org/10.3886/icpsr09768.v1
+  reason: ICPSR data deposit, version v1. Crossref gives the middle initial "L." (Thomas L. Oakland), which differs from "D." Same study as the unversioned record.
+  foundIn:
+  - crossref
+  - openalex
+- type: article
+  year: 1996
+  authors:
+  - Judith Orasanu
+  - Ronald K. Hambleton
+  - Thomas Oakland
+  - Susana Millar
+  - Roberta Calderwood
+  - Caroline E. Zsambok
+  - Gary Klein
+  title: "Understanding and representing space. Theory and evidence from studies with blind and sighted children. Decision making in action: models and methods. International perspectives on academic assessment"
+  venue: Psicothema
+  doi: null
+  url: null
+  reason: OpenAlex joins unrelated authors (Orasanu, Hambleton, Millar, Calderwood, Klein). Topic is spatial cognition in blind people. The only link is a name and a spurious Hambleton overlap.
+  foundIn:
+  - openalex
+- type: article
+  year: 2006
+  authors:
+  - Oakland, Thomas
+  title: A tribute to Nadine Lambert
+  venue: PsycEXTRA Dataset
+  doi: 10.1037/e537502009-009
+  url: https://doi.org/10.1037/e537502009-009
+  reason: PsycEXTRA newsletter tribute (single author). No affiliation, no known co-author, topic is outside the accepted list.
+  foundIn:
+  - crossref
+  - openalex
+- type: article
+  year: 2010
+  authors:
+  - Patti L. Harrison
+  - Thomas Oakland
+  title: Adaptive Behavior Assessment System - Second Edition (ABAS-II) Adult-Other Rating Summary (Ages 16-89)
+  doi: null
+  url: null
+  reason: Sample test report PDF on a publisher site (WPS), not a publication. Co-author Harrison is in works.yaml.
+  foundIn:
+  - openalex
+- type: chapter
+  year: 2013
+  authors:
+  - Philip A. Saigh
+  - Thomas Oakland
+  title: "Educational Psychology in the Schools of England and Wales: Geoff Lindsay"
+  doi: null
+  url: null
+  reason: OpenAlex lists Oakland as author, but the chapter title names a different author (Geoff Lindsay). Oakland is probably the book editor, not the chapter author.
+  foundIn:
+  - openalex
+- type: chapter
+  year: 2013
+  authors:
+  - Philip A. Saigh
+  - Thomas Oakland
+  title: "School Psychology in France: J. C. Guillemard"
+  doi: null
+  url: null
+  reason: Chapter title names a different author (J. C. Guillemard). Oakland is probably the book editor, not the chapter author.
+  foundIn:
+  - openalex
+- type: book
+  year: 2020
+  authors:
+  - Elias Mpofu
+  - Thomas Oakland
+  title: Rehabilitation and Health Assessment
+  doi: null
+  url: null
+  reason: 'Year 2020 is after his death. Probably a reissue of "Rehabilitation and health assessment: Applying ICF guidelines" (2010), which is accepted. No DOI, no venue.'
+  foundIn:
+  - openalex
+- type: article
+  year: 1969
+  authors:
+  - Thomas Oakland
+  title: Relationships Between Social Class and Phonemic and Nonphonemic Auditory Discrimination Ability.
+  doi: null
+  url: null
+  reason: OpenAlex only. Single author, no affiliation, no known co-author, venue unknown. Related to W001 but not the same title.
+  foundIn:
+  - openalex
+- type: article
+  year: 1972
+  authors:
+  - Thomas Oakland
+  title: An Evaluation of Available Models for Estimating the Reliability and Validity of Criterion Referenced Measures.
+  doi: null
+  url: null
+  reason: OpenAlex only. Single author, no affiliation, no known co-author, venue unknown (topic is testing).
+  foundIn:
+  - openalex
+- type: article
+  year: 1976
+  authors:
+  - Thomas Oakland
+  title: The Concept of Adaptive Behavior.
+  doi: null
+  url: null
+  reason: OpenAlex conference paper. Single author, no affiliation, no known co-author, venue unknown (topic is adaptive behavior).
+  foundIn:
+  - openalex
+- type: article
+  year: 1977
+  authors:
+  - Thomas Oakland
+  title: Pluralistic Norms and Estimated Learning Potential.
+  doi: null
+  url: null
+  reason: OpenAlex report. Single author, no affiliation, no known co-author, venue unknown.
+  foundIn:
+  - openalex
+- type: article
+  year: 1977
+  authors:
+  - Michael Tebeleff
+  - Thomas Oakland
+  title: Relationships Between the ABIC, WISC-R, and Achievement.
+  doi: null
+  url: null
+  reason: OpenAlex report. Co-author Tebeleff is not in works.yaml. Venue unknown. No affiliation.
+  foundIn:
+  - openalex
+- type: article
+  year: 1980
+  authors:
+  - Thomas Oakland
+  title: Predictive Validity of the WISC-R IQs and Estimated Learning Potential.
+  doi: null
+  url: null
+  reason: OpenAlex conference paper. Single author, no affiliation, no known co-author, venue unknown.
+  foundIn:
+  - openalex
+- type: book
+  year: 1984
+  authors:
+  - Thomas Oakland
+  title: "Divorced fathers : reconstructing a quality life"
+  venue: Human Sciences Press eBooks
+  doi: null
+  url: null
+  reason: Topic (divorced fathers) is outside his fields. Single author, no affiliation, no known co-author. Possibly a different person.
+  foundIn:
+  - openalex
+- type: article
+  year: 2001
+  authors:
+  - Alan W. Brue
+  - Thomas Oakland
+  - Robert Evans
+  title: THE USE OF A DIETARY SUPPLEMENT C OMBINATION AND AN ESSENTIAL FATTY ACID AS AN ALTERNATIVE AND COMPLEMENTARY T REATMENT FOR CHILDREN WITH ATTENTION -DEFICIT /H YPERACTIVITY DISORDER
+  doi: null
+  url: null
+  reason: "Co-author Brue is in works.yaml, but the OpenAlex title is OCR-garbled (split words), the venue is unknown and the source PDF is on a non-journal site. Accepted sibling: 2002 article in Alternative Therapies in Health and Medicine."
+  foundIn:
+  - openalex
+- type: article
+  year: 2012
+  authors:
+  - Thomas Oakland
+  title: "PSICOLOGIA ESCOLAR NO BRASIL: PASSADO, PRESENTE E FUTURO"
+  venue: LA Referencia (Red Federada de Repositorios Institucionales de Publicaciones Científicas)
+  doi: null
+  url: null
+  reason: Single author, topic is school psychology in Brazil, but the venue is only a repository (LA Referencia). The journal is not shown in the record.
+  foundIn:
+  - openalex
+- type: article
+  year: 2013
+  authors:
+  - Thomas Oakland
+  title: "Psychological Service in New Zealand: D. F. Brown"
+  doi: null
+  url: null
+  reason: Chapter title names a different author (D. F. Brown). Oakland is probably the book editor, not the chapter author.
+  foundIn:
+  - openalex
+- type: chapter
+  year: 2013
+  authors:
+  - Thomas Oakland
+  title: "School Psychology in Nigeria: B. N. Ezeilo"
+  doi: null
+  url: null
+  reason: Chapter title names a different author (B. N. Ezeilo). Oakland is probably the book editor, not the chapter author.
+  foundIn:
+  - openalex

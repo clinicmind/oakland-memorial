@@ -23,7 +23,7 @@ const s2Alt = t.s2Alt(d.topicRanges.map((r) => `${topicLabels[r.topic]}: ${t.ran
 const maxCollab = d.collaborators[0]?.records ?? 1;
 const maxVenue = d.venues[0]?.records ?? 1;
 const mergeText = d.merges.map((m) => `${m.into} (${t.mergeAlso} ${m.from.join(', ')})`).join('; ');
-const checkedOn = '2026-11-20'; // 與 works 頁的資料說明相同
+const checkedOn = '2026-12-10'; // 與 works 頁的資料說明相同
 ---
 <Page lang={lang} title={t.title} description={t.description} path="works/insights/">
   <div class="doc-block page-head">

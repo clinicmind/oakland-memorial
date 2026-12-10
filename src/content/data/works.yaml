@@ -3442,3 +3442,721 @@
   - assessment-general
   sourceIds:
   - S19
+- id: W232
+  type: article
+  year: 1972
+  authors:
+  - Matuszek, Paula
+  - Oakland, Thomas
+  title: A Factor Analysis of Several Reading Readiness Measures for Different Socioeconomic and Ethnic Groups.
+  doi: null
+  url: https://files.eric.ed.gov/fulltext/ED068909.pdf
+  topics:
+  - assessment-general
+  sourceIds:
+  - S20
+- id: W233
+  type: article
+  year: 1972
+  authors:
+  - Oakland, Thomas
+  - Emmer, Edmund T.
+  title: Effects of Knowledge of Criterion Groups on the Test Performance of Negro and Mexican-American Students.
+  doi: null
+  url: https://eric.ed.gov/?id=ED064379
+  topics:
+  - assessment-general
+  sourceIds:
+  - S20
+- id: W234
+  type: article
+  year: 1977
+  authors:
+  - Buckley, Kevin J.
+  - Oakland, Thomas
+  title: Contrasting Localized Norms for Mexican-American Children on the ABIC.
+  doi: null
+  url: http://files.eric.ed.gov/fulltext/ED150466.pdf
+  topics:
+  - test-adaptation
+  sourceIds:
+  - S20
+- id: W235
+  type: article
+  year: 1981
+  authors:
+  - Oakland, Thomas
+  - Mowder, Barbara
+  title: Selected characteristics of Division of School Psychology members
+  venue: PsycEXTRA Dataset
+  doi: 10.1037/e587422009-002
+  url: https://doi.org/10.1037/e587422009-002
+  topics:
+  - other
+  sourceIds:
+  - S19
+- id: W236
+  type: article
+  year: 1982
+  authors:
+  - Wilkinson, Cheryl Y.
+  - Oakland, Thomas
+  title: Stability of the Adaptive Behavior Inventory for Children.
+  doi: null
+  url: https://files.eric.ed.gov/fulltext/ED222278.pdf
+  topics:
+  - adaptive-behavior
+  sourceIds:
+  - S20
+- id: W237
+  type: article
+  year: 1983
+  authors:
+  - Oakland, Thomas
+  title: School psychology in New Zealand
+  venue: PsycEXTRA Dataset
+  doi: 10.1037/e543002009-008
+  url: https://doi.org/10.1037/e543002009-008
+  topics:
+  - other
+  sourceIds:
+  - S19
+- id: W238
+  type: article
+  year: 1983
+  authors:
+  - Wilkinson, Cheryl Y.
+  - Oakland, Thomas
+  title: Stability of the SOMPA's Sociocultural Modalities.
+  doi: null
+  url: https://files.eric.ed.gov/fulltext/ED236216.pdf
+  topics:
+  - other
+  sourceIds:
+  - S20
+- id: W239
+  type: article
+  year: 1987
+  authors:
+  - Wechsler, Solange Múglia
+  - Oakland, Thomas
+  title: School Psychology in South America.
+  doi: null
+  url: http://files.eric.ed.gov/fulltext/ED290993.pdf
+  topics:
+  - other
+  sourceIds:
+  - S20
+- id: W240
+  type: article
+  year: 1988
+  authors:
+  - Oakland, Thomas
+  - Wechsler, Solange Múglia
+  title: "School psychology in five south american countries: a 1989 perspective"
+  venue: Revista Interamericana de Psicología/Interamerican Journal of Psychology
+  doi: null
+  url: https://dialnet.unirioja.es/servlet/articulo?codigo=3857265
+  topics:
+  - international
+  sourceIds:
+  - S20
+- id: W241
+  type: article
+  year: 1993
+  authors:
+  - Oakland, Thomas
+  - Hu, Sherman
+  title: International perspectives on tests used with children and youths
+  venue: Journal of School Psychology
+  doi: 10.1016/0022-4405(93)90034-g
+  url: https://doi.org/10.1016/0022-4405(93)90034-g
+  topics:
+  - international
+  - assessment-general
+  sourceIds:
+  - S19
+- id: W242
+  type: article
+  year: 1996
+  authors:
+  - Tharinger, Deborah J.
+  - Lambert, Nadine M.
+  - Bricklin, Patricia M.
+  - Feshbach, Norma
+  - Johnson, Neal F.
+  - Oakland, Thomas D.
+  - Paster, Vera S.
+  - Sanchez, William
+  title: "Education reform: Challenges for psychology and psychologists."
+  venue: "Professional Psychology: Research and Practice"
+  doi: 10.1037/0735-7028.27.1.24
+  url: https://doi.org/10.1037/0735-7028.27.1.24
+  topics:
+  - other
+  sourceIds:
+  - S19
+- id: W243
+  type: article
+  year: 1996
+  authors:
+  - Stafford, Mary E.
+  - Oakland, Thomas
+  title: Racial-Ethnic Comparisons of Temperament Constructs for Three Age Groups Using the Student Styles Questionnaire.
+  venue: Measurement and Evaluation in Counseling and Development
+  doi: null
+  url: https://eric.ed.gov/?id=EJ542329
+  topics:
+  - temperament-styles
+  sourceIds:
+  - S20
+- id: W244
+  type: article
+  year: 1997
+  authors:
+  - Mpofu, Elias
+  - Zindi, Fred
+  - Peresuh, M.
+  - Oakland, Thomas
+  title: Special needs educators' perspectives on school psychology practices in East and Southern Africa
+  doi: null
+  url: http://www.africabib.org/rec.php?RID=Q00023311&DB=p
+  topics:
+  - other
+  sourceIds:
+  - S20
+- id: W245
+  type: article
+  year: 1997
+  authors:
+  - Horton, C. B.
+  - Oakland, T.
+  title: Temperament-based learning styles as moderators of academic achievement.
+  venue: Adolescence
+  doi: null
+  url: https://pubmed.ncbi.nlm.nih.gov/9105497
+  topics:
+  - temperament-styles
+  sourceIds:
+  - S20
+- id: W246
+  type: article
+  year: 1999
+  authors:
+  - Nussbaum, N.
+  - Browne, R.
+  - Black, J.L.
+  - Oakland, T.
+  - Stanford, G.
+  - Balise, R.R.
+  title: Neuropsychological characteristics of severely dyslexic children who demonstrate substantial improvement in reading
+  venue: Archives of Clinical Neuropsychology
+  doi: 10.1093/arclin/14.8.686a
+  url: https://doi.org/10.1093/arclin/14.8.686a
+  topics:
+  - other
+  sourceIds:
+  - S19
+- id: W247
+  type: article
+  year: 1999
+  authors:
+  - Oakland, Thomas
+  title: What's new in testing?
+  venue: PsycEXTRA Dataset
+  doi: 10.1037/e509712012-004
+  url: https://doi.org/10.1037/e509712012-004
+  topics:
+  - assessment-general
+  sourceIds:
+  - S19
+- id: W248
+  type: article
+  year: 2000
+  authors:
+  - Oakland, Thomas
+  title: International Guidelines to Assist in Adapting Tests
+  venue: PsycEXTRA Dataset
+  doi: 10.1037/e629852012-007
+  url: https://doi.org/10.1037/e629852012-007
+  topics:
+  - international
+  - assessment-general
+  sourceIds:
+  - S19
+- id: W249
+  type: article
+  year: 2002
+  authors:
+  - Oakland, Thomas
+  title: Ten ethical issues associated with computer-based testing and the internet
+  venue: PsycEXTRA Dataset
+  doi: 10.1037/e508652012-003
+  url: https://doi.org/10.1037/e508652012-003
+  topics:
+  - ethics-professional
+  - assessment-general
+  sourceIds:
+  - S19
+- id: W250
+  type: article
+  year: 2002
+  authors:
+  - Brue, Alan W.
+  - Oakland, Thomas D.
+  title: "Alternative treatments for attention-deficit/hyperactivity disorder: does evidence support their use?"
+  venue: Alternative Therapies in Health and Medicine
+  doi: null
+  url: https://pubmed.ncbi.nlm.nih.gov/11795624
+  topics:
+  - other
+  sourceIds:
+  - S20
+- id: W251
+  type: article
+  year: 2003
+  authors:
+  - Oakland, Thomas
+  title: "Examination for professional practice in psychology: Some implications for the professional preparation of school psychologists"
+  venue: PsycEXTRA Dataset
+  doi: 10.1037/e537392009-004
+  url: https://doi.org/10.1037/e537392009-004
+  topics:
+  - ethics-professional
+  sourceIds:
+  - S19
+- id: W252
+  type: article
+  year: 2004
+  authors:
+  - Oakland, Thomas
+  title: "Learning disabilities internationally and in Brazil: issues to consider in developing services for brazilian students with learning disabilities"
+  venue: Avaliação Psicológica
+  doi: null
+  url: https://doaj.org/article/1cd45b23437042d09f74bb6dee344f4a
+  topics:
+  - international
+  sourceIds:
+  - S20
+- id: W253
+  type: chapter
+  year: 2004
+  authors:
+  - Oakland, Thomas
+  title: Selected Ethical Issues Relevant to Test Adaptations
+  venue: Adapting Educational and Psychological Tests for Cross-Cultural Assessment
+  doi: 10.4324/9781410611758-8
+  url: https://doi.org/10.4324/9781410611758-8
+  topics:
+  - test-adaptation
+  - ethics-professional
+  sourceIds:
+  - S19
+  - S20
+- id: W254
+  type: article
+  year: 2005
+  authors:
+  - Oakland, Thomas
+  title: "Commentary #1: What Is Multicultural School Psychology?"
+  doi: null
+  url: https://psycnet.apa.org/record/2005-09733-001
+  topics:
+  - other
+  sourceIds:
+  - S20
+- id: W255
+  type: article
+  year: 2005
+  authors:
+  - Oakland, Thomas
+  title: "International Status of Testing: A Brief Summary"
+  venue: PsycEXTRA Dataset
+  doi: 10.1037/e603892007-015
+  url: https://doi.org/10.1037/e603892007-015
+  topics:
+  - international
+  - assessment-general
+  sourceIds:
+  - S19
+- id: W256
+  type: article
+  year: 2005
+  authors:
+  - Oakland, Thomas
+  title: School Psychology Internationally
+  venue: PsycEXTRA Dataset
+  doi: 10.1037/e603892007-016
+  url: https://doi.org/10.1037/e603892007-016
+  topics:
+  - international
+  sourceIds:
+  - S19
+- id: W257
+  type: article
+  year: 2005
+  authors:
+  - Wechsler, Solange
+  - Oakland, Thomas
+  title: "Test Development and Use In Brazil: The Role of the Brazilian Institute of Psychological Assessment"
+  venue: PsycEXTRA Dataset
+  doi: 10.1037/e508602012-003
+  url: https://doi.org/10.1037/e508602012-003
+  topics:
+  - assessment-general
+  sourceIds:
+  - S19
+- id: W258
+  type: article
+  year: 2006
+  authors:
+  - Oakland, Thomas
+  - Merino-Soto, César
+  title: Aspectos individuales que influencian en el desempeño durante el examen psicológicas
+  doi: null
+  url: http://pepsic.bvsalud.org/scielo.php?script=sci_arttext&pid=S0103-84862006000200009
+  topics:
+  - other
+  sourceIds:
+  - S20
+- id: W259
+  type: article
+  year: 2006
+  authors:
+  - Wei, Youhua
+  - Oakland, Thomas D.
+  title: Factor Verification of the 2002 AAMR's Concept of Adaptive Behavior
+  venue: PsycEXTRA Dataset
+  doi: 10.1037/e532832007-001
+  url: https://doi.org/10.1037/e532832007-001
+  topics:
+  - adaptive-behavior
+  sourceIds:
+  - S19
+- id: W260
+  type: article
+  year: 2008
+  authors:
+  - Oakland, Thomas
+  title: Ethical Issues Associated with Test Use in Cross-Cultural Research
+  venue: PsycEXTRA Dataset
+  doi: 10.1037/e490432008-001
+  url: https://doi.org/10.1037/e490432008-001
+  topics:
+  - test-adaptation
+  - ethics-professional
+  sourceIds:
+  - S19
+- id: W261
+  type: article
+  year: 2008
+  authors:
+  - Gregoire, Jacques
+  - Oakland, Thomas
+  title: On the need to secure psychological test materials
+  venue: PsycEXTRA Dataset
+  doi: 10.1037/e508562012-010
+  url: https://doi.org/10.1037/e508562012-010
+  topics:
+  - assessment-general
+  sourceIds:
+  - S19
+- id: W262
+  type: article
+  year: 2009
+  authors:
+  - Byrne, Barbara M.
+  - Oakland, Thomas
+  - Leong, Frederick T. L.
+  - van de Vijver, Fons J. R.
+  - Hambleton, Ronald K.
+  - Cheung, Fanny M.
+  - Bartram, David
+  title: "A critical analysis of cross-cultural research and testing practices: Implications for improved education and training in psychology."
+  venue: Training and Education in Professional Psychology
+  doi: 10.1037/a0014516
+  url: https://doi.org/10.1037/a0014516
+  topics:
+  - test-adaptation
+  - assessment-general
+  sourceIds:
+  - S19
+- id: W263
+  type: article
+  year: 2009
+  authors:
+  - Callueng, Carmelo
+  - Oakland, Thomas
+  - Woolf, Steve
+  title: Influence of Adaptive Behavior on Residential and Vocational Independence of Adults With Intellectual Disabilities
+  venue: PsycEXTRA Dataset
+  doi: 10.1037/e626472009-001
+  url: https://doi.org/10.1037/e626472009-001
+  topics:
+  - adaptive-behavior
+  sourceIds:
+  - S19
+- id: W264
+  type: article
+  year: 2009
+  authors:
+  - León, Carmen
+  - Oakland, Thomas
+  - Wei, Youhua
+  - Berrios, María
+  title: Venezuelan Children Temperament Styles and Comparison with their United States Peers
+  venue: Interamerican Journal of Psychology
+  doi: null
+  url: https://doaj.org/article/019760959c2a4bce9cb782094687de16
+  topics:
+  - temperament-styles
+  sourceIds:
+  - S20
+- id: W265
+  type: article
+  year: 2010
+  authors:
+  - Peterson, David B.
+  - Mpofu, Elias
+  - Oakland, Thomas
+  title: Concepts and models in disability, functioning, and health.
+  doi: null
+  url: https://psycnet.apa.org/record/2009-17630-001
+  topics:
+  - other
+  sourceIds:
+  - S20
+- id: W266
+  type: article
+  year: 2011
+  authors:
+  - Callueng, Carmelo M.
+  - Oakland, Thomas
+  title: "Adaptive Behavior Assessment System-II Teacher/Daycare Provider Form--Ages 2-5: Its Factor Structure and Typology"
+  venue: PsycEXTRA Dataset
+  doi: 10.1037/e680972011-001
+  url: https://doi.org/10.1037/e680972011-001
+  topics:
+  - adaptive-behavior
+  - assessment-general
+  sourceIds:
+  - S19
+- id: W267
+  type: article
+  year: 2011
+  authors:
+  - Gintiliene, Grazina
+  - Oakland, Thomas
+  title: Advances and Challenges in Test Adaptation Research
+  venue: PsycEXTRA Dataset
+  doi: 10.1037/e578442014-053
+  url: https://doi.org/10.1037/e578442014-053
+  topics:
+  - test-adaptation
+  - assessment-general
+  sourceIds:
+  - S19
+- id: W268
+  type: article
+  year: 2011
+  authors:
+  - Oakland, Thomas
+  title: The status of test development and use internationally
+  venue: PsycEXTRA Dataset
+  doi: 10.1037/e523472012-003
+  url: https://doi.org/10.1037/e523472012-003
+  topics:
+  - international
+  - assessment-general
+  sourceIds:
+  - S19
+- id: W269
+  type: article
+  year: 2011
+  authors:
+  - Oakland, Thomas
+  title: The status of test development and use internationally
+  venue: PsycEXTRA Dataset
+  doi: 10.1037/e578442014-003
+  url: https://doi.org/10.1037/e578442014-003
+  topics:
+  - international
+  - assessment-general
+  sourceIds:
+  - S19
+- id: W270
+  type: article
+  year: 2012
+  authors:
+  - Callueng, Carmelo
+  - Oakland, Thomas D.
+  - Woolf, Steve
+  title: Contribution of Community Independence on Adaptive Behavior Beyond Intelligence in Adults With Intellectual Disabilities
+  venue: PsycEXTRA Dataset
+  doi: 10.1037/e665242012-001
+  url: https://doi.org/10.1037/e665242012-001
+  topics:
+  - adaptive-behavior
+  sourceIds:
+  - S19
+- id: W271
+  type: article
+  year: 2012
+  authors:
+  - Callueng, Carmelo
+  - Jones, Douglas
+  - Oakland, Thomas D.
+  title: International Knowledge Displayed by School Psychology Students in the United States
+  venue: PsycEXTRA Dataset
+  doi: 10.1037/e664522012-001
+  url: https://doi.org/10.1037/e664522012-001
+  topics:
+  - international
+  sourceIds:
+  - S19
+- id: W272
+  type: article
+  year: 2012
+  authors:
+  - Brown, Jacqueline A.
+  - Jimerson, Shane
+  - Oakland, Thomas D.
+  - Shahroozi, Reza
+  title: "International Perspectives: School Psychology Training and Practices Around the Globe"
+  venue: PsycEXTRA Dataset
+  doi: 10.1037/e645942012-001
+  url: https://doi.org/10.1037/e645942012-001
+  topics:
+  - international
+  sourceIds:
+  - S19
+- id: W273
+  type: article
+  year: 2013
+  authors:
+  - Oakland, Thomas D.
+  - Jimerson, Shane R.
+  title: "International school psychology: Contributions to psychological practice"
+  venue: PsycEXTRA Dataset
+  doi: 10.1037/e546342013-010
+  url: https://doi.org/10.1037/e546342013-010
+  topics:
+  - international
+  sourceIds:
+  - S19
+- id: W274
+  type: article
+  year: 2015
+  authors:
+  - Saklofske, Don
+  - van de Vijver, F.
+  - Oakland, Thomas
+  - Suzuki, Lisa A.
+  title: Group and cultural differences in assessing intelligence
+  doi: null
+  url: https://nyuscholars.nyu.edu/en/publications/group-and-cultural-differences-in-assessing-intelligence
+  topics:
+  - assessment-general
+  sourceIds:
+  - S20
+- id: W275
+  type: article
+  year: 2016
+  authors:
+  - Callueng, Carmelo
+  - Lee Hang, Desmond
+  - Gonzales, Richard DLC
+  - Ling-So'o, Ainslie
+  - Oakland, Thomas
+  title: Temperament Styles of Children from Samoa and the United States
+  venue: SSRN Electronic Journal
+  doi: 10.2139/ssrn.2746309
+  url: https://doi.org/10.2139/ssrn.2746309
+  topics:
+  - temperament-styles
+  sourceIds:
+  - S19
+- id: B003
+  type: book
+  year: 1977
+  authors:
+  - Oakland, Thomas
+  title: Psychological and educational assessment of minority children
+  venue: Brunner/Mazel
+  doi: null
+  url: https://openalex.org/W1937756688
+  topics:
+  - assessment-general
+  sourceIds:
+  - S20
+- id: B004
+  type: book
+  year: 2008
+  authors:
+  - Oakland, Thomas
+  - Harrison, Patti L.
+  title: "Adaptive behavior assessment system-II : clinical use and interpretation"
+  venue: Elsevier
+  doi: null
+  url: http://www.sciencedirect.com/science/book/9780123735867
+  topics:
+  - adaptive-behavior
+  - assessment-general
+  sourceIds:
+  - S20
+- id: B005
+  type: book
+  year: 2010
+  authors:
+  - Mpofu, Elias
+  - Oakland, Thomas
+  title: Assessment in rehabilitation and health
+  doi: null
+  url: https://openalex.org/W563979816
+  topics:
+  - assessment-general
+  sourceIds:
+  - S20
+- id: B006
+  type: book
+  year: 2010
+  authors:
+  - Mpofu, Elias
+  - Oakland, Thomas
+  title: "Rehabilitation and health assessment: Applying ICF guidelines"
+  venue: Springer
+  doi: null
+  url: https://openalex.org/W617716092
+  topics:
+  - assessment-general
+  sourceIds:
+  - S20
+- id: B007
+  type: book
+  year: 2013
+  authors:
+  - Saigh, Philip A.
+  - Oakland, Thomas
+  title: International Perspectives on Psychology in the Schools
+  venue: Routledge
+  doi: 10.4324/9780203771273
+  url: https://doi.org/10.4324/9780203771273
+  topics:
+  - international
+  sourceIds:
+  - S19
+- id: T003
+  type: test
+  year: 2012
+  authors:
+  - Oakland, Thomas
+  - Jones, Douglas
+  - Callueng, Carmelo
+  title: International Knowledge Questionnaire
+  venue: PsycTESTS Dataset
+  doi: 10.1037/t35067-000
+  url: https://doi.org/10.1037/t35067-000
+  topics:
+  - international
+  sourceIds:
+  - S19
