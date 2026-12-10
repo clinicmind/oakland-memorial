@@ -10,3 +10,6 @@ shots/
 .taste-skill/chrome-*
 shots/
 !docs/plan/shots/
+
+# scholar-kit API cache and generated reports
+.cache/
