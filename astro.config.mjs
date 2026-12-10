@@ -22,7 +22,7 @@ export default defineConfig({
   // CHECK_BUILD=1 建置給 skill 的 gate 檢查用（--root dist），連結才不會因 base 失效。正式部署不設這個變數。
   base: process.env.CHECK_BUILD ? '/' : BASE_PATH,
   trailingSlash: 'always',
-  integrations: [sitemap({ filter: (page) => !page.includes('learn-demo'), i18n: { defaultLocale: 'zh-hant', locales: { 'zh-hant': 'zh-Hant', en: 'en' } } })],
+  integrations: [sitemap({ filter: (page) => !page.includes('learn-demo') && !page.includes('/book/'), i18n: { defaultLocale: 'zh-hant', locales: { 'zh-hant': 'zh-Hant', en: 'en' } } })],
   i18n: {
     defaultLocale: 'zh-hant',
     locales: [

@@ -1,0 +1,293 @@
+---
+// 列印用紀念冊。只重用站上已有的內容（事實、已核准文字、學習單元、來源）。noindex，不進搜尋與 sitemap。
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import '../../styles/book.css';
+import credits from '../../../public/assets/img/credits.json';
+import { copy } from '../../i18n/home';
+import { authorList } from '../../i18n/works';
+import { ps, wk } from '../../i18n/pages';
+import { url } from '../../i18n/url';
+import { LOCALES, site, type Lang } from '../../../site.config';
+
+export function getStaticPaths() { return LOCALES.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const zh = lang === 'zh-hant';
+const t = ps[lang];
+const w = wk[lang];
+const ui = zh ? {
+  bookTitle: '紀念冊', compiled: '整理', toc: '目錄', ch: (n: number) => `第 ${n} 章`,
+  life: '生平', honors: '榮譽', places: '足跡', macau: '澳門歲月', legacy: '傳承', works: '學術貢獻精選',
+  units: '學習單元', glossary: '詞彙表', sources: '資料來源', credits: '照片來源', appendix: '附錄：自我檢核答案', colophon: '版權頁',
+  featured: '精選著作', by: '撰文：', macauNews: '來自系刊', answerOf: '答案',
+  creditsLead: '網站使用的照片都來自 Wikimedia Commons，授權如下。照片中沒有 ' + site.person.name + '，它們只是地點的替代照片。',
+  photoBy: '攝影', licence: '授權', built: '建置日期', online: '線上版', thisBook: '本冊網址',
+  licenceNote: '本冊文字依 CC BY-NC 4.0 授權，另有註明者除外。引文屬於其來源。照片依各自授權，見「照片來源」。',
+  sourcesLead: '每一句事實都標有來源編號。完整網址如下。', checked: '查證日期',
+} : {
+  bookTitle: 'Memorial book', compiled: 'Compiled by', toc: 'Contents', ch: (n: number) => `Chapter ${n}`,
+  life: 'Life', honors: 'Honors', places: 'Places', macau: 'The Macau years', legacy: 'Legacy', works: 'Selected works',
+  units: 'Learning units', glossary: 'Glossary', sources: 'Sources', credits: 'Photograph credits', appendix: 'Appendix: self-check answers', colophon: 'Colophon',
+  featured: 'Selected writing', by: 'By ', macauNews: 'From the department newsletter', answerOf: 'Answer',
+  creditsLead: 'The photographs on the website come from Wikimedia Commons under the licences shown. None shows ' + site.person.name + '. They stand in for his places.',
+  photoBy: 'by', licence: 'Licence', built: 'Built on', online: 'Online edition', thisBook: 'This book online',
+  licenceNote: 'The text of this book is licensed CC BY-NC 4.0 unless noted. Quotations belong to their sources. Photographs carry their own licences, listed under Photograph credits.',
+  sourcesLead: 'Every fact carries a source number. Full addresses follow.', checked: 'Checked',
+};
+
+const facts = new Map((await getCollection('facts')).map((f) => [f.id, f.data]));
+const sources = (await getCollection('sources')).sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }));
+const timeline = (await getCollection('timeline')).sort((a, b) => a.data.year - b.data.year || (a.data.month ?? 0) - (b.data.month ?? 0));
+const page = async (slug: string) => {
+  const e = await getEntry('pages', `${lang}/${slug}`);
+  if (!e) throw new Error(`Missing pages/${lang}/${slug}.md`);
+  return { e, Content: (await render(e)).Content };
+};
+const life = await page('life');
+const honors = await page('honors');
+const places = await page('places');
+const macau = await page('macau');
+const legacy = await page('legacy');
+const abas = await page('tests/abas-3');
+const ssq = await page('tests/ssq');
+const LifeContent = life.Content;
+const MacauContent = macau.Content;
+const LegacyContent = legacy.Content;
+const simple = [[2, 'honors', ui.honors, honors], [3, 'places', ui.places, places]] as const;
+
+const allWorks = (await getCollection('works')).map((x) => ({ id: x.id, ...x.data }));
+allWorks.sort((a, b) => b.year - a.year || a.title.localeCompare(b.title));
+const tests = allWorks.filter((x) => x.type === 'test');
+const books = allWorks.filter((x) => x.type === 'book');
+const featured = copy[lang].writing.items;
+const testPages: Record<string, typeof abas> = { T001: ssq, T002: abas };
+const groupFactIds = (p: typeof abas) => p.e.data.groups.flatMap((g) => g.factIds);
+
+const unitSlugs = ['adaptive-behavior', 'temperament-styles', 'test-adaptation', 'international-school-psychology', 'professional-ethics'];
+const units = await Promise.all(unitSlugs.map(async (s) => {
+  const e = await getEntry('learn', `${lang}/${s}`);
+  if (!e) throw new Error(`Missing learn/${lang}/${s}.md`);
+  const { Content } = await render(e);
+  // 附錄用：從原始 Markdown 取出自我檢核的題幹與答案。
+  const body = e.body ?? '';
+  const sec = body.split(/^## /m).find((x) => /^(Self-check|自我檢核)/.test(x)) ?? '';
+  const stems = [...sec.matchAll(/^\d+\.\s+(.+)$/gm)].map((m) => m[1].trim());
+  const clean = (x: string) => x.replace(/\s*\[N-[^\]]+\]/g, '').trim();
+  const answers = [...sec.matchAll(/^\s*\*\*(?:Answer|答案)[:：]?\*\*\s*[:：]?\s*(.+)$/gm)].map((m) => clean(m[1]));
+  return { slug: s, e, Content, qa: answers.map((a, i) => ({ stem: stems[i] ?? '', answer: a })) };
+}));
+
+const glossary = (await getCollection('glossary')).filter((g) => g.id.startsWith(`${lang}/`)).sort((a, b) => a.data.title.localeCompare(b.data.title, lang));
+const photos = (credits as { photos: { id: string; alt: string; by: string; licence: string; licenceUrl: string; page: string }[] }).photos;
+
+const numbered = [
+  ['life', ui.life], ['honors', ui.honors], ['places', ui.places], ['macau', ui.macau], ['legacy', ui.legacy],
+  ['works', ui.works], ['units', ui.units], ['glossary', ui.glossary], ['sources', ui.sources], ['credits', ui.credits],
+] as const;
+const builtOn = new Date().toISOString().slice(0, 10);
+const siteHome = new URL(url(lang), Astro.site).href;
+const bookUrl = new URL(url(lang, 'book/'), Astro.site).href;
+---
+<Base lang={lang} title={`${ui.bookTitle} | ${site.person.name}`} description={site.title[lang]} path="book/" noindex alternates={false}>
+  <div class="book" data-pagefind-ignore>
+    <section class="book-title" aria-labelledby="bt">
+      <p class="book-kicker">{ui.bookTitle}</p>
+      <h1 id="bt">{site.person.name}</h1>
+      <p class="book-years">{site.person.born}-{site.person.died}</p>
+      <p class="book-site">{site.title[lang]}</p>
+      <p class="book-org">{ui.compiled}{zh ? '：' : ' '}{site.organizer[lang]}</p>
+    </section>
+
+    <nav class="chapter" aria-labelledby="toc-h">
+      <h1 id="toc-h">{ui.toc}</h1>
+      <ol class="toc">
+        {numbered.map(([id, name], i) => <li><a href={`#ch-${id}`}><span class="toc-n">{ui.ch(i + 1)}</span> {name}</a></li>)}
+        <li><a href="#ch-appendix">{ui.appendix}</a></li>
+        <li><a href="#ch-colophon">{ui.colophon}</a></li>
+      </ol>
+    </nav>
+
+    <section class="chapter" id="ch-life">
+      <h1><span class="chap-n">{ui.ch(1)}</span>{ui.life}</h1>
+      <div class="lead"><LifeContent /></div>
+      {life.e.data.groups.map((g) => (
+        <div class="fact-group">
+          <h2>{g.title}</h2>
+          <ul class="fact-list">
+            {g.factIds.map((id) => {
+              const f = facts.get(id);
+              if (!f) throw new Error(`Unknown fact ${id}`);
+              return <li>{f.claim[lang]}{f.sourceIds.map((s) => <a class="src-ref" href={`#src-${s}`}>{s}</a>)}
+                {site.deathNotice && id === site.deathNotice.factId && <> <a class="ext" href={site.deathNotice.url} lang="en">{site.deathNotice.label[lang]}</a></>}</li>;
+            })}
+          </ul>
+        </div>
+      ))}
+      <h2>{t.timeline}</h2>
+      <ol class="tl-print">
+        {timeline.map((x) => <li><span class="yr">{x.data.year}</span><span>{x.data.title[lang]}{x.data.sourceIds.map((s) => <a class="src-ref" href={`#src-${s}`}>{s}</a>)}</span></li>)}
+      </ol>
+    </section>
+
+    {simple.map(([n, id, name, p]) => {
+      const C = p.Content;
+      return (
+        <section class="chapter" id={`ch-${id}`}>
+          <h1><span class="chap-n">{ui.ch(n)}</span>{name}</h1>
+          <div class="lead"><C /></div>
+          {p.e.data.groups.map((g) => (
+            <div class="fact-group">
+              <h2>{g.title}</h2>
+              <ul class="fact-list">
+                {g.factIds.map((fid) => {
+                  const f = facts.get(fid);
+                  if (!f) throw new Error(`Unknown fact ${fid}`);
+                  return <li>{f.claim[lang]}{f.sourceIds.map((s) => <a class="src-ref" href={`#src-${s}`}>{s}</a>)}</li>;
+                })}
+              </ul>
+            </div>
+          ))}
+        </section>
+      );
+    })}
+
+    <section class="chapter" id="ch-macau">
+      <h1><span class="chap-n">{ui.ch(4)}</span>{ui.macau}</h1>
+      <div class="story"><MacauContent /></div>
+      <p class="byline">{ui.by}{site.organizer[lang]}</p>
+      <div class="fact-group">
+        <h2>{ui.macauNews}</h2>
+        <ul class="fact-list"><li>{facts.get('F16')!.claim[lang]}{facts.get('F16')!.sourceIds.map((s) => <a class="src-ref" href={`#src-${s}`}>{s}</a>)}</li></ul>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch-legacy">
+      <h1><span class="chap-n">{ui.ch(5)}</span>{ui.legacy}</h1>
+      <div class="story"><LegacyContent /></div>
+      <p class="byline">{ui.by}{site.organizer[lang]}</p>
+    </section>
+
+    <section class="chapter" id="ch-works">
+      <h1><span class="chap-n">{ui.ch(6)}</span>{ui.works}</h1>
+      <p class="lead">{w.lead}</p>
+      <h2>{w.tests}</h2>
+      <ul class="work-list">
+        {tests.map((x) => (
+          <li>
+            <span lang="en" class="wt">{x.title}</span>
+            <span class="wmeta" lang="en">{authorList(x.authors)} ({x.year}). {x.venue}</span>
+            {testPages[x.id] && (
+              <ul class="fact-list">
+                {groupFactIds(testPages[x.id]).map((fid) => {
+                  const f = facts.get(fid)!;
+                  return <li>{f.claim[lang]}{f.sourceIds.map((s) => <a class="src-ref" href={`#src-${s}`}>{s}</a>)}</li>;
+                })}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+      <h2>{w.books}</h2>
+      <ul class="work-list">
+        {books.map((x) => (
+          <li>
+            <span lang="en" class="wt">{x.title}</span>
+            <span class="wmeta" lang="en">{authorList(x.authors)} ({x.year}). {x.venue}</span>
+            {x.url && <a class="ext" href={x.url} lang="en">{x.url}</a>}
+          </li>
+        ))}
+      </ul>
+      <h2>{ui.featured}</h2>
+      <ul class="work-list">
+        {featured.map((x) => (
+          <li>
+            <span lang="en" class="wt">{x.name}</span>
+            <span class="wmeta" lang="en">{x.text} ({x.value})</span>
+            <a class="ext" href={x.href} lang="en">{x.href}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="chapter" id="ch-units">
+      <h1><span class="chap-n">{ui.ch(7)}</span>{ui.units}</h1>
+      {units.map((u, i) => {
+        const C = u.Content;
+        return (
+          <article class="unit-book" id={`unit-${u.slug}`}>
+            <h2 class="unit-title"><span class="chap-n">{i + 1}</span>{u.e.data.title}</h2>
+            <div class="unit"><div class="prose"><C /></div></div>
+          </article>
+        );
+      })}
+    </section>
+
+    <section class="chapter" id="ch-glossary">
+      <h1><span class="chap-n">{ui.ch(8)}</span>{ui.glossary}</h1>
+      <dl class="gloss-print">
+        {glossary.map((g) => <><dt>{g.data.title}</dt><dd>{g.data.description}</dd></>)}
+      </dl>
+    </section>
+
+    <section class="chapter" id="ch-sources">
+      <h1><span class="chap-n">{ui.ch(9)}</span>{ui.sources}</h1>
+      <p class="lead">{ui.sourcesLead}</p>
+      <ol class="src-print">
+        {sources.map((s) => (
+          <li id={`src-${s.id}`}>
+            <span class="sid">{s.id}</span>
+            <span lang="en">{s.data.title}</span>
+            {s.data.url && <span class="surl" lang="en">{s.data.url}</span>}
+            {s.data.quote && <span class="snote" lang="en">“{s.data.quote}”</span>}
+            {s.data.note && <span class="snote" lang="en">{s.data.note}</span>}
+            <span class="snote">{ui.checked}: {s.data.accessedOn ?? t.unopened}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="chapter" id="ch-credits">
+      <h1><span class="chap-n">{ui.ch(10)}</span>{ui.credits}</h1>
+      <p class="lead">{ui.creditsLead}</p>
+      <ul class="credit-list">
+        {photos.map((p) => (
+          <li>
+            <span lang="en">{p.alt}</span>
+            <span class="snote">{ui.photoBy} <span lang="en">{p.by}</span>, {ui.licence}: <span lang="en">{p.licence}</span></span>
+            <span class="surl" lang="en">{p.page}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="chapter" id="ch-appendix">
+      <h1>{ui.appendix}</h1>
+      {units.filter((u) => u.qa.length > 0).map((u) => (
+        <div class="qa-unit">
+          <h2>{u.e.data.title}</h2>
+          <ol class="qa-list">
+            {u.qa.map((q) => <li><span class="qa-stem">{q.stem}</span><span class="qa-ans"><strong>{ui.answerOf}</strong> {q.answer}</span></li>)}
+          </ol>
+        </div>
+      ))}
+    </section>
+
+    <section class="chapter colophon" id="ch-colophon">
+      <h1>{ui.colophon}</h1>
+      <p>{site.title[lang]}</p>
+      <p>{ui.online}: <span class="surl">{siteHome}</span></p>
+      <p>{ui.thisBook}: <span class="surl">{bookUrl}</span></p>
+      <p>{ui.built}: {builtOn}</p>
+      <p>{ui.licenceNote}</p>
+      <p>{ui.compiled}{zh ? '：' : ' '}{site.organizer[lang]}</p>
+    </section>
+  </div>
+  <script is:inline>
+    // 內文裡指向來源頁的小標籤，改成冊內錨點。
+    document.querySelectorAll('a.src-ref').forEach(function (a) {
+      var m = /#(.+)$/.exec(a.getAttribute('href') || '');
+      if (m && m[1].indexOf('src-') !== 0) a.setAttribute('href', '#src-' + m[1]);
+    });
+    document.querySelectorAll('.quiz-answer').forEach(function (d) { d.remove(); });
+  </script>
+</Base>

@@ -1,0 +1,28 @@
+---
+// 紀念冊下載區塊（雙語）。由合併者放到首頁或生平頁。PDF 由 npm run book 產生，放在 public/assets/book/。
+import { existsSync, statSync } from 'node:fs';
+import { site, type Lang } from '../../site.config';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const zh = lang === 'zh-hant';
+const file = `oakland-memorial-${lang}.pdf`;
+const href = `${import.meta.env.BASE_URL}/assets/book/${file}`.replace(/\/{2,}/g, '/');
+const path = `public/assets/book/${file}`;
+const mb = existsSync(path) ? (statSync(path).size / 1048576).toFixed(1) : null;
+const t = zh
+  ? { h: '紀念冊（PDF）', p: '生平、榮譽、足跡、澳門歲月、傳承、學習單元、詞彙與來源，編成一本可列印的小冊。', a: '下載 PDF', meta: 'A4，可列印' }
+  : { h: 'Memorial book (PDF)', p: 'Life, honors, places, the Macau years, legacy, learning units, glossary and sources, gathered in one printable book.', a: 'Download PDF', meta: 'A4, printable' };
+---
+<aside class="book-dl" aria-labelledby="book-dl-h">
+  <h2 id="book-dl-h" class="t-h3">{t.h}</h2>
+  <p class="t-small">{t.p}</p>
+  <p class="t-small">
+    <a class="link" href={href} download>{t.a}</a>
+    <span> ({t.meta}{mb ? `, ${mb} MB` : ''})</span>
+  </p>
+</aside>
+<style>
+  .book-dl { max-width: 40rem; margin: 32px 0; padding: 16px 0; border-top: 1px solid var(--line, #d5dce0); }
+  .book-dl h2 { margin: 0 0 6px; }
+  .book-dl p { margin: 0 0 6px; color: var(--muted, #5d6b72); }
+</style>
