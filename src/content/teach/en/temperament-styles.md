@@ -12,7 +12,7 @@ For lecturers and clinical supervisors. Pair this kit with the unit "Temperament
 By the end of the session, learners can:
 
 1. Define temperament and name the four bipolar style pairs [N-T2-8] [N-T2-3].
-2. Explain the difference between a preference and an ability [N-T2-1].
+2. Explain why the questionnaire's purpose is framed as describing preferences and styles [N-T2-1], and how a preference differs from an ability.
 3. Explain why a group difference does not predict one child [N-T2-5].
 4. Propose two teaching adjustments that build on a student's strengths [N-T2-2].
 
@@ -26,7 +26,7 @@ By the end of the session, learners can:
 
 ## Discussion questions
 
-1. Why does the model describe preferences rather than abilities [N-T2-1]?
+1. The questionnaire describes preferences and styles [N-T2-1]. How is a preference different from an ability, and why does that matter when we talk about a student?
 2. If two children show the same behavior, why may the origin differ [N-T2-8]?
 3. Name one way a teacher can let students use a strength and then support a weakness [N-T2-2].
 4. When may a comparison between two countries mislead [N-T2-4] [N-T2-7]?
@@ -44,7 +44,7 @@ Questions:
 2. Which strengths could Ms. Osei build on?
 3. What should a teacher not conclude from what she sees?
 
-*Facilitator notes.* Temperament means stylistic, relatively stable tendencies to act and react [N-T2-8]. The pairs describe preferences, not ability [N-T2-1]. Oakland and Joyce encourage teachers to let students use their strengths, overcome weaknesses and understand themselves and others [N-T2-2]. The Student Styles Questionnaire is a measure for students aged 8 through 17 [N-T2-6]. The unit advises using tests through qualified professionals. Observation alone gives a hypothesis, not a label.
+*Facilitator notes.* Temperament means stylistic, relatively stable tendencies to act and react [N-T2-8]. The questionnaire's stated purpose is to detect differences in students' preferences, temperaments and personal styles [N-T2-1]. Oakland and Joyce encourage teachers to let students use their strengths, overcome weaknesses and understand themselves and others [N-T2-2]. The Student Styles Questionnaire is a measure for students aged 8 through 17 [N-T2-6]. The unit advises using tests through qualified professionals. Observation alone gives a hypothesis, not a label.
 
 <h2 class="vignette" id="case-b">Case vignette B (fictional)</h2>
 
