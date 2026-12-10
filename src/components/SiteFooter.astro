@@ -9,6 +9,8 @@ const at = (id: string) => (home ? `#${id}` : `${url(lang)}#${id}`);
 const share = shareHref(lang);
 const top = home ? '#top' : url(lang);
 const nav = [['life', c.nav.life], ['work', c.nav.work], ['learn', c.nav.learn], ['writing', c.nav.writing], ['macau', c.nav.macau], ['memories', c.nav.memories]] as const;
+const book = `${import.meta.env.BASE_URL}/assets/book/oakland-memorial-${lang}.pdf`.replace(/\/{2,}/g, '/');
+const r = c.footer.res;
 const arrow = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>`;
 ---
   <footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
@@ -19,7 +21,7 @@ const arrow = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
       </div>
       <div class="closing__links">
         <div class="grid">
-          <div class="span-6 stack-4">
+          <div class="span-3 stack-4">
             <a class="nav__logo" href={top}>{site.person.name}</a>
             <p class="footer__lede">{c.footer.lede}</p>
           </div>
@@ -37,6 +39,14 @@ const arrow = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
             <li><a href={url(lang, 'memories/')}>{c.footer.links.memorial}</a></li>
             <li><a href={url(lang, 'sources/')}>{c.footer.links.sources}</a></li>
             <li><a href={url(lang, 'search/')}>{c.footer.links.search}</a></li>
+          </ul></div>
+          <div class="span-3 footer__col"><h3>{c.footer.colC}</h3><ul>
+            <li><a href={url(lang, 'data/')}>{r.data}</a></li>
+            <li><a href={url(lang, 'works/insights/')}>{r.insights}</a></li>
+            <li><a href={book} download>{r.book}</a></li>
+            <li><a href={url(lang, 'learn/#kits')}>{r.kits}</a></li>
+            <li><a href="https://github.com/clinicmind/oakland-memorial/tree/main/docs/oral-history" rel="noopener" target="_blank">{r.oral}</a></li>
+            <li><a href="https://github.com/clinicmind/oakland-memorial/blob/main/docs/TEMPLATE_GUIDE.md" rel="noopener" target="_blank">{r.reuse}</a></li>
           </ul></div>
         </div>
         <div class="footer__legal">

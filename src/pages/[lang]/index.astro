@@ -99,7 +99,7 @@ const arrow = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
       <section class="section ground-surface" id="learn" style="--h: 1" aria-labelledby="learn-h">
       <div class="wrap grid grid--middle">
         <div class="span-6">
-          <div class="section-head"><h2 id="learn-h">{c.learn.h2}</h2><p>{c.learn.lead}</p></div>
+          <div class="section-head"><h2 id="learn-h">{c.learn.h2}</h2><p>{c.learn.lead} <a class="link" href={url(lang, 'learn/#kits')}>{c.more.kits}</a></p></div>
           <ul class="rows">
             {c.learn.items.map((it, i) => (
               <li><span class="rows__name"><a href={url(lang, `learn/${unitSlugs[i]}/`)}>{it.name}</a></span><p>{it.text}</p><span class="rows__value">{it.value}</span></li>
@@ -113,7 +113,7 @@ const arrow = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
     <section class="section ground-surface" id="writing" style="--h: 1" aria-labelledby="writing-h">
       <div class="wrap grid grid--middle">
         <div class="span-6">
-          <div class="section-head"><h2 id="writing-h">{c.writing.h2}</h2><p>{c.writing.lead} <a class="link" href={url(lang, 'works/#browser')}>{c.more.writing}</a></p></div>
+          <div class="section-head"><h2 id="writing-h">{c.writing.h2}</h2><p>{c.writing.lead} <a class="link" href={url(lang, 'works/#browser')}>{c.more.writing}</a> <a class="link" href={url(lang, 'works/insights/')}>{c.more.insights}</a> <a class="link" href={url(lang, 'data/')}>{c.more.data}</a></p></div>
           <ul class="rows">
             {c.writing.items.map((it) => (
               <li><span class="rows__name"><a class="link" href={it.href} rel="noopener" target="_blank" lang="en">{it.name}</a></span><p>{it.text}</p><span class="rows__value">{it.value}</span></li>
@@ -146,3 +146,9 @@ const arrow = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
 
   <SiteFooter lang={lang} home />
 </Base>
+<style is:global>
+  @media (max-width: 820px) {
+    .rows__name a { position: relative; }
+    .rows__name a::before { content: ''; position: absolute; inset: -13px 0; }
+  }
+</style>

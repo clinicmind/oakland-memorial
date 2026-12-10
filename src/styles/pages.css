@@ -27,6 +27,7 @@
 .src-table tr:target { background: color-mix(in oklab, var(--accent) 8%, transparent); }
 .work-list { list-style: none; margin: 0; padding: 0; }
 .work-list li { padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
+.work-list .wt { display: block; font-weight: 500; }
 .work-list .wmeta { display: block; color: var(--muted); font-size: var(--t-small); }
 .dl-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); margin: 0 0 var(--s-4); }
 .dl-row[hidden] { display: none; }
