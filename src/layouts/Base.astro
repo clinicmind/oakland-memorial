@@ -5,6 +5,8 @@ import '@fontsource/noto-sans-tc/500.css';
 import albertLatin from '@fontsource-variable/albert-sans/files/albert-sans-latin-wght-normal.woff2?url';
 import { DEFAULT_LANG, HTML_LANG, LOCALES, PREVIEW, site, type Lang } from '../../site.config';
 import { url } from '../i18n/url';
+import { getCollection } from 'astro:content';
+import { buildJsonLd, ldScript, type FactRec, type SourceRec, type WorkRec } from '../i18n/openData';
 
 interface Props {
   lang: Lang;
@@ -23,6 +25,22 @@ const pageUrl = new URL(url(lang, path), Astro.site).href;
 // 分享圖：每種語言一張 1200x630 PNG（scripts/make-og.mjs 產生，放在 public/assets/og/）。
 const shareImage = ogImage ?? new URL(a(`og/og-${lang}.png`), Astro.site).href;
 const zh = lang === 'zh-hant';
+// JSON-LD（schema.org）：全站 WebSite；首頁與生平頁加 Person；著作頁 ItemList；學習單元 LearningResource；資料頁 Dataset。
+// 內容只來自狀態 V 的事實（見 src/i18n/openData.ts）。404 不輸出。
+const ldPath = path.startsWith('/') ? path.slice(1) : path;
+let ldGraph: object[] = [];
+if (alternates) {
+  const siteRoot = new URL(`${import.meta.env.BASE_URL}/`.replace(/\/{2,}/g, '/'), Astro.site).href;
+  const needData = ldPath === '' || ldPath === 'life/' || ldPath === 'works/';
+  const facts = needData ? (await getCollection('facts')).map((f) => ({ id: f.id, ...f.data }) as FactRec) : [];
+  const sources = needData ? (await getCollection('sources')).map((s) => ({ id: s.id, ...s.data }) as SourceRec) : [];
+  const works = ldPath === 'works/' ? (await getCollection('works')).map((w) => ({ id: w.id, ...w.data }) as WorkRec) : [];
+  const unit = ldPath.startsWith('learn/') && ldPath !== 'learn/' ? (await getCollection('learn')).find((u) => u.id === `${lang}/${ldPath.split('/')[1]}`) : undefined;
+  ldGraph = buildJsonLd({
+    lang, siteUrl: siteRoot, pageUrl, path: ldPath, facts, sources, works, title, description,
+    learn: unit ? { title: unit.data.title, description: unit.data.description } : null,
+  }).graph;
+}
 ---
 <!doctype html>
 <!-- type: service. deal (fixed by docs/plan/DESIGN_SPEC.md section 2): palette cool-white-slate, type albert, radius soft,
@@ -67,6 +85,7 @@ const zh = lang === 'zh-hant';
     <link rel="stylesheet" href={a('icons/icon.css')} />
     <link rel="stylesheet" href={a('ui/base.css')} />
     <link rel="stylesheet" href={a('diagrams/diagram.css')} />
+    {ldGraph.length > 0 && <script type="application/ld+json" set:html={ldScript(ldGraph)} />}
     <slot name="head" />
     <style is:inline set:html={`:root {
   --p-bg: #f7f9fa; --p-surface: #ecf0f2; --p-ink: #1f3038; --p-muted: #5d6b72;

@@ -1,0 +1,88 @@
+---
+import Page from '../../layouts/Page.astro';
+import { LOCALES, site, type Lang } from '../../../site.config';
+import { loadExports } from '../../i18n/openDataLoad';
+import { ATTRIBUTION, LICENSE } from '../../i18n/openData';
+
+export function getStaticPaths() { return LOCALES.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const d = await loadExports();
+const href = (f: string) => `${import.meta.env.BASE_URL}/data/${f}`.replace(/\/{2,}/g, '/');
+const lastChecked = d.facts.map((f) => f.checkedOn).filter(Boolean).sort().at(-1);
+const pageUrl = new URL(`${import.meta.env.BASE_URL}/data/`.replace(/\/{2,}/g, '/'), Astro.site).href;
+const files = [
+  { f: 'facts.json', n: d.facts.length, en: 'Checked facts. Each record has the claim in English and Traditional Chinese, source IDs, check date, and the supporting quote where we have one.', zh: '已查證的事實。每筆有中英文陳述、來源編號、核對日期，有佐證原文時附上。' },
+  { f: 'facts.csv', n: d.facts.length, en: 'The same facts as a spreadsheet. UTF-8 with a byte order mark, so Excel reads Chinese correctly.', zh: '同一批事實的試算表版。UTF-8 並含 BOM，Excel 可正確顯示中文。' },
+  { f: 'sources.json', n: d.sources.length, en: 'The sources that the records above cite, with title, address and date we opened them.', zh: '上列紀錄所引用的來源：標題、網址、我們打開核對的日期。' },
+  { f: 'works.json', n: d.works.length, en: 'The works catalogue: books, chapters, articles and two tests. It comes from Crossref and is not complete.', zh: '著作目錄：書、章節、期刊論文和兩套測驗。資料來自 Crossref，並不完整。' },
+  { f: 'works.csv', n: d.works.length, en: 'The works catalogue as a spreadsheet.', zh: '著作目錄的試算表版。' },
+  { f: 'timeline.json', n: d.timeline.length, en: 'Timeline events, each linked to the facts and sources behind it.', zh: '年表事件，每筆連到對應的事實與來源。' },
+];
+const t = {
+  en: {
+    title: 'Open data', lead: 'The facts, sources, works and timeline on this site are available as files. You may download, reuse and cite them.',
+    files: 'Files', file: 'File', what: 'What it contains', records: 'Records',
+    licH: 'Licence', lic: [`The data files are released under ${LICENSE.name}. You may copy, adapt and redistribute them, including for commercial use, if you give credit.`, 'Facts themselves are not copyrightable. The licence covers our selection, wording and arrangement.', 'Quotations belong to their sources and keep the licence of those sources. The works catalogue lists bibliographic details only. It does not include abstracts or full texts.'],
+    citeH: 'How to cite', citeLead: 'Use this credit line:', apa: 'APA 7 style:',
+    apaText: `${site.cite.author}. (${site.cite.year}). Thomas D. Oakland open data [Data set]. ${pageUrl}`,
+    metH: 'How we checked',
+    met: ['We open the source itself, not a search summary.', 'We copy the supporting words into the record as the quote.', 'We mark a fact V only when the source matches the claim. Only V facts are in these files.', 'When two sources disagree, we do not choose. We leave the fact out, and the Sources page explains the conflict.', 'We write the date of the check in checkedOn.'],
+    limH: 'Limits', lim: ['Works counts describe this catalogue only. They are not the total of what he published.', 'Statements from the site organiser are not in these files.', `Last check date in the facts: ${lastChecked ?? 'none'}.`],
+    back: 'Sources page', backHref: 'sources/', fmt: 'Each page also carries schema.org JSON-LD in its source.',
+  },
+  'zh-hant': {
+    title: '開放資料', lead: '本站的事實、來源、著作與年表都提供檔案下載。你可以下載、重用與引用。',
+    files: '檔案', file: '檔案', what: '內容', records: '筆數',
+    licH: '授權', lic: [`資料檔採用 ${LICENSE.name} 授權。你可以複製、改編與再散布，包括商業使用，但要標示出處。`, '事實本身不受著作權保護。授權涵蓋的是我們的選取、文字與編排。', '引文屬於原來源，沿用原來源的授權。著作目錄只列書目資料，不含摘要或全文。'],
+    citeH: '如何引用', citeLead: '請使用這行出處標示：', apa: 'APA 7 格式：',
+    apaText: `${site.cite.author}. (${site.cite.year}). Thomas D. Oakland open data [Data set]. ${pageUrl}`,
+    metH: '查證方法',
+    met: ['我們打開來源原文，不只看搜尋摘要。', '把佐證的原文字句抄進紀錄的 quote 欄。', '來源與陳述相符，才標為 V。這些檔案只收 V 的事實。', '兩個來源互相矛盾時，我們不替讀者選擇。該事實不收入，並在來源頁說明矛盾。', '核對日期寫在 checkedOn 欄。'],
+    limH: '限制', lim: ['著作筆數只代表這份目錄，不是他發表的總數。', '網站發起人的親述不在這些檔案裡。', `事實的最後核對日期：${lastChecked ?? '無'}。`],
+    back: '來源頁', backHref: 'sources/', fmt: '每個頁面的原始碼也有 schema.org JSON-LD 結構化資料。',
+  },
+}[lang];
+const desc = t.lead;
+const backHref = `${import.meta.env.BASE_URL}/${lang}/${t.backHref}`.replace(/\/{2,}/g, '/');
+---
+<Page lang={lang} title={t.title} description={desc} path="data/">
+  <div class="doc-block page-head"><div class="wrap"><div class="prose">
+    <h1 class="t-h2">{t.title}</h1>
+    <p class="t-lead">{t.lead}</p>
+  </div></div></div>
+
+  <div class="doc-block" aria-labelledby="files-h"><div class="wrap">
+    <div class="prose"><h2 id="files-h" class="t-h3">{t.files}</h2></div>
+    <table class="src-table">
+      <thead><tr><th scope="col">{t.file}</th><th scope="col">{t.what}</th><th scope="col">{t.records}</th></tr></thead>
+      <tbody>
+        {files.map((x) => (
+          <tr><th scope="row"><a class="link" href={href(x.f)} download>{x.f}</a></th><td>{lang === 'en' ? x.en : x.zh}</td><td>{x.n}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div></div>
+
+  <div class="doc-block" aria-labelledby="lic-h"><div class="wrap"><div class="prose">
+    <h2 id="lic-h" class="t-h3">{t.licH}</h2>
+    {t.lic.map((p) => <p>{p}</p>)}
+    <p class="t-small"><a class="link" href={LICENSE.url} rel="noopener" target="_blank">{LICENSE.url}</a></p>
+  </div></div></div>
+
+  <div class="doc-block" aria-labelledby="cite-h"><div class="wrap"><div class="prose">
+    <h2 id="cite-h" class="t-h3">{t.citeH}</h2>
+    <p>{t.citeLead}</p>
+    <p lang="en"><code>{ATTRIBUTION}</code></p>
+    <p>{t.apa}</p>
+    <p lang="en"><code>{t.apaText}</code></p>
+  </div></div></div>
+
+  <div class="doc-block" aria-labelledby="met-h"><div class="wrap"><div class="prose">
+    <h2 id="met-h" class="t-h3">{t.metH}</h2>
+    <ol>{t.met.map((m) => <li>{m}</li>)}</ol>
+    <p><a class="link" href={backHref}>{t.back}</a></p>
+    <h2 class="t-h3">{t.limH}</h2>
+    <ul>{t.lim.map((m) => <li>{m}</li>)}</ul>
+    <p class="t-small">{t.fmt}</p>
+  </div></div></div>
+</Page>

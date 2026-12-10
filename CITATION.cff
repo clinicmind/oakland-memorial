@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+type: dataset
+title: "Thomas D. Oakland memorial site: open data (facts, sources, works, timeline)"
+abstract: >-
+  Bilingual (Traditional Chinese and English) records about the school psychologist
+  Thomas D. Oakland (1939-2015). Each fact has status V (opened and checked against
+  its source), source IDs, a check date, and the supporting quote where available.
+  The works catalogue comes from Crossref and is not complete.
+authors:
+  - name: "臨床心語 (ClinicMind)"
+repository-code: "https://github.com/clinicmind/oakland-memorial"
+url: "https://clinicmind.github.io/oakland-memorial/en/data/"
+license: CC-BY-4.0
+date-released: "2026-12-10"
+keywords:
+  - school psychology
+  - adaptive behavior
+  - test adaptation
+  - memorial
+  - open data
