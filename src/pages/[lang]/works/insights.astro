@@ -22,7 +22,7 @@ const s1Alt = t.s1Alt(peak, d.periods[0], d.periods[d.periods.length - 1]);
 const s2Alt = t.s2Alt(d.topicRanges.map((r) => `${topicLabels[r.topic]}: ${t.range(r.first, r.last)}`).join('; '));
 const maxCollab = d.collaborators[0]?.records ?? 1;
 const maxVenue = d.venues[0]?.records ?? 1;
-const dupText = d.possibleDuplicates.map(([a, b]) => `${a} / ${b}`).join('; ');
+const mergeText = d.merges.map((m) => `${m.into} (${t.mergeAlso} ${m.from.join(', ')})`).join('; ');
 const checkedOn = '2026-11-20'; // 與 works 頁的資料說明相同
 ---
 <Page lang={lang} title={t.title} description={t.description} path="works/insights/">
@@ -105,7 +105,7 @@ const checkedOn = '2026-11-20'; // 與 works 頁的資料說明相同
           </li>
         ))}
       </ol>
-      {dupText && <p class="t-small">{t.s3Dup(dupText)}</p>}
+      {mergeText && <p class="t-small" lang={lang}>{t.s3Merge(mergeText)}</p>}
     </div></div>
   </div>
 
