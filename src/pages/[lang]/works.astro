@@ -5,6 +5,7 @@ import { type Lang } from '../../../site.config';
 import { wk } from '../../i18n/pages';
 import { url } from '../../i18n/url';
 import { authorList } from '../../i18n/works';
+import { insText } from '../../i18n/insights';
 
 export function getStaticPaths() { return (['zh-hant', 'en'] as const).map((lang) => ({ params: { lang } })); }
 const lang = Astro.params.lang as Lang;
@@ -30,6 +31,7 @@ const topicKeys = Object.keys(t.topics) as (keyof typeof t.topics)[];
         <a class="link" href={bibHref} download>{t.bib}</a>
         <a class="link" href={risHref} download>{t.ris}</a>
       </p>
+      <p class="t-small"><a class="link" href={url(lang, 'works/insights/')}>{insText[lang].link}</a></p>
     </div></div>
   </div>
 

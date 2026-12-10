@@ -1,0 +1,41 @@
+---
+// 每五年的紀錄數：全部紀錄一列，其後每個主題標籤一列（小倍數長條圖）。建置時產生的靜態 SVG。
+import type { Insights } from '../../i18n/insights';
+interface Props { data: Insights; topicLabels: Record<string, string>; total: string; unit: (n: number) => string; alt: string }
+const { data, topicLabels, total, unit, alt } = Astro.props;
+const W = 340, X0 = 8, SLOT = 26, TITLE = 14, NUM = 16, AXIS = 16;
+const n = data.periods.length;
+const topics = Object.keys(topicLabels).filter((k) => k in data.topicTotals);
+const maxTotal = Math.max(...data.periods.map((p) => p.records));
+const maxCell = Math.max(...data.periods.flatMap((p) => topics.map((t) => p.byTopic[t])));
+const rows = [
+  { key: 'all', title: `${total}: ${unit(data.recordCount)}`, h: 56, max: maxTotal, vals: data.periods.map((p) => p.records), axis: true },
+  ...topics.map((t, i) => ({ key: t, title: `${topicLabels[t]}: ${unit(data.topicTotals[t])}`, h: 30, max: maxCell, vals: data.periods.map((p) => p.byTopic[t]), axis: i === topics.length - 1 })),
+];
+let y = 0;
+const laid = rows.map((r) => {
+  const top = y;
+  const base = top + TITLE + NUM + r.h; // 長條底線
+  y = base + 6 + (r.axis ? AXIS : 0) + 10;
+  return { ...r, top, base };
+});
+const H = y;
+const xOf = (i: number) => X0 + i * SLOT;
+---
+<svg class="ins-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={alt} focusable="false">
+  {laid.map((r) => (
+    <g>
+      <text class="ins-t" x={X0} y={r.top + 12}>{r.title}</text>
+      <line class="ins-axis" x1={X0} x2={X0 + n * SLOT} y1={r.base} y2={r.base} />
+      {r.vals.map((v, i) => v > 0 && (
+        <g>
+          <rect class="ins-bar" x={xOf(i) + 4} width={SLOT - 8} y={r.base - (v / r.max) * r.h} height={(v / r.max) * r.h} />
+          <text class="ins-n" x={xOf(i) + SLOT / 2} y={r.base - (v / r.max) * r.h - 3} text-anchor="middle">{v}</text>
+        </g>
+      ))}
+      {r.axis && data.periods.map((p, i) => i % 2 === 0 && (
+        <text class="ins-l" x={xOf(i) + 2} y={r.base + 16}>{p.start}</text>
+      ))}
+    </g>
+  ))}
+</svg>

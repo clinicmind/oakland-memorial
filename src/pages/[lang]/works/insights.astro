@@ -1,0 +1,138 @@
+---
+import { getCollection } from 'astro:content';
+import Page from '../../../layouts/Page.astro';
+import PeriodChart from '../../../components/insights/PeriodChart.astro';
+import RangeChart from '../../../components/insights/RangeChart.astro';
+import '../../../styles/insights.css';
+import { type Lang } from '../../../../site.config';
+import { wk } from '../../../i18n/pages';
+import { url } from '../../../i18n/url';
+import { computeInsights, insText } from '../../../i18n/insights';
+
+export function getStaticPaths() { return (['zh-hant', 'en'] as const).map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const t = insText[lang];
+const topicLabels: Record<string, string> = wk[lang].topics;
+const MIN_C = 3, MIN_V = 3;
+const works = (await getCollection('works')).map((w) => ({ id: w.id, ...w.data }));
+const d = computeInsights(works, { minCollab: MIN_C, minVenue: MIN_V });
+const topics = Object.keys(topicLabels).filter((k) => k in d.topicTotals);
+const peak = d.periods.reduce((a, b) => (b.records > a.records ? b : a));
+const s1Alt = t.s1Alt(peak, d.periods[0], d.periods[d.periods.length - 1]);
+const s2Alt = t.s2Alt(d.topicRanges.map((r) => `${topicLabels[r.topic]}: ${t.range(r.first, r.last)}`).join('; '));
+const maxCollab = d.collaborators[0]?.records ?? 1;
+const maxVenue = d.venues[0]?.records ?? 1;
+const dupText = d.possibleDuplicates.map(([a, b]) => `${a} / ${b}`).join('; ');
+const checkedOn = '2026-11-20'; // 與 works 頁的資料說明相同
+---
+<Page lang={lang} title={t.title} description={t.description} path="works/insights/">
+  <div class="doc-block page-head">
+    <div class="wrap"><div class="prose">
+      <p class="t-small"><a class="link" href={url(lang, 'works/')}>{t.back}</a></p>
+      <h1 class="t-h2">{t.title}</h1>
+      <p class="t-lead">{t.lead}</p>
+      <p class="ins-frame t-small">{t.frame}</p>
+    </div></div>
+  </div>
+
+  <div class="doc-block" aria-labelledby="ins1-h">
+    <div class="wrap"><div class="prose">
+      <h2 id="ins1-h" class="t-h3">{t.s1}</h2>
+      <p>{t.s1p}</p>
+      <figure class="ins-fig">
+        <PeriodChart data={d} topicLabels={topicLabels} total={t.s1Total} unit={t.unit} alt={s1Alt} />
+        <figcaption class="ins-cap">{t.caveat}</figcaption>
+      </figure>
+      <details class="ins-det">
+        <summary>{t.tableOpen}</summary>
+        <p class="t-small">{t.caveat}. {t.tagsNote}</p>
+        <div class="ins-scroll" role="region" tabindex="0" aria-label={`${t.s1}: ${t.tableOpen}`}>
+          <table class="ins-table">
+            <thead><tr>
+              <th scope="col">{t.period}</th>
+              <th scope="col" class="num">{t.total}</th>
+              {topics.map((k) => <th scope="col" class="num">{topicLabels[k]}</th>)}
+            </tr></thead>
+            <tbody>
+              {d.periods.map((p) => (
+                <tr><th scope="row">{p.label}</th><td class="num">{p.records}</td>{topics.map((k) => <td class="num">{p.byTopic[k]}</td>)}</tr>
+              ))}
+            </tbody>
+            <tfoot><tr><th scope="row">{t.sumRow}</th><td class="num">{d.recordCount}</td>{topics.map((k) => <td class="num">{d.topicTotals[k]}</td>)}</tr></tfoot>
+          </table>
+        </div>
+      </details>
+    </div></div>
+  </div>
+
+  <div class="doc-block" aria-labelledby="ins2-h">
+    <div class="wrap"><div class="prose">
+      <h2 id="ins2-h" class="t-h3">{t.s2}</h2>
+      <p>{t.s2p}</p>
+      <figure class="ins-fig">
+        <RangeChart data={d} topicLabels={topicLabels} range={t.range} alt={s2Alt} />
+        <figcaption class="ins-cap">{t.caveat}</figcaption>
+      </figure>
+      <details class="ins-det">
+        <summary>{t.s2Table}</summary>
+        <p class="t-small">{t.caveat}.</p>
+        <div class="ins-scroll" role="region" tabindex="0" aria-label={`${t.s2}: ${t.s2Table}`}>
+          <table class="ins-table">
+            <thead><tr><th scope="col">{t.topic}</th><th scope="col" class="num">{t.first}</th><th scope="col" class="num">{t.last}</th><th scope="col" class="num">{t.records}</th></tr></thead>
+            <tbody>
+              {d.topicRanges.filter((r) => r.topic in topicLabels).map((r) => (
+                <tr><th scope="row">{topicLabels[r.topic]}</th><td class="num">{r.first}</td><td class="num">{r.last}</td><td class="num">{r.records}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div></div>
+  </div>
+
+  <div class="doc-block" aria-labelledby="ins3-h">
+    <div class="wrap"><div class="prose">
+      <h2 id="ins3-h" class="t-h3">{t.s3}</h2>
+      <p>{t.s3p(MIN_C)}</p>
+      <p class="ins-cap" style="margin:0 0 var(--s-3)">{t.caveat}</p>
+      <ol class="ins-rank">
+        {d.collaborators.map((c) => (
+          <li>
+            <span class="nm" lang="en">{c.name}</span>
+            <span class="ct">{t.unit(c.records)}</span>
+            <span class="yr">{t.range(c.first, c.last)}</span>
+            <span class="bar" style={`--w:${Math.round((c.records / maxCollab) * 100)}%`} aria-hidden="true"></span>
+          </li>
+        ))}
+      </ol>
+      {dupText && <p class="t-small">{t.s3Dup(dupText)}</p>}
+    </div></div>
+  </div>
+
+  <div class="doc-block" aria-labelledby="ins4-h">
+    <div class="wrap"><div class="prose">
+      <h2 id="ins4-h" class="t-h3">{t.s4}</h2>
+      <p>{t.s4p(MIN_V)}</p>
+      <p class="ins-cap" style="margin:0 0 var(--s-3)">{t.caveat}</p>
+      <ol class="ins-rank">
+        {d.venues.map((v) => (
+          <li>
+            <span class="nm"><span lang="en">{v.venue}</span><span class="kind">{t.kinds[v.kind]}</span></span>
+            <span class="ct">{t.unit(v.records)}</span>
+            <span class="yr">{t.range(v.first, v.last)}</span>
+            <span class="bar" style={`--w:${Math.round((v.records / maxVenue) * 100)}%`} aria-hidden="true"></span>
+          </li>
+        ))}
+      </ol>
+    </div></div>
+  </div>
+
+  <div class="doc-block" aria-labelledby="ins5-h">
+    <div class="wrap"><div class="prose">
+      <h2 id="ins5-h" class="t-h3">{t.s5}</h2>
+      <ul class="ins-notes">
+        {t.notes(checkedOn, MIN_C, MIN_V).map((n) => <li>{n}</li>)}
+      </ul>
+    </div></div>
+  </div>
+</Page>

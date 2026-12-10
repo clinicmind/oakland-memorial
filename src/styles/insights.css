@@ -1,0 +1,31 @@
+/* 目錄分析頁：只用既有 token。靜態 SVG 與表格。 */
+.ins-frame { margin: 0 0 var(--s-4); padding: var(--s-4); border-left: 3px solid var(--accent); background: var(--surface); }
+.ins-fig { margin: 0 0 var(--s-4); }
+.ins-svg { display: block; width: 100%; max-width: 560px; height: auto; }
+.ins-svg text { font-family: var(--font-text); fill: var(--ink); }
+.ins-t { font-size: 13px; font-weight: 500; }
+.ins-n { font-size: 13px; }
+.ins-l { font-size: 13px; fill: var(--muted) !important; }
+.ins-bar { fill: var(--accent); }
+.ins-axis { stroke: var(--line-strong); stroke-width: 1; }
+.ins-grid { stroke: var(--line); stroke-width: 1; }
+.ins-span { stroke: var(--accent); stroke-width: 3; stroke-linecap: round; opacity: .35; }
+.ins-tick { stroke: var(--accent); stroke-width: 2; }
+.ins-cap { margin: var(--s-2) 0 0; color: var(--muted); font-size: var(--t-small, 14px); }
+.ins-det { margin: 0 0 var(--s-6, 32px); }
+.ins-det summary { cursor: pointer; font-size: var(--t-small, 14px); min-height: 32px; padding: 4px 0; }
+.ins-scroll { overflow-x: auto; max-width: 100%; }
+.ins-table { border-collapse: collapse; font-size: var(--t-small, 14px); min-width: 100%; }
+.ins-table th, .ins-table td { text-align: left; padding: var(--s-2) var(--s-3) var(--s-2) 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ins-table td.num, .ins-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.ins-table tfoot th, .ins-table tfoot td { font-weight: 500; }
+.ins-rank { list-style: none; margin: 0 0 var(--s-4); padding: 0; }
+.ins-rank li { display: grid; grid-template-columns: 1fr auto auto; gap: var(--s-1) var(--s-4); padding: var(--s-3) 0 var(--s-2); border-bottom: 1px solid var(--line); position: relative; }
+.ins-rank .ct { font-variant-numeric: tabular-nums; font-weight: 500; text-align: right; min-width: 4.5rem; }
+.ins-rank .yr { color: var(--muted); font-size: var(--t-small, 14px); text-align: right; min-width: 8rem; white-space: nowrap; }
+.ins-rank .bar { grid-column: 1 / -1; height: 3px; width: var(--w); background: var(--accent); opacity: .35; border-radius: 2px; }
+.ins-rank .kind { display: block; color: var(--muted); font-size: var(--t-small, 14px); }
+@media (max-width: 639px) { .ins-rank li { grid-template-columns: 1fr auto; } .ins-rank .yr { grid-column: 1 / -1; text-align: left; min-width: 0; } }
+.ins-notes { margin: 0 0 var(--s-4); padding-left: 1.25rem; }
+.ins-notes li { margin: 0 0 var(--s-2); }
+.ins-quiet { margin: var(--s-3) 0 0; }
