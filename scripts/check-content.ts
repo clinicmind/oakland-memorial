@@ -55,7 +55,7 @@ export function checkContent(root: string, forbiddenNames: string[]): Problem[] 
     for (const id of t.factIds ?? []) checkFactRef(`timeline ${t.id}`, id);
 
   // 1. 雙語對等 + 3. 長文引用 + 4. 禁用字
-  for (const coll of ['pages', 'learn', 'glossary', 'memories']) {
+  for (const coll of ['pages', 'learn', 'teach', 'glossary', 'memories']) {
     const files = walk(join(content, coll), ['.md', '.mdx']);
     const rel = new Map<string, Set<string>>();
     for (const f of files) {

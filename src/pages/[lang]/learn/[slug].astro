@@ -22,5 +22,8 @@ const t = lang === 'en' ? { learn: 'Learning units', crumbs: 'Breadcrumb' } : { 
     <h1 class="t-h2" style="margin-top:24px">{entry.data.title}</h1>
   </div></div></div>
   <article class="doc-block unit"><div class="wrap"><div class="prose"><Content /></div></div></article>
+  <div class="doc-block"><div class="wrap"><div class="prose">
+    <p class="t-small" style="color:var(--muted)"><a class="link" href={url(lang, `learn/${Astro.params.slug}/teach/`)}>{lang === 'en' ? 'Teaching kit' : '教學套件'}</a></p>
+  </div></div></div>
   <QuizScript />
 </Page>

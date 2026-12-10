@@ -1,0 +1,27 @@
+/* 教學套件：螢幕上沿用長文版面；列印時輸出乾淨的 A4 講義。 */
+.teach .prose h2 { font-size: var(--t-h3, 28px); }
+.teach-licence { font-size: var(--t-small, 14px); color: var(--muted); }
+.teach-disclaimer { margin-top: 24px; color: var(--muted); }
+
+@page { size: A4; margin: 18mm 16mm; }
+
+@media print {
+  header.nav, footer.footer, .skip-link, .no-print { display: none !important; }
+  .src-ref { font-size: 8pt; color: #444 !important; }
+  html, body { background: #fff !important; color: #000 !important; }
+  main { padding: 0 !important; margin: 0 !important; }
+  .doc-block, .doc-block.page-head { padding: 0 !important; }
+  .wrap { max-width: none !important; padding: 0 !important; margin: 0 !important; }
+  .prose { max-width: none !important; }
+  body { font-size: 11pt; line-height: 1.5; }
+  h1 { font-size: 20pt; margin: 0 0 6pt !important; }
+  .teach .prose h2 { font-size: 14pt; margin: 16pt 0 6pt; break-after: avoid; }
+  .teach .prose h2.vignette { break-before: page; }
+  .teach p, .teach li { orphans: 3; widows: 3; }
+  .teach li { break-inside: avoid; }
+  .teach ol { list-style: decimal !important; padding-left: 1.4em !important; }
+  .teach ul { list-style: disc !important; padding-left: 1.4em !important; }
+  .teach li { display: list-item !important; }
+  a { color: #000 !important; text-decoration: none !important; }
+  .teach a[href^="http"]::after { content: ""; }
+}
