@@ -25,7 +25,7 @@ export const wk = {
     types: { test: 'Test', book: 'Book', article: 'Article', chapter: 'Chapter' },
     topics: { 'adaptive-behavior': 'Adaptive behavior', 'temperament-styles': 'Temperament and styles', 'test-adaptation': 'Test adaptation', international: 'International', 'ethics-professional': 'Ethics and professional issues', 'assessment-general': 'Assessment', other: 'Other' },
     count: (n: number, total: number) => `${n} of ${total} works`, after: 'Published after 2015', testNote: 'Tests have their own pages.', doi: 'DOI',
-    note: 'Data from Crossref, checked entry by entry on 2026-11-20. The list may be incomplete.',
+    note: 'Data from Crossref, checked entry by entry on 2026-12-10. The list may be incomplete.',
     dlAll: 'Download all works', dlSel: 'Download the filtered selection', bib: 'BibTeX (.bib)', ris: 'RIS (.ris)', copy: 'Copy citation (APA 7)', copied: 'Copied', copyFail: 'Copy failed',
   },
   'zh-hant': {
@@ -35,7 +35,7 @@ export const wk = {
     types: { test: '測驗', book: '書籍', article: '論文', chapter: '章節' },
     topics: { 'adaptive-behavior': '適應行為', 'temperament-styles': '氣質與風格', 'test-adaptation': '測驗改編', international: '國際', 'ethics-professional': '倫理與專業議題', 'assessment-general': '評估', other: '其他' },
     count: (n: number, total: number) => `顯示 ${n} 筆，共 ${total} 筆`, after: '2015 年後出版', testNote: '測驗有各自的頁面。', doi: 'DOI',
-    note: '資料來自 Crossref，2026-11-20 逐筆核對。清單可能不完整。',
+    note: '資料來自 Crossref，2026-12-10 逐筆核對。清單可能不完整。',
     dlAll: '下載全部著作', dlSel: '下載目前篩選結果', bib: 'BibTeX (.bib)', ris: 'RIS (.ris)', copy: '複製引用 (APA 7)', copied: '已複製', copyFail: '複製失敗',
   },
 } satisfies Record<Lang, unknown>;

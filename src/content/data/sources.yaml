@@ -80,6 +80,11 @@
   url: "https://api.crossref.org/works"
   accessedOn: "2026-11-20"
   note: "Used to verify every bibliographic entry in the works list."
+- id: S20
+  title: "OpenAlex API (api.openalex.org), queried 2026-12-10"
+  url: "https://api.openalex.org/works"
+  accessedOn: "2026-12-10"
+  note: "Used for catalogue entries that have no Crossref record (for example ERIC reports and conference papers). Entries added on 2026-12-10 were also re-checked in Crossref on the same day."
 - id: UM
   title: "Stated by the site organiser (ClinicMind, clinical psychologist); approved on 2026-11-20"
   url: null
