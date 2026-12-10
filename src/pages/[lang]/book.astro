@@ -50,7 +50,6 @@ const macau = await page('macau');
 const legacy = await page('legacy');
 const abas = await page('tests/abas-3');
 const ssq = await page('tests/ssq');
-const LifeContent = life.Content;
 const MacauContent = macau.Content;
 const LegacyContent = legacy.Content;
 const simple = [[2, 'honors', ui.honors, honors], [3, 'places', ui.places, places]] as const;
@@ -109,7 +108,7 @@ const bookUrl = new URL(url(lang, 'book/'), Astro.site).href;
 
     <section class="chapter" id="ch-life">
       <h1><span class="chap-n">{ui.ch(1)}</span>{ui.life}</h1>
-      <div class="lead"><LifeContent /></div>
+      {/* 生平頁的導言只講「點選編號」，只適用螢幕，紙本省略。 */}
       {life.e.data.groups.map((g) => (
         <div class="fact-group">
           <h2>{g.title}</h2>
