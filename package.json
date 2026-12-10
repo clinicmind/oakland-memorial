@@ -15,7 +15,10 @@
     "book": "node scripts/make-book.mjs",
     "check:links": "node scripts/check-links.mjs",
     "check:data": "tsx scripts/check-open-data.ts",
-    "check:dist": "tsx scripts/check-open-data.ts dist dist"
+    "check:dist": "tsx scripts/check-open-data.ts dist dist",
+    "kit:fetch-works": "node tools/scholar-kit/fetch-works.mjs",
+    "kit:check-facts": "node tools/scholar-kit/check-facts.mjs",
+    "kit:new-scholar": "node tools/scholar-kit/new-scholar.mjs"
   },
   "dependencies": {
     "@fontsource-variable/albert-sans": "^5.3.0",
