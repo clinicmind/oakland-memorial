@@ -186,3 +186,10 @@
 - 按鈕連結改由 `src/i18n/url.ts` 的 `shareHref`／`memoryFormHref` 產生：有網址時帶 `?lang=zh-Hant` 或 `?lang=en`，純連結；`null` 時維持原行為。
 - `scripts/import-memories.mjs`：讀 Tally CSV，只收同意公開且 `approved` = yes 的列，不寫信箱，雜湊去重。測試 `scripts/import-memories.test.mjs`。
 - 追思牆在 `memories` 頁，只顯示同語言回憶，另一語言有回憶時顯示連結。`check-content` 不再要求 memories 雙語對等。
+
+### 2026-12-10 V2-A 開放資料
+
+- `src/layouts/Base.astro` 輸出 schema.org JSON-LD（WebSite；首頁與生平頁 Person；著作頁 ItemList；學習單元 LearningResource；資料頁 Dataset）。邏輯在 `src/i18n/openData.ts`，Person 只用狀態 V 的事實，用到非 V 就建置失敗。
+- 資料檔：`/data/{facts,sources,works,timeline}.json`、`/data/{facts,works}.csv`。頁面 `/[lang]/data/`。授權 CC BY 4.0。
+- `CITATION.cff`、`docs/WIKIDATA_GUIDE.md`。`npm run check:data`（含負向測試）納入 `npm run check`；`npm run check:dist` 在 build 後檢查實際輸出。
+- 待 Opus 決定：學習單元 LearningResource 的授權（目前暫用 CC BY 4.0）與 educationalLevel 文字；導覽列與頁尾加入 /data/ 連結。
