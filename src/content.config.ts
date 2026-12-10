@@ -83,6 +83,7 @@ export const collections = {
     schema: longform().extend({ groups: z.array(z.object({ title: z.string(), factIds: z.array(z.string()) })).default([]) }),
   }),
   learn: defineCollection({ loader: md('src/content/learn'), schema: longform() }),
+  teach: defineCollection({ loader: md('src/content/teach'), schema: longform() }),
   glossary: defineCollection({ loader: md('src/content/glossary'), schema: longform() }),
   memories: defineCollection({
     loader: md('src/content/memories'),

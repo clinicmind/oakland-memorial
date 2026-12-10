@@ -1,0 +1,10 @@
+# V2-C teaching kits (accessed 2026-12-10).
+# No new external sources were opened. Every factual statement in the kits cites a source
+# that is already in src/content/data/sources.yaml (N-T1-1 ... N-T5-5) and already used by the unit.
+# Case vignettes, session plans, discussion questions and assessment ideas are original teaching
+# material, not factual claims. If a later edit adds a source, record it here as N-TK-n:
+#   - id: N-TK-1
+#     url: ""
+#     accessed: "2026-12-10"
+#     quote: ""   # verbatim, at most 2 sentences
+[]
