@@ -26,15 +26,13 @@
 
 ## 下一個任務
 
-全部等使用者（技術端沒有待辦）：
+全部等使用者：
 
-1. 照 `docs/plan/TALLY_SETUP.md` 建立 Tally 表單，把 `tally.so/r/…` 網址交給 Claude（填入 `site.config.ts` 的 `MEMORY_FORM_URL`）。
-2. 提供首頁照片：教授書房的書和杯子，或家屬／UF 授權的肖像。
-3. 寄信：先寄請託信（`letter-forwarding-*.md`）附家屬信，依私下提供的聯絡清單順序（UF 學程主任 → 葬儀社 → 悼念文作者）。不搜尋家屬私人聯絡資料。
-4. 到 GitHub Branches 頁手動刪除 `prep/contacts` 分支（含公開機構電郵；本環境無法刪除遠端分支）。
-5. 收到同意後：`PREVIEW` 改 false；在 GitHub 把 repo 設為 Template repository。
-
-可選（不需使用者）：外部 AI 審閱（`docs/plan/EXTERNAL_REVIEW_BRIEF.md`）回來後，由 Opus 篩選採用。
+1. 直接寄信給曾見過面的家屬（信件在擁有者的私人位置，不在 repo）。收到退信就改問當年同行的同學或共同朋友；不搜尋私人聯絡資料。
+2. 照 `docs/plan/TALLY_SETUP.md` 建立 Tally 表單，把網址交給 Claude。
+3. 提供首頁照片。
+4. 到 GitHub Branches 頁刪除 `prep/contacts` 分支。
+5. 寄信後 3 到 4 週：家屬回覆就照辦；沒有回覆也可公開（`PREVIEW` 改 false），並設為 Template repository。
 
 ## 紀錄
 
