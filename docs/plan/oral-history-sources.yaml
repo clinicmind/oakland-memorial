@@ -23,7 +23,7 @@ sources:
     publisher: Concordia University
     url: https://storytelling.concordia.ca/resources/ethics/
     accessed: 2026-12-10
-    verified: false
+    verified: true  # Opus 2026-12-10: quote found verbatim on the page
     quotes:
       - "it is good to return to the consent form at the end, to ensure that the interviewee is still comfortable with her or his choices"
     note: "該頁也指出，大學內的師生訪談前須取得所屬大學倫理委員會核准。本工具包是民間紀念專案，不是學術研究，但沿用同樣的同意流程。"
