@@ -1,0 +1,39 @@
+# 口述歷史工具所依據的公開倫理指引。
+# accessed: 2026-12-10
+# 重要限制：撰寫時 WebFetch 對 oralhistory.org 與 UNC 回 HTTP 503，且沙箱 curl 被拒，
+# 所以頁面本身沒有被直接開啟。下列引文來自搜尋工具回傳的摘錄，
+# 尚未對照原文。verified: false 的項目，請在公開引用前打開網址核對原句。
+sources:
+  - id: OH1
+    title: "Oral History Association, Principles and Best Practices"
+    publisher: Oral History Association (OHA)
+    url: https://oralhistory.org/best-practices/
+    pdf_urls:
+      - https://oralhistory.org/wp-content/uploads/2022/08/OHA-Principles-and-Best-Practice-Print-Version-Updated-2022.pdf
+      - https://oralhistory.org/wp-content/uploads/2025/10/2025-OHA-Principles-and-Best-Practices-Complete.pdf
+    accessed: 2026-12-10
+    verified: false
+    quotes:
+      - "Participants (narrators) have the right to give or withdraw consent at each step of the project's process without consequences of any kind."
+      - "Interviewee informed consent be recorded prior to the beginning of the interview"
+      - "the right to delete, restrict, and/or redact portions of an interview"
+    used_for: "同意書的撤回權與審閱權；訪談前先取得同意；敘述者可刪除、限制、遮蔽內容。"
+  - id: OH2
+    title: "Ethics (Centre for Oral History and Digital Storytelling)"
+    publisher: Concordia University
+    url: https://storytelling.concordia.ca/resources/ethics/
+    accessed: 2026-12-10
+    verified: false
+    quotes:
+      - "it is good to return to the consent form at the end, to ensure that the interviewee is still comfortable with her or his choices"
+    note: "該頁也指出，大學內的師生訪談前須取得所屬大學倫理委員會核准。本工具包是民間紀念專案，不是學術研究，但沿用同樣的同意流程。"
+    used_for: "訪談結束時再確認一次同意；撤回權要在訪談前說明並寫入同意書。"
+  - id: OH3
+    title: "Informed Consent Form for Adult (Oral History)"
+    publisher: University of Hong Kong, Research Support Services (HREC)
+    url: https://www.rss.hku.hk/HREC/informed-consent-form-adult-oral.doc
+    accessed: 2026-12-10
+    verified: false
+    quotes: []
+    note: "搜尋摘要指出此表允許隨時退出、提供逐字稿供修正。尚無已核對的逐字引文。"
+    used_for: "同意書結構參考（自願、可隨時退出、可修正逐字稿）。"
