@@ -38,6 +38,21 @@
 
 ## 紀錄
 
+### 2026-12-10 V2 擴展（Opus 規劃與審閱，8 個 Sonnet 子代理）
+
+計畫見 `V2_EXPANSION.md`。全部合併到 main，check／build／check:dist／check:links（60 頁）通過；首頁 gate 中英 PASS。
+
+- A 開放資料：`/[lang]/data/`、6 個下載檔（V 事實 32、著作 285、來源、年表）、全站 JSON-LD（Person 只用 V 事實）、`CITATION.cff`、`docs/WIKIDATA_GUIDE.md`（含與 Q58894965 的比對）。授權：資料 CC BY 4.0；網站文字 CC BY-NC 4.0（Opus 決定）。
+- B 學術足跡：`/[lang]/works/insights/`；所有數字標「本站目錄中的紀錄（來自 Crossref，不完整）」；合作者合併規則（縮寫相同、名字前綴相容）公開在頁面。
+- C 教學套件：5 個單元各一份，`/[lang]/learn/<slug>/teach/`，可列印。Opus 修正：「偏好不等於能力」改為提問，不寫成有來源的事實。
+- D 紀念冊：`public/assets/book/` 中英 PDF（49／51 頁），生平頁可下載。紙本刪除螢幕專屬句子。
+- E 口述歷史：`docs/oral-history/`（訪談指南、同意書、檢查表、轉錄對照）。OHA 引文未能打開原文（代理阻擋），標 verified: false；Concordia 已核對。
+- G 學者紀念工具包：`tools/scholar-kit/`（著作抓取，召回 229／232；事實檢查；新學者骨架）。
+- 著作擴充：工具包候選 86 筆 → 收入 50、待查 20、排除 16（`works-expansion-2026-12-10.md`）。目錄 235 → 285。
+- 整合：頁尾「資源」欄、學習索引附教學套件、首頁安靜連結、生平頁紀念冊下載。
+- 其他：`.taste-skill/gate.json` 不再追蹤（stop hook 的執行紀錄）。
+
+
 ### 2026-12-06 第二輪：聯絡管道與 Tally
 
 - 聯絡：Sonnet 整理公開機構管道（UF 學程主任、葬儀社、Jimerson、Fagan、APA Div 16、ISPA），附來源網址。Opus 決定：清單只私下交給使用者，不放公開 repo；請託信 `letter-forwarding-*.md` 合併。
