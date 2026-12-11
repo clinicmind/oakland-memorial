@@ -13,7 +13,7 @@ const book = `${import.meta.env.BASE_URL}/assets/book/oakland-memorial-${lang}.p
 const r = c.footer.res;
 const arrow = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>`;
 ---
-  <footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h" style="--hm: 2">
     <div class="wrap">
       <div class="closing__cta close--type">
         <div class="section-head"><h2 id="close-h">{c.close.h2}</h2><p>{c.close.p}</p></div>
@@ -56,3 +56,12 @@ const arrow = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
       </div>
     </div>
   </footer>
+<style is:global>
+  /* tablet: the link columns share the row evenly, the lede takes the first row */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .closing__links .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .closing__links .grid > * { grid-column: auto; }
+    .closing__links .grid > :first-child { grid-column: 1 / -1; }
+    .closing__links .footer__col ul { gap: var(--s-2); }
+  }
+</style>

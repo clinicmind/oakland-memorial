@@ -1,0 +1,16 @@
+/* Design v3 "a quiet memorial room": type size and rhythm for the whole site (docs/plan/DESIGN_SPEC.md, v3 section 4).
+   Colours and faces come from the dealt :root block in Base.astro. This file only sets reading size, line height and measure. */
+html:root { --t-body: 18px; --t-lead: 21px; --t-card: 21px; --t-small: 15px; }
+html:root body { line-height: 1.7; }
+html[lang="zh-Hant"]:root body { line-height: 1.9; }
+html[lang="zh-Hant"] :is(p, li, dd, .t-body, .t-lead, .rows p, .section-head p) { line-height: 1.9; }
+html[lang="zh-Hant"] .t-lead, html[lang="zh-Hant"] .section-head p { line-height: 1.8; }
+/* Chinese: no negative tracking anywhere, Noto Serif TC for headings (the display face already lists it) */
+html[lang="zh-Hant"] *, html[lang="zh-Hant"] *::before, html[lang="zh-Hant"] *::after { letter-spacing: 0 !important; }
+html[lang="zh-Hant"] :is(h1, h2, h3, .t-h1, .t-h2, .t-h3) { line-height: 1.3; }
+html[lang="zh-Hant"] h1 { line-height: 1.2; }
+/* the long-form measure: 60 to 65 characters */
+.prose { max-width: 62ch; }
+.prose p { line-height: inherit; }
+html[lang="zh-Hant"] .prose { max-width: 34em; }
+html[lang="zh-Hant"] .section-head p { max-width: 34em; }

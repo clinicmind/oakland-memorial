@@ -2,19 +2,6 @@
  "note": "Credits for the photographs in this folder.",
  "photos": [
   {
-   "file": "photo-f158008636.webp",
-   "files": [
-    "photo-f158008636.webp"
-   ],
-   "id": "f158008636",
-   "alt": "University of Texas at Austin Tower viewed from the east",
-   "by": "Insightwm",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:University_of_Texas_at_Austin_Tower_viewed_from_the_east.jpg",
-   "source": "Wikimedia Commons"
-  },
-  {
    "file": "photo-f52969256.webp",
    "files": [
     "photo-f52969256.webp"
@@ -30,7 +17,8 @@
   {
    "file": "photo-f14809678.webp",
    "files": [
-    "photo-f14809678.webp"
+    "photo-f14809678.webp",
+    "photo-f14809678-detail.webp"
    ],
    "id": "f14809678",
    "alt": "UM Admin Building",
@@ -56,7 +44,8 @@
   {
    "file": "photo-f10034341.webp",
    "files": [
-    "photo-f10034341.webp"
+    "photo-f10034341.webp",
+    "photo-f10034341-4x3.webp"
    ],
    "id": "f10034341",
    "alt": "Florida Gymnasium",
@@ -64,58 +53,6 @@
    "licence": "CC BY-SA 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "page": "https://commons.wikimedia.org/wiki/File:Florida_Gymnasium.jpg",
-   "source": "Wikimedia Commons"
-  },
-  {
-   "file": "photo-f33633818.webp",
-   "files": [
-    "photo-f33633818.webp"
-   ],
-   "id": "f33633818",
-   "alt": "Gfp-lecture-hall",
-   "by": "Yinan Chen",
-   "licence": "Public Domain",
-   "licenceUrl": "https://web.archive.org/web/20230926203737/https://creativecommons.org/licenses/publicdomain/",
-   "page": "https://commons.wikimedia.org/wiki/File:Gfp-lecture-hall.jpg",
-   "source": "Wikimedia Commons"
-  },
-  {
-   "file": "photo-f131588403.webp",
-   "files": [
-    "photo-f131588403.webp"
-   ],
-   "id": "f131588403",
-   "alt": "Trees and benches in Dendrological Park, Chisinau",
-   "by": "Iurie Nistor",
-   "licence": "CC0",
-   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-   "page": "https://commons.wikimedia.org/wiki/File:Trees_and_benches_in_Dendrological_Park,_Chisinau.jpg",
-   "source": "Wikimedia Commons"
-  },
-  {
-   "file": "photo-f1177377.webp",
-   "files": [
-    "photo-f1177377.webp"
-   ],
-   "id": "f1177377",
-   "alt": "Yale Law School Library Reading Room (L3)",
-   "by": "PENG Yanan ( Neo-Jay )",
-   "licence": "CC BY-SA 3.0",
-   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-   "page": "https://commons.wikimedia.org/wiki/File:Yale_Law_School_Library_Reading_Room_(L3).jpg",
-   "source": "Wikimedia Commons"
-  },
-  {
-   "file": "photo-f199390693.webp",
-   "files": [
-    "photo-f199390693.webp"
-   ],
-   "id": "f199390693",
-   "alt": "Access bridge connecting the University of Macau and Hengqin Port direction 17-02-2024(2)",
-   "by": "LN9267",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Access_bridge_connecting_the_University_of_Macau_and_Hengqin_Port_direction_17-02-2024(2).jpg",
    "source": "Wikimedia Commons"
   }
  ]

@@ -36,6 +36,10 @@
 
 ## 紀錄
 
+### 2026-12-11 設計 v3「一個安靜的紀念室」（Sonnet）
+
+規格見 `DESIGN_SPEC.md` 最後一節與其「v3 實作紀錄」。首頁改為八個區塊；全站換新 token 與字體（Source Serif 4、Libre Franklin、Noto Serif TC／Sans TC，自行託管）；內文 18px。刪除氛圍照，分享圖改純文字，照片來源頁同步。紀念冊 PDF 已用新字體重產。截圖在 `docs/plan/shots/v3-*.png`。已知限制：首頁 h1 刻意放很大，skill 的 `hero-lines` 壓力測試必須 waive（理由在 `.taste-skill/waivers.json`）。
+
 ### 2026-12-10 V2 擴展（Opus 規劃與審閱，8 個 Sonnet 子代理）
 
 計畫見 `V2_EXPANSION.md`。全部合併到 main，check／build／check:dist／check:links（60 頁）通過；首頁 gate 中英 PASS。

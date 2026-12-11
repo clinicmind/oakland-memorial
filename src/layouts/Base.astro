@@ -1,8 +1,13 @@
 ---
-import '@fontsource-variable/albert-sans';
+import '@fontsource-variable/source-serif-4/opsz.css';
+import '@fontsource-variable/libre-franklin';
+import '@fontsource/noto-serif-tc/400.css';
+import '@fontsource/noto-serif-tc/600.css';
 import '@fontsource/noto-sans-tc/400.css';
 import '@fontsource/noto-sans-tc/500.css';
-import albertLatin from '@fontsource-variable/albert-sans/files/albert-sans-latin-wght-normal.woff2?url';
+import '../styles/v3.css';
+import serifLatin from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-normal.woff2?url';
+import sansLatin from '@fontsource-variable/libre-franklin/files/libre-franklin-latin-wght-normal.woff2?url';
 import { DEFAULT_LANG, HTML_LANG, LOCALES, PREVIEW, site, type Lang } from '../../site.config';
 import { url } from '../i18n/url';
 import { getCollection } from 'astro:content';
@@ -43,10 +48,11 @@ if (alternates) {
 }
 ---
 <!doctype html>
-<!-- type: service. deal (fixed by docs/plan/DESIGN_SPEC.md section 2): palette cool-white-slate, type albert, radius soft,
-     hero photo, nav nav-centre, footer footer-dark, close close-type, rhythm surface-pairs, buttons tonal, mark initial.
-     moments: photo-chapters (#life), word-highlight (#idea). -->
-<html lang={HTML_LANG[lang]} data-type="service" data-radius="soft" data-buttons="tonal" data-motion>
+<!-- type: service. deal (fixed by docs/plan/DESIGN_SPEC.md, v3 "a quiet memorial room"): start.mjs brand --page service
+     --bg "#F2F3EF" --surface "#E7E9E3" --ink "#1B2621" --muted "#56625C" --accent "#2E5A48" --type source-serif --radius soft;
+     hero statement on .ground-brand, nav nav-centre, footer footer-dark, close close-type, rhythm dark-band, buttons tonal, mark initial.
+     moments: pinned-chapters (#life), word-highlight (#idea). -->
+<html lang={HTML_LANG[lang]} data-type="service" data-radius="soft" data-ground="sage" data-buttons="tonal" data-motion>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -69,7 +75,7 @@ if (alternates) {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={shareImage} />
     <link rel="icon" href={a('favicon.svg')} type="image/svg+xml" />
-    <meta name="theme-color" content="#f7f9fa" />
+    <meta name="theme-color" content="#f2f3ef" />
     <meta name="site-kind" content="other" />
     <meta name="page-type" content="service" />
     {/* 公開與預覽只靠 site.config.ts 的 PREVIEW 一個開關：true 全站 noindex（robots.txt 也全擋），false 才可被索引。 */}
@@ -77,7 +83,8 @@ if (alternates) {
     {alternates && <link rel="canonical" href={pageUrl} />}
     {alternates && <link rel="alternate" hreflang="x-default" href={new URL(url(DEFAULT_LANG, path), Astro.site).href} />}
     {alternates && LOCALES.map((l) => <link rel="alternate" hreflang={HTML_LANG[l]} href={new URL(url(l, path), Astro.site).href} />)}
-    <link rel="preload" as="font" type="font/woff2" href={albertLatin} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={serifLatin} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={sansLatin} crossorigin />
     <link rel="stylesheet" href={a('system.css')} />
     <link rel="stylesheet" href={a('ui/cards.css')} />
     <link rel="stylesheet" href={a('motion/motion.css')} />
@@ -88,21 +95,21 @@ if (alternates) {
     {ldGraph.length > 0 && <script type="application/ld+json" set:html={ldScript(ldGraph)} />}
     <slot name="head" />
     <style is:inline set:html={`:root {
-  --p-bg: #f7f9fa; --p-surface: #ecf0f2; --p-ink: #1f3038; --p-muted: #5d6b72;
-  --p-accent: #0d7480; --p-accent-ink: #ffffff; --p-action: #0d7480; --p-action-ink: #ffffff;
-  --p-inv-bg: #1f3038; --p-inv-surface: #2c3c44; --p-inv-ink: #f7f9fa; --p-inv-muted: #9ea7ab;
-  --p-inv-accent: #f7f9fa; --p-inv-accent-ink: #1f3038; --p-inv-action: #f7f9fa; --p-inv-action-ink: #1f3038;
-  --font-display: "Albert Sans Variable", "Albert Sans", "Noto Sans TC", system-ui, sans-serif;
-  --font-text: "Albert Sans Variable", "Albert Sans", "Noto Sans TC", system-ui, sans-serif;
+  --p-bg: #f2f3ef; --p-surface: #e7e9e3; --p-ink: #1b2621; --p-muted: #56625c;
+  --p-accent: #2e5a48; --p-accent-ink: #f2f3ef; --p-action: #2e5a48; --p-action-ink: #f2f3ef;
+  --p-inv-bg: #1b2621; --p-inv-surface: #27322d; --p-inv-ink: #f2f3ef; --p-inv-muted: #999e99;
+  --p-inv-accent: #f2f3ef; --p-inv-accent-ink: #1b2621; --p-inv-action: #f2f3ef; --p-inv-action-ink: #1b2621;
+  --font-display: "Source Serif 4 Variable", "Source Serif 4", "Noto Serif TC", Georgia, serif;
+  --font-text: "Libre Franklin Variable", "Libre Franklin", "Noto Sans TC", system-ui, sans-serif;
   --display-weight: 400;
-  --display-tracking: ${zh ? '0' : '-0.025em'};
-  --display-tracking-xl: ${zh ? '0' : '-0.035em'};
+  --display-tracking: ${zh ? '0' : '-0.02em'};
+  --display-tracking-xl: ${zh ? '0' : '-0.026em'};
 }`} />
     <script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
     <script is:inline>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
     <link rel="modulepreload" href={a('moments/moments.js')} />
     <link rel="modulepreload" href={a('moments/lib.js')} />
-    <link rel="modulepreload" href={a('moments/photo-chapters/moment.js')} />
+    <link rel="modulepreload" href={a('moments/pinned-chapters/moment.js')} />
     <link rel="modulepreload" href={a('moments/word-highlight/moment.js')} />
   </head>
   <body>

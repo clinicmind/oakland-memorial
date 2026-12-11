@@ -8,8 +8,8 @@ import { LOCALES, site, type Lang } from '../../../site.config';
 export function getStaticPaths() { return LOCALES.map((lang) => ({ params: { lang } })); }
 const lang = Astro.params.lang as Lang;
 const t = {
-  en: { title: 'Photograph credits', lead: 'Every photograph is from Wikimedia Commons under the licence shown. None shows ' + site.person.name + '. They stand in for his places until photographs with permission replace them. The share images for social media use the first photograph.', by: 'by', licence: 'Licence', source: 'Source page' },
-  'zh-hant': { title: '照片來源', lead: '所有照片都來自 Wikimedia Commons，授權如下。照片中沒有 ' + site.person.name + '。它們只是地點的替代照片，之後會換成取得授權的照片。社群分享圖使用第一張照片。', by: '攝影', licence: '授權', source: '來源頁面' },
+  en: { title: 'Photograph credits', lead: 'Every photograph is from Wikimedia Commons under the licence shown. None shows ' + site.person.name + '. Each one shows a place from his life. Photographs with permission can replace them.', by: 'by', licence: 'Licence', source: 'Source page' },
+  'zh-hant': { title: '照片來源', lead: '所有照片都來自 Wikimedia Commons，授權如下。照片中沒有 ' + site.person.name + '。每一張都是他生命中的一個地方。取得授權的照片之後可以取代它們。', by: '攝影', licence: '授權', source: '來源頁面' },
 }[lang];
 const photos = (credits as { photos: { id: string; alt: string; by: string; licence: string; licenceUrl: string; page: string }[] }).photos;
 ---

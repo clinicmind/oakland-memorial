@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { copy, factIds } from '../../i18n/home';
 import { LOCALES, HTML_LANG, site, type Lang } from '../../../site.config';
+import { getCollection } from 'astro:content';
 import { url, shareHref } from '../../i18n/url';
 import dims from '../../i18n/photos.json';
 import SiteNav from '../../components/SiteNav.astro';
@@ -13,7 +14,7 @@ const c = copy[lang];
 const share = shareHref(lang);
 const other: Lang = lang === 'en' ? 'zh-hant' : 'en';
 const img = (n: string) => `${import.meta.env.BASE_URL}assets/img/${n}`.replace(/\/{2,}/g, '/');
-// 照片：ID 對應 public/assets/img/credits.json。hero 是過渡用的替代照片，等使用者提供照片後換掉。
+// 照片：ID 對應 public/assets/img/credits.json。
 const pa = (name: string, sizes: string) => {
   const base = name.replace('.webp', '');
   const d = (dims as Record<string, { w: number; h: number }>)[name];
@@ -22,33 +23,34 @@ const pa = (name: string, sizes: string) => {
   return { src: img(name), srcset: set, sizes, width: d.w, height: d.h };
 };
 const unitSlugs = ['adaptive-behavior', 'temperament-styles', 'test-adaptation', 'international-school-psychology', 'professional-ethics'];
+// 照片只用「他生活過的真實地點」。每一張的授權記在 public/assets/img/credits.json。
 const P = {
-  hero: 'photo-f158008636.webp',
   indiana: 'photo-f19598734.webp',
   ut: 'photo-f52969256.webp',
-  uf: 'photo-f10034341.webp',
+  uf: 'photo-f10034341-4x3.webp',
   macau: 'photo-f14809678.webp',
-  macauSign: 'photo-f199390693.webp',
-  learn: 'photo-f33633818.webp',
-  writing: 'photo-f1177377.webp',
-  memories: 'photo-f131588403.webp',
+  macauDetail: 'photo-f14809678-detail.webp',
 };
-const heroImg = pa(P.hero, '(max-width: 639px) 120vw, 100vw');
 const chapterImgs = [P.indiana, P.ut, P.uf, P.macau];
-const nav = [['life', c.nav.life], ['work', c.nav.work], ['learn', c.nav.learn], ['writing', c.nav.writing], ['macau', c.nav.macau], ['memories', c.nav.memories]];
 const diagramSpec = JSON.stringify({ layout: 'hub', alt: c.work.diagram.alt, center: { label: c.work.diagram.center }, spokes: c.work.diagram.spokes.map((label) => ({ label })) });
 const arrow = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>`;
+// 最新一則已同意公開的回憶（同語言）。目前沒有回憶時不顯示。內容一律當純文字輸出。
+const memPlain = (b: string) => b.replace(/\\([\\`*_\[\]<>#|~+\-.)])/g, '$1').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+const langOf = (m: { id: string; data: { lang?: string } }) => m.data.lang ?? m.id.split('/')[0];
+const latest = (await getCollection('memories'))
+  .filter((m) => m.data.consentToPublish === true && langOf(m) === lang)
+  .sort((a, b) => (b.data.date ?? '').localeCompare(a.data.date ?? '') || b.id.localeCompare(a.id))[0];
+const latestPara = latest ? memPlain(latest.body ?? '').split(/\n{2,}/).map((x) => x.trim()).filter(Boolean)[0] : undefined;
+
 ---
 <Base lang={lang} title={c.title} description={c.description} path="">
-  <link slot="head" rel="preload" as="image" href={heroImg.src} imagesrcset={heroImg.srcset} imagesizes={heroImg.sizes} fetchpriority="high" />
   <SiteNav lang={lang} home />
 
   <main id="top" data-facts={factIds.join(',')}>
-    <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
-      <img class="hero__bg" {...heroImg} alt={c.hero.alt} data-source="commons" data-subject="landmark" style="--ly-pos: 50% 50%; --ly-pos-phone: 50% 50%" fetchpriority="high" />
-      <div class="wrap"><div class="hero-text">
-        <div class="hero__text">
-          <h1 id="hero-h">{c.hero.h1}</h1>
+    <section class="hero hero--statement ground-brand" data-enter aria-labelledby="hero-h">
+      <div class="wrap"><div class="hero-text hero__in">
+        <h1 id="hero-h">{c.hero.h1}</h1>
+        <div>
           <p class="hero__lead">{c.hero.lead}</p>
           <div class="btn-row">
             <a class="btn btn--primary" href={share}>{c.share}</a>
@@ -58,28 +60,42 @@ const arrow = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
       </div></div>
     </section>
 
-    <section class="section" id="life" data-moment="photo-chapters" aria-labelledby="life-h">
-      <div class="wrap mo-ph">
-        <div class="mo-ph__head"><h2 id="life-h">{c.life.h2}</h2><p>{c.life.lead} <a class="link" href={url(lang, 'life/#timeline')}>{c.more.life}</a></p></div>
-        <ol class="mo-ph__list">
-          {c.life.chapters.map((ch, i) => (
-            <li class="mo-ph__ch">
-              <figure class="mo-ph__pic"><img {...pa(chapterImgs[i], `(min-width: 1024px) 100vw, ${Math.ceil((dims as Record<string, { w: number; h: number }>)[chapterImgs[i]].w / (dims as Record<string, { w: number; h: number }>)[chapterImgs[i]].h * 165)}vw`)} alt={ch.alt} data-source="commons" data-subject="landmark" loading="lazy" /></figure>
-              <h3 lang="en">{ch.h}</h3>
-              <p>{ch.p}</p>
-            </li>
-          ))}
-        </ol>
+    <section class="section note" id="note" style="--h: 1" aria-labelledby="note-h">
+      <div class="wrap grid">
+        <div class="span-5"><div class="section-head"><h2 id="note-h">{c.note.h2}</h2></div></div>
+        <div class="span-6 start-7 note__letter">
+          {c.note.paras.map((t) => <p>{t}</p>)}
+          <p class="note__by">{c.note.by}</p>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="work" style="--h: 1" aria-labelledby="work-h">
+    <section class="section" id="life" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="life-h">
+      <div class="wrap mo-pc__grid">
+        <div class="mo-pc__text">
+          <h2 id="life-h">{c.life.h2}</h2>
+          <ol class="mo-pc__steps">
+            {c.life.chapters.map((ch, i) => (
+              <li class="mo-pc__step">
+                <h3 lang="en">{ch.h}</h3>
+                <p>{ch.p}</p>
+                <figure class="mo-pc__visual"><img {...pa(chapterImgs[i], '(min-width: 1024px) 50vw, 100vw')} alt={ch.alt} data-source="commons" data-subject="landmark" loading="lazy" /></figure>
+              </li>
+            ))}
+          </ol>
+          <p><a class="link" href={url(lang, 'life/#timeline')}>{c.more.life}</a></p>
+        </div>
+        <div class="mo-pc__visuals frame"></div>
+      </div>
+    </section>
+
+    <section class="section" id="work" style="--h: 1; --hm: 2" aria-labelledby="work-h">
       <div class="wrap grid grid--middle">
         <div class="span-6">
           <div class="section-head"><h2 id="work-h">{c.work.h2}</h2><p>{c.work.lead} <a class="link" href={url(lang, 'works/')}>{c.more.work}</a></p></div>
           <ul class="rows">
             {c.work.items.map((it) => (
-              <li><span class="rows__name">{it.name}</span><p>{it.text}</p>{it.value && <span class="rows__value">{it.value}</span>}</li>
+              <li><span class="rows__name"><a href={url(lang, it.href)}>{it.name}</a></span><p>{it.text}</p>{it.value && <span class="rows__value">{it.value}</span>}</li>
             ))}
           </ul>
         </div>
@@ -89,38 +105,23 @@ const arrow = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
       </div>
     </section>
 
-    <section class="section statement" id="idea" data-moment="word-highlight" aria-label={c.idea.label}>
+    <section class="section statement ground-inverse" id="idea" style="--h: 1" data-moment="word-highlight" aria-label={c.idea.label}>
       <div class="wrap">
         <p class="t-label">{c.idea.label}</p>
-        <p class="mo-wh__text" role="group">{c.idea.before} <strong>{c.idea.strong}</strong>{c.idea.after}</p>
+        <p class="mo-wh__text" role="group">{c.idea.before} <strong>{c.idea.strong}</strong></p>
+        <p class="idea__by">{c.idea.by}</p>
       </div>
     </section>
 
-      <section class="section ground-surface" id="learn" style="--h: 1" aria-labelledby="learn-h">
-      <div class="wrap grid grid--middle">
-        <div class="span-6">
-          <div class="section-head"><h2 id="learn-h">{c.learn.h2}</h2><p>{c.learn.lead} <a class="link" href={url(lang, 'learn/#kits')}>{c.more.kits}</a></p></div>
-          <ul class="rows">
-            {c.learn.items.map((it, i) => (
-              <li><span class="rows__name"><a href={url(lang, `learn/${unitSlugs[i]}/`)}>{it.name}</a></span><p>{it.text}</p><span class="rows__value">{it.value}</span></li>
-            ))}
-          </ul>
-        </div>
-        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: .8"><img {...pa(P.learn, '(min-width: 1024px) 75vw, 170vw')} alt={c.learn.alt} data-source="commons" data-subject="stand-in" loading="lazy" /></figure>
-      </div>
-    </section>
-
-    <section class="section ground-surface" id="writing" style="--h: 1" aria-labelledby="writing-h">
-      <div class="wrap grid grid--middle">
-        <div class="span-6">
-          <div class="section-head"><h2 id="writing-h">{c.writing.h2}</h2><p>{c.writing.lead} <a class="link" href={url(lang, 'works/#browser')}>{c.more.writing}</a> <a class="link" href={url(lang, 'works/insights/')}>{c.more.insights}</a> <a class="link" href={url(lang, 'data/')}>{c.more.data}</a></p></div>
-          <ul class="rows">
-            {c.writing.items.map((it) => (
-              <li><span class="rows__name"><a class="link" href={it.href} rel="noopener" target="_blank" lang="en">{it.name}</a></span><p>{it.text}</p><span class="rows__value">{it.value}</span></li>
-            ))}
-          </ul>
-        </div>
-        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: .62"><img {...pa(P.writing, '(min-width: 1024px) 75vw, 170vw')} alt={c.writing.alt} data-source="commons" data-subject="stand-in" loading="lazy" /></figure>
+    <section class="section" id="learn" style="--h: 1" aria-labelledby="learn-h">
+      <div class="wrap">
+        <div class="section-head"><h2 id="learn-h">{c.learn.h2}</h2><p>{c.learn.lead}</p></div>
+        <ul class="index">
+          {c.learn.items.map((it, i) => (
+            <li><a href={url(lang, `learn/${unitSlugs[i]}/`)}><span class="index__name">{it.name}</span><span class="index__text">{it.text}</span></a></li>
+          ))}
+          <li><a href={url(lang, 'learn/#kits')}><span class="index__name">{c.learn.kits.name}</span><span class="index__text">{c.learn.kits.text}</span></a></li>
+        </ul>
       </div>
     </section>
 
@@ -128,18 +129,27 @@ const arrow = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
       <div class="wrap grid grid--middle">
         <div class="span-6">
           <div class="section-head"><h2 id="macau-h">{c.macau.h2}</h2><p>{c.macau.p}</p></div>
-          <p class="t-lead">{c.macau.quote} <a class="link" href={url(lang, 'macau/')}>{c.more.macau}</a></p>
+          <p><a class="link" href={url(lang, 'macau/')}>{c.more.macau}</a></p>
         </div>
-        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: .8"><img {...pa(P.macauSign, '(min-width: 1024px) 75vw, 170vw')} alt={c.macau.signAlt} data-source="commons" data-subject="landmark" loading="lazy" /></figure>
+        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1"><img {...pa(P.macauDetail, '(min-width: 1024px) 50vw, 100vw')} alt={c.macau.alt} data-source="commons" data-subject="landmark" loading="lazy" /></figure>
       </div>
     </section>
 
     <section class="section" id="memories" style="--h: 1" aria-labelledby="memories-h">
-      <div class="wrap grid grid--middle">
-        <div class="span-6">
-          <div class="section-head"><h2 id="memories-h">{c.memories.h2}</h2><p>{c.memories.p} <a class="link" href={url(lang, 'legacy/')}>{c.more.legacy}</a></p></div>
-        </div>
-        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: .8"><img {...pa(P.memories, '(min-width: 1024px) 75vw, 170vw')} alt={c.memories.alt} data-source="commons" data-subject="stand-in" loading="lazy" /></figure>
+      <div class="wrap">
+        <div class="section-head"><h2 id="memories-h">{c.memories.h2}</h2><p>{c.memories.p} <a class="link" href={url(lang, 'legacy/')}>{c.more.legacy}</a></p></div>
+        {latestPara && (
+          <blockquote class="latest">
+            <p>{latestPara}</p>
+            <footer>{latest?.data.title}</footer>
+          </blockquote>
+        )}
+        <ol class="grid steps3">
+          {c.memories.steps.map((st, i) => (
+            <li class="span-4"><span class="steps3__n" aria-hidden="true">{i + 1}</span><p class="steps3__name">{st.name}</p><p>{st.text}</p></li>
+          ))}
+        </ol>
+        <div class="btn-row"><a class="btn btn--secondary" href={url(lang, 'memories/')}>{c.memories.read}</a></div>
       </div>
     </section>
   </main>
@@ -150,5 +160,68 @@ const arrow = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
   @media (max-width: 820px) {
     .rows__name a { position: relative; }
     .rows__name a::before { content: ''; position: absolute; inset: -13px 0; }
+  }
+  /* the first screen: the name set large at the top, the lead and the buttons docked at the foot */
+  .hero--statement h1 { font-size: clamp(56px, 12.5vw, 184px); line-height: 1; max-width: 6em; }
+  html[lang="zh-Hant"] .hero--statement h1 { line-height: 1.05; }
+  .hero--statement .hero__lead { text-wrap: balance; max-width: 34ch; font-size: clamp(20px, .6vw + 16px, 26px); margin-top: 0; }
+  /* the note: a letter, set in the display face with a generous line height */
+  .note__letter { display: grid; gap: var(--s-5); align-content: start; }
+  .note__letter p { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(24px, 1.6vw + 10px, 34px); line-height: 1.55; max-width: 60ch; }
+  html[lang="zh-Hant"] .note__letter p { line-height: 1.9; font-size: clamp(26px, 2.1vw + 10px, 42px); }
+  @media (min-width: 1024px) { html[lang="zh-Hant"] .note__letter p:first-child { margin-top: -.25em; } }
+  /* a phone: the places section is two whole screens, as the other sections are whole screens */
+  @media (max-width: 639px) { main > #life[data-moment]:not(.is-live) { min-height: 200svh; } }
+  .note__letter .note__by, html[lang="zh-Hant"] .note__letter .note__by { font-family: var(--font-text); font-size: var(--t-body); line-height: 1.7; color: var(--muted); }
+  /* the statement band: the word-highlight line, larger than the base, and its signature */
+  .statement .mo-wh__text { font-size: clamp(36px, 3.6vw + 14px, 76px); max-width: 30ch; line-height: 1.15; }
+  #work .panel { --p-h: clamp(300px, 36vw, 560px); }
+  html[lang="zh-Hant"] .statement .mo-wh__text { font-size: clamp(44px, 5.8vw + 12px, 112px); max-width: 9em; line-height: 1.4; word-spacing: -.25em; }
+  .statement > .wrap { height: 100%; display: flex; flex-direction: column; }
+  .idea__by { margin-top: auto; color: var(--muted); }
+  /* learning units: one large line each */
+  .index { display: grid; margin-top: var(--s-7); }
+  .index li { border-top: 1px solid var(--line-strong); }
+  .index li:last-child { border-bottom: 1px solid var(--line-strong); }
+  .index a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gutter, 24px); align-items: baseline; padding: var(--s-4) 0; min-height: 44px; }
+  .index__name { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(22px, 1vw + 15px, 32px); line-height: 1.2; letter-spacing: var(--display-tracking); }
+  .index__text { color: var(--muted); }
+  .index a:hover .index__name { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+  @media (max-width: 639px) { .index a { grid-template-columns: 1fr; gap: var(--s-1); } }
+  /* memories: three plain steps, then the way in */
+  .steps3 { margin-top: var(--s-7); row-gap: var(--s-6); }
+  .steps3 li { border-top: 1px solid var(--line-strong); padding-top: var(--s-4); display: grid; gap: var(--s-2); align-content: start; }
+  .steps3__n { font-family: var(--font-display); font-size: clamp(40px, 2vw + 20px, 64px); line-height: 1; color: var(--accent); }
+  .steps3__name { font-family: var(--font-display); font-size: var(--t-h3); line-height: 1.25; }
+  .steps3 + .btn-row { margin-top: var(--s-7); }
+  .latest { margin: var(--s-6) 0 0; padding-left: var(--s-5); border-left: 2px solid var(--accent); max-width: 60ch; }
+  .latest p { font-family: var(--font-display); font-size: var(--t-h3); line-height: 1.4; }
+  .latest footer { margin-top: var(--s-3); color: var(--muted); }
+  /* phone: keep the learning and memories sections within one screen */
+  @media (max-width: 639px) {
+    #learn .section-head p { display: none; }
+    .section-head p > .link { display: flex; margin-top: var(--s-2); }
+    .index { margin-top: var(--s-5); }
+    .index a { padding: var(--s-3) 0; }
+    .steps3 { margin-top: var(--s-5); row-gap: var(--s-4); }
+    .steps3 li { grid-template-columns: auto 1fr; column-gap: var(--s-4); }
+    .steps3__n { grid-row: 1 / span 2; font-size: 36px; }
+    .steps3 + .btn-row { margin-top: var(--s-5); }
+  }
+  /* tablet: the places section is two whole screens, the letter is set larger, the work section fits one screen */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    main > #life[data-moment]:not(.is-live) { min-height: 200svh; }
+    main > #life[data-moment]:not(.is-live) .mo-pc__step { grid-template-columns: 1fr; }
+    main > #life[data-moment]:not(.is-live) .mo-pc__step .mo-pc__visual { grid-column: 1; grid-row: auto; margin-top: var(--s-4); }
+    main > #life[data-moment]:not(.is-live) .mo-pc__visual > img { aspect-ratio: auto; height: calc((200svh - 1010px) / 4); max-height: none; }
+    .note__letter p { font-size: clamp(28px, 4vw, 36px); }
+    html[lang="zh-Hant"] .note__letter p { font-size: clamp(30px, 4.8vw, 42px); }
+    #work .panel { --p-h: 150px; }
+    #macau .pl-photo { --pl-r: 1.6 !important; }
+    .steps3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .steps3 > li { grid-column: auto; padding-top: var(--s-6); }
+    .steps3 { margin-top: var(--s-9); }
+    .steps3__n { font-size: 96px; }
+    .steps3 + .btn-row { margin-top: var(--s-8); }
   }
 </style>

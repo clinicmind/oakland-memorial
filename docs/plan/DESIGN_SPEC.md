@@ -271,3 +271,17 @@ alt 文字要重新寫，只描述地點，例如「The University of Texas at A
 - axe 首頁、生平、學習、著作 0 serious／critical。
 - 截圖 1440、820、390 中英文，傳給使用者。
 - 紀念冊 PDF 重新產生（新字體）。
+
+
+---
+
+## v3 實作紀錄（2026-12-11，Sonnet）
+
+1. 發牌指令照上面第 2 節執行，輸出的 `:root` 照貼進 `src/layouts/Base.astro`。字體改為自行託管：`@fontsource-variable/source-serif-4`（opsz）、`@fontsource-variable/libre-franklin`、`@fontsource/noto-serif-tc`（400、600）、`@fontsource/noto-sans-tc`（400、500）。中文 `--display-tracking` 為 0，`src/styles/v3.css` 另外把中文所有字距設為 0。
+2. 內文 18px、中文行高 1.9、長文 `.prose` 62ch（中文 34em），都在 `src/styles/v3.css`。
+3. 首頁八個區塊：statement 首屏（`.ground-brand`）、寫在前面、一生的幾個地方（pinned-chapters）、他留下的東西、dark-band 引言（word-highlight，`.ground-inverse`）、從他學習、澳門、追思。精選著作區塊拿掉；`copy.writing` 留給紀念冊使用。
+4. 刪除的照片：演講廳（f33633818）、閱覽室（f1177377，實為 Yale Law School）、公園長椅（f131588403）、澳門新校區橋（f199390693，2011 年他在舊校園）、UT 鐘塔（f158008636，只用於分享圖）。分享圖改為純文字（`scripts/make-og.ts`）。
+5. 留下的照片：Indiana（f19598734）、UT Austin 主樓（f52969256）、UF 校舍（f10034341，另裁 4:3）、澳門大學舊校園（f14809678，另裁一張入口細節給澳門區塊，因為只有這一張舊校園照片）。
+6. 英文引言用 MACAU_STORY 3.2 的核准英文；中文用 v3 規格的 U4 句。兩者不完全對等：英文有「最重要的一件事」，中文沒有。
+7. 首屏的一句話沿用既有的 V 事實版本（「他共同編製測驗，足跡遍及 40 多個國家」）。v3 規格寫的「更公平的評估」沒有 V 事實支持，所以沒有用。
+8. 「追思」區塊的按鈕是次要按鈕（連到追思頁）。主要的「分享回憶」按鈕只在導覽列、首屏和結尾，避免同一個動作出現太多次。
