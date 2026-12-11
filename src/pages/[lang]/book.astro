@@ -102,7 +102,6 @@ const bookUrl = new URL(url(lang, 'book/'), Astro.site).href;
         <h1 id="bt">{site.person.name}</h1>
         <p class="bk-years">{site.person.born}–{site.person.died}</p>
         <span class="bk-rule" aria-hidden="true"></span>
-        <p class="bk-sub">{site.title[lang]}</p>
       </div>
       <p class="bk-org">{organizerLine}</p>
     </section>
@@ -314,7 +313,7 @@ const bookUrl = new URL(url(lang, 'book/'), Astro.site).href;
       <p class="bk-back__years">{site.person.born}–{site.person.died}</p>
     </section>
   </div>
-  <style is:inline set:html={`@page { @bottom-left { content: ${footTitle}; } }`} />
+  <style is:inline set:html={`@page { @bottom-left { content: ${footTitle}; } } @page plain { @bottom-left { content: none; } @bottom-right { content: none; } } @page cover { @bottom-left { content: none; } } @page back { @bottom-left { content: none; } }`} />
   <script is:inline>
     // 內文裡指向來源頁的小標籤，改成冊內錨點。
     document.querySelectorAll('a.src-ref').forEach(function (a) {
