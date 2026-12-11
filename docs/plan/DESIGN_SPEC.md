@@ -224,3 +224,50 @@ alt 文字要重新寫，只描述地點，例如「The University of Texas at A
 5. **使用者確認**：用 SendUserFile 把 1440 和 390 的中英文截圖傳給使用者，並附 gate 結果、發牌結果，以及替代照片清單。
 
 **使用者同意後才可做子頁（M5 以後）。** 如果使用者仍不滿意，停下來，請使用者轉 Opus，不要自行重新發牌。
+
+---
+
+# v3「一個安靜的紀念室」（2026-12-11，取代 v2 的情緒與配色；版面系統、規則沿用）
+
+> 使用者：「讓人想留下來」「要分享給教授的家人和大眾」。Opus 診斷 v2：像大學招生簡介。建築照當首屏、診所配色、圖庫氛圍照（演講廳、長椅）、沒有人的溫度、你核准的那句話不在中心、字小而密。
+
+## 1. 情緒
+
+安靜、溫暖、有尊嚴。像走進一間傍晚的書房：慢、留白、有光。讀者是家人、學生、同事。不是推銷，是陪伴。
+
+## 2. 發牌與選擇（依 tasteskill 952435f）
+
+| 項目 | v3 | 理由 |
+|---|---|---|
+| 配色 | `start.mjs brand --page service --bg "#F2F3EF" --surface "#E7E9E3" --ink "#1B2621" --muted "#56625C" --accent "#2E5A48" --type source-serif --radius soft` | 常青綠：長久的記憶與生命。冷調的骨白，不用 skill 禁止的米色黃銅。一個重點色 |
+| 字體 | `source-serif`：Source Serif 4 標題、Libre Franklin 內文；中文標題 Noto Serif TC，中文內文 Noto Sans TC | 紀念與學術出版屬於 skill 允許襯線的 editorial／heritage 情況 |
+| 首屏 | `statement`（純文字）在 `.ground-brand` | film 首屏需要照片；沒有授權肖像，依 skill 規則改發 statement |
+| Moment 1 | `pinned-chapters`：「一生的幾個地方」，左側步驟、右側一幅畫面 | 取代 photo-chapters |
+| Moment 2 | `word-highlight`：使用者核准的話（U4）「他讓我知道，做事一定要專業。」英文版用 MACAU_STORY 的核准譯文，署名「臨床心語，他在澳門的學生」 | 情感核心 |
+| Rhythm | `dark-band`：一個 `.ground-inverse` 區塊放 Moment 2 | 傍晚書房的一盞燈 |
+| Footer | `footer-dark`；Close `close-type` | 沿用 |
+
+## 3. 首頁敘事（一個區塊一個畫面）
+
+1. **首屏**：大字人名（襯線）、`1939-2015`、一句話：「學校心理學家。他為世界各地的孩子建立更公平的評估。」主按鈕「留下回憶」，次按鈕「閱讀他的一生」。
+2. **寫在前面**：一段使用者第一人稱的短文，取自已核准的 MACAU_STORY（不新增事實），署名臨床心語。像一封信，行寬 60ch，大行距。
+3. **一生的幾個地方**（pinned-chapters）：Indiana、Texas、Florida、澳門。只用 V 事實。畫面只用一張張真實地點照片；刪除演講廳、長椅等氛圍照。
+4. **他留下的東西**：ABAS、SSQ、Handbook、國際組織；每項一句話，連到子頁。
+5. **dark-band 引言**（word-highlight）：U4 那句話。
+6. **從他學習**：5 個單元＋教學套件，一行一個，大字。
+7. **澳門**：一張舊校園照片＋兩句話＋連結。
+8. **留下回憶**：說明＋按鈕；有回憶時顯示最新一則。
+
+## 4. 全站
+
+- 字級放大：內文 18px（中文 18px、行高 1.9），長文行寬 60-65ch。
+- 子頁（生平、學習、著作、資料）沿用新 token 與字體，不必改版面。
+- 刪除氛圍照：任何不是「真實地點」或「真實物件」的照片。Credits 頁同步。
+- 不加深色全頁、不加 shader、不加捲動淡入（skill 規則）。
+
+## 5. 驗收
+
+- gate 中英文 `GATE: PASS`（沿用既有 waiver，新 waiver 要寫理由）；consistency、layout check、perf 無 FAIL。
+- axe 首頁、生平、學習、著作 0 serious／critical。
+- 截圖 1440、820、390 中英文，傳給使用者。
+- 紀念冊 PDF 重新產生（新字體）。
