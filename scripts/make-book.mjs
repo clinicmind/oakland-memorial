@@ -42,7 +42,7 @@ for (const lang of ['zh-hant', 'en']) {
   await page.emulateMedia({ media: 'print' });
   await page.evaluate(() => document.fonts.ready);
   const out = `public/assets/book/oakland-memorial-${lang}.pdf`;
-  await page.pdf({ path: out, format: 'A4', printBackground: false, preferCSSPageSize: true });
+  await page.pdf({ path: out, format: 'A4', printBackground: true, preferCSSPageSize: true });
   if (hasDist) {
     mkdirSync(join(DIST, 'assets', 'book'), { recursive: true });
     copyFileSync(out, join(DIST, 'assets', 'book', `oakland-memorial-${lang}.pdf`));

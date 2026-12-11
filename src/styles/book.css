@@ -1,6 +1,16 @@
-/* 列印用紀念冊（/[lang]/book/）。沿用 v2 的色彩與字型 token，不新增顏色或字型。 */
-@page { size: A4; margin: 22mm 20mm 24mm; @bottom-center { content: counter(page); font-size: 9pt; color: #56625c; } }
-@page :first { @bottom-center { content: none; } }
+/* 列印用紀念冊（/[lang]/book/）。v3「一個安靜的紀念室」：常青綠 #2E5A48、骨白 #F2F3EF、墨 #1B2621、灰 #56625C。
+   螢幕版維持簡單；紙本版面都在 @media print 與 @page。不新增顏色以外的字型。 */
+@page {
+  size: A4;
+  margin: 26mm 32mm 30mm;
+  background: #f2f3ef;
+  @bottom-left { content: "Memorial book"; font: 400 7pt "Libre Franklin Variable", "Libre Franklin", "Noto Sans TC", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #56625c; vertical-align: top; padding-top: 7mm; }
+  @bottom-right { content: counter(page); font: 400 8pt "Libre Franklin Variable", "Libre Franklin", "Noto Sans TC", sans-serif; font-variant-numeric: tabular-nums; color: #56625c; vertical-align: top; padding-top: 7mm; }
+}
+@page cover { margin: 0; background: #2e5a48; @bottom-left { content: none; } @bottom-right { content: none; } }
+@page back { margin: 0; background: #2e5a48; @bottom-left { content: none; } @bottom-right { content: none; } }
+@page plain { @bottom-left { content: none; } @bottom-right { content: none; } }
+@page appx { margin: 24mm 22mm 28mm; }
 
 html { background: #fff; }
 body { background: #fff; color: var(--p-ink, #1b2621); }
@@ -19,13 +29,6 @@ body { background: #fff; color: var(--p-ink, #1b2621); }
 .book .chapter { break-before: page; padding-top: 24px; }
 .book .chap-n { display: block; font-size: 9.5pt; letter-spacing: .12em; text-transform: uppercase; color: var(--p-muted, #56625c); font-weight: 400; margin-bottom: 4pt; }
 .book .unit-title .chap-n { display: inline; margin-right: .5em; font-size: inherit; letter-spacing: 0; }
-
-.book-title { min-height: 230mm; display: flex; flex-direction: column; justify-content: center; text-align: left; border-left: 3px solid var(--p-accent, #2e5a48); padding-left: 24px; }
-.book-title h1 { font-size: 40pt; margin: 8pt 0 8pt; }
-.book-kicker { font-size: 11pt; letter-spacing: .14em; text-transform: uppercase; color: var(--p-muted, #56625c); }
-.book-years { font-size: 18pt; color: var(--p-muted, #56625c); }
-.book-site { font-size: 14pt; margin-top: 28pt; }
-.book-org { font-size: 11pt; color: var(--p-muted, #56625c); margin-top: 6pt; }
 
 .toc { list-style: none; padding: 0; font-size: 12pt; }
 .toc li { padding: 5pt 0; border-bottom: 1px solid #d5dce0; }
@@ -83,9 +86,178 @@ body { background: #fff; color: var(--p-ink, #1b2621); }
 .qa-ans { display: block; color: var(--p-muted, #56625c); font-size: 10pt; }
 .qa-ans strong { color: var(--p-ink, #1b2621); }
 
+
+/* ---------- 封面、題詞、寫在前面、封底（螢幕：簡單區塊） ---------- */
+.bk-cover, .bk-back { background: var(--p-accent, #2e5a48); color: var(--p-accent-ink, #f2f3ef); padding: 48px 40px; border-radius: 6px; margin-bottom: 32px; }
+.bk-cover { display: flex; flex-direction: column; min-height: 60vh; }
+.bk-cover__main { margin: auto 0; }
+.bk-cover h1 { font-size: 40pt; font-weight: 400; margin: 0 0 8pt; }
+.bk-years, .bk-sub, .bk-org, .bk-label { margin: 0; }
+.bk-label { font-size: 9pt; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+.bk-rule, .ch-rule { display: none; }
+.bk-epigraph, .bk-note { max-width: 36rem; margin: 0 auto 40px; padding: 24px 0; }
+.bk-epigraph { text-align: center; }
+.bk-epigraph .bk-label, .bk-note h2 { color: var(--p-muted, #56625c); }
+.bk-quote { margin: 12pt 0; font: 400 20pt/1.5 var(--font-display); }
+.bk-quote p { margin: 0; }
+.bk-sign { color: var(--p-muted, #56625c); font-size: 10pt; }
+.bk-back { text-align: center; padding: 64px 40px; }
+.bk-back p { margin: 0; }
+.ch-num { display: none; }
+.ch-photo { margin: 0 0 14pt; }
+.ch-photo img { display: block; width: 100%; height: auto; max-height: 360px; object-fit: cover; border-radius: 3px; }
+.ch-photo figcaption { font-size: 9pt; color: var(--p-muted, #56625c); margin-top: 4pt; }
+.ch-open h1 { margin-top: 0; }
+
 @media print {
-  html, body { background: #fff; }
-  .book { max-width: none; padding: 0; }
-  .book .chapter { padding-top: 0; }
-  .book-title { min-height: 245mm; }
+  html, body { background: #f2f3ef; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .book { max-width: none; padding: 0; margin: 0; font-size: 10.5pt; line-height: 1.6; color: #1b2621; hyphens: manual; }
+  :lang(zh) .book { line-height: 1.85; }
+  .book .prose, .book .story, .book .lead, .book .unit { max-width: none; }
+  .book p { margin: 0 0 3.2mm; orphans: 3; widows: 3; }
+  .book li, .book dd { orphans: 3; widows: 3; }
+  .book h1, .book h2, .book h3, .book h4 { break-after: avoid; break-inside: avoid; color: #1b2621; }
+  .book h2 { font-size: 14.5pt; font-weight: 500; line-height: 1.3; margin: 9mm 0 3mm; }
+  .book h3 { font-size: 12pt; font-weight: 500; margin: 6mm 0 2mm; }
+  :lang(zh) .book h2, :lang(zh) .book h3 { font-weight: 600; }
+  .book .lead { color: #56625c; }
+  .book a { color: inherit; }
+  .book li::marker { color: #2e5a48; }
+  .book .fact-list { list-style: disc; padding-left: 1.2em; margin: 0 0 5mm; }
+  .book .fact-list li { break-inside: avoid; margin: 0 0 2mm; }
+  .book .fact-group { break-inside: auto; }
+  .book [data-placeholder] { outline: none !important; }
+
+  /* 封面與封底：滿版常青綠，頁面沒有邊界 */
+  .bk-cover, .bk-back { border-radius: 0; margin: 0; width: 210mm; height: 296mm; padding: 28mm 26mm 26mm; box-sizing: border-box; page: cover; background: #2e5a48; color: #f2f3ef; break-after: page; overflow: hidden; }
+  .bk-back { page: back; break-after: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .bk-cover { min-height: 0; }
+  .bk-label { font-family: var(--font-text); font-size: 8.5pt; letter-spacing: .22em; opacity: 1; color: #c3d0c9; }
+  :lang(zh) .bk-label { letter-spacing: .3em; }
+  .bk-cover__main { margin: auto 0; padding-bottom: 18mm; }
+  .bk-cover h1 { font-size: 46pt; font-weight: 400; line-height: 1.12; letter-spacing: -.01em; margin: 0 0 7mm; color: #f2f3ef; }
+  .bk-years { font: 400 17pt/1 var(--font-display); font-variant-numeric: lining-nums tabular-nums; color: #c3d0c9; letter-spacing: .06em; }
+  .bk-rule { display: block; width: 16mm; height: 0; border-top: 1.2pt solid #f2f3ef; margin: 11mm 0 6mm; opacity: .7; }
+  .bk-sub { font: 400 12pt/1.6 var(--font-display); color: #f2f3ef; max-width: 100mm; }
+  .bk-org { font-size: 8.5pt; line-height: 1.6; color: #c3d0c9; letter-spacing: .04em; }
+  .bk-back__name { font: 400 22pt/1.2 var(--font-display); color: #f2f3ef; }
+  .bk-back__years { font: 400 11pt/1.4 var(--font-display); color: #c3d0c9; letter-spacing: .1em; margin-top: 4mm; }
+
+  /* 題詞頁與前言頁 */
+  .bk-epigraph, .bk-note { page: plain; max-width: none; margin: 0; padding: 0; break-before: page; }
+  .bk-epigraph { height: 238mm; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .bk-epigraph .bk-label { color: #56625c; margin-bottom: 14mm; }
+  .bk-quote { max-width: 104mm; margin: 0 auto; font-size: 22pt; line-height: 1.5; font-weight: 400; text-wrap: balance; color: #1b2621; }
+  :lang(zh) .bk-quote { font-size: 21pt; line-height: 1.75; max-width: 96mm; }
+  .bk-epigraph::after { content: none; }
+  .bk-epigraph .bk-sign { margin-top: 16mm; font: 400 8.5pt/1.5 var(--font-text); letter-spacing: .06em; color: #56625c; }
+  .bk-note { height: 238mm; padding-top: 38mm; box-sizing: border-box; }
+  .bk-note h2 { font: 400 21pt/1.3 var(--font-display); letter-spacing: -.01em; margin: 0 0 9mm; color: #1b2621; }
+  .bk-note h2::after { content: ""; display: block; width: 16mm; border-top: 1.2pt solid #2e5a48; margin-top: 6mm; }
+  .bk-note p { max-width: 112mm; font-size: 11.5pt; line-height: 1.75; }
+  :lang(zh) .bk-note p { line-height: 2; }
+  .bk-note .bk-sign { font: 400 8.5pt/1.5 var(--font-text); letter-spacing: .06em; color: #56625c; margin-top: 8mm; }
+
+  /* 章首頁 */
+  .book .chapter { break-before: page; padding-top: 0; }
+  .ch-open { padding-top: 26mm; margin-bottom: 9mm; }
+  .ch-open--plain { padding-top: 14mm; margin-bottom: 9mm; }
+  .ch-num { display: block; font: 300 60pt/1 var(--font-display); font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.02em; color: #2e5a48; margin-bottom: 4mm; }
+  .book .ch-open h1 { font-size: 27pt; font-weight: 400; line-height: 1.25; margin: 0; letter-spacing: -.01em; }
+  :lang(zh) .book .ch-open h1 { letter-spacing: 0; font-weight: 600; font-size: 25pt; }
+  .ch-open:not(.ch-open--plain) .chap-n { display: none; }
+  .ch-open--plain h1 { font-size: 22pt; }
+  .ch-rule { display: block; width: 16mm; border-top: 1.2pt solid #2e5a48; margin-top: 7mm; }
+  .ch-photo { margin: 0 0 9mm; break-inside: avoid; }
+  .ch-photo img { width: 100%; height: 62mm; max-height: none; object-fit: cover; border-radius: 0; }
+  .ch-photo figcaption { font: 400 7.5pt/1.5 var(--font-text); color: #56625c; letter-spacing: .03em; margin-top: 2mm; }
+
+  /* 目錄 */
+  .toc { font-size: 11pt; margin: 0; }
+  .toc li { padding: 3.4mm 0; border-bottom: .5pt solid rgba(27,38,33,.18); break-inside: avoid; margin: 0; display: block; }
+  .toc a { display: flex; align-items: baseline; gap: 6mm; }
+  .toc-n { display: inline-block; min-width: 20mm; font: 400 7.5pt/1 var(--font-text); letter-spacing: .14em; text-transform: uppercase; color: #56625c; }
+  :lang(zh) .toc-n { letter-spacing: .08em; }
+  .toc li { font-family: var(--font-display); font-size: 12.5pt; }
+
+  /* 生平年表：年份 | 事件 */
+  .tl-print { margin: 0; padding: 0; }
+  .tl-print li { display: grid; grid-template-columns: 22mm 1fr; column-gap: 4mm; align-items: baseline; padding: 2mm 0; margin: 0; border-top: .5pt solid rgba(27,38,33,.18); break-inside: avoid; }
+  .tl-print li:last-child { border-bottom: .5pt solid rgba(27,38,33,.18); }
+  .tl-print .yr { font: 400 13pt/1.3 var(--font-display); font-variant-numeric: lining-nums tabular-nums; color: #2e5a48; font-weight: 500; }
+
+  .src-ref { font: 500 6.5pt/0 var(--font-text); color: #2e5a48 !important; margin-left: 1.5px; vertical-align: super; font-variant-numeric: tabular-nums; }
+  .book a.ext::after, .book .prose a[href^="http"]::after { font-size: 8pt; color: #56625c; overflow-wrap: anywhere; word-break: normal; }
+  .byline { font: 400 8pt/1.5 var(--font-text); letter-spacing: .08em; color: #56625c; margin-top: 8mm; }
+  .story h2 { margin-top: 8mm; }
+
+  /* 著作清單 */
+  .work-list > li { break-inside: avoid; margin-bottom: 3mm; }
+  .work-list .wt { font: 500 11.5pt/1.4 var(--font-display); }
+  .work-list .wmeta { font-size: 9pt; line-height: 1.5; color: #56625c; }
+  .work-list .fact-list { font-size: 9.5pt; margin-top: 1.5mm; }
+  .work-list a.ext { font-size: 8pt; color: #56625c; overflow-wrap: anywhere; word-break: normal; }
+
+  /* 學習單元 */
+  .unit-book { break-before: page; }
+  .unit-book:first-of-type { break-before: auto; }
+  .unit-book .unit-title { font: 500 17pt/1.3 var(--font-display); margin: 0 0 6mm; padding-top: 0; }
+  :lang(zh) .unit-book .unit-title { font-weight: 600; }
+  .unit-book .unit-title .chap-n { display: block; font: 400 7.5pt/1 var(--font-text); letter-spacing: .16em; text-transform: uppercase; color: #56625c; margin: 0 0 2.5mm; }
+  .unit-book .prose h2 { font-size: 13pt; margin: 7mm 0 2.5mm; }
+  .unit-book .prose h3 { font-size: 11.5pt; }
+  .unit-book .prose ul, .unit-book .prose ol { margin: 0 0 4mm; }
+  .unit-book .prose li { margin-bottom: 1.6mm; break-inside: avoid; }
+  .unit-book .prose li > p { margin-bottom: 1.5mm; }
+  .unit-book .prose table { width: 100%; border-collapse: collapse; font-size: 9.5pt; line-height: 1.5; margin: 4mm 0; break-inside: avoid; }
+  .unit-book .prose th, .unit-book .prose td { text-align: left; vertical-align: top; padding: 1.8mm 2.5mm 1.8mm 0; border-bottom: .5pt solid rgba(27,38,33,.2); }
+  .unit-book .prose th { font: 500 7.5pt/1.4 var(--font-text); letter-spacing: .1em; text-transform: uppercase; color: #56625c; }
+  .unit-book .prose tr { break-inside: avoid; }
+  .unit-book .prose blockquote { margin: 4mm 0; padding: 0 0 0 5mm; border-left: 1.2pt solid #2e5a48; color: #1b2621; break-inside: avoid; }
+  .unit-book .prose pre { font-size: 8.5pt; white-space: pre-wrap; break-inside: avoid; background: #e7e9e3; padding: 3mm; }
+  .unit-book .diagram, .unit-book p:has(> svg), .unit-book figure { margin: 5mm 0; padding: 5mm; border: 0; border-radius: 1.5mm; background: #e7e9e3; text-align: center; break-inside: avoid; }
+  .unit-book svg { display: block; max-width: 100%; max-height: 92mm; width: auto; height: auto; margin: 0 auto; break-inside: avoid; }
+  .unit-book .cite-this { break-inside: avoid; margin: 8mm 0 0; padding-top: 4mm; border-top: .5pt solid rgba(27,38,33,.25); }
+  .unit-book .cite-this h2 { font: 500 7.5pt/1.4 var(--font-text); letter-spacing: .14em; text-transform: uppercase; color: #56625c; margin: 0 0 1.5mm; }
+  .unit-book .cite-this p { font-size: 8.5pt; line-height: 1.6; color: #56625c; margin: 0; overflow-wrap: anywhere; }
+
+  /* Mermaid：改成站上的配色（常青綠線條、骨白填色、墨色字） */
+  .book svg .node rect, .book svg .node circle, .book svg .node ellipse, .book svg .node polygon, .book svg .node path, .book svg .basic.label-container { fill: #f2f3ef !important; stroke: #2e5a48 !important; stroke-width: 1.25px !important; }
+  .book svg .cluster rect, .book svg .cluster polygon { fill: #e7e9e3 !important; stroke: #2e5a48 !important; stroke-width: 1px !important; }
+  .book svg .edgePaths path, .book svg .flowchart-link, .book svg path.path, .book svg .relationshipLine, .book svg .messageLine0, .book svg .messageLine1 { stroke: #2e5a48 !important; stroke-width: 1.3px !important; }
+  .book svg .marker, .book svg .arrowheadPath, .book svg marker path, .book svg .arrowMarkerPath { fill: #2e5a48 !important; stroke: #2e5a48 !important; }
+  .book svg text, .book svg .label, .book svg .nodeLabel, .book svg .label text, .book svg .label span, .book svg .label p, .book svg foreignObject span, .book svg foreignObject p, .book svg foreignObject div { fill: #1b2621 !important; color: #1b2621 !important; stroke: none !important; }
+  .book svg .edgeLabel, .book svg .edgeLabel p, .book svg .edgeLabel span, .book svg .labelBkg { background-color: #e7e9e3 !important; }
+  .book svg .edgeLabel rect { fill: #e7e9e3 !important; opacity: 1 !important; }
+
+  /* 詞彙表、來源、照片來源、答案：附錄版式（小字、雙欄、懸掛縮排） */
+  .appx { page: appx; font-size: 8.5pt; line-height: 1.5; }
+  :lang(zh) .appx { line-height: 1.7; }
+  .appx p, .appx li, .appx dd { font-size: inherit; }
+  .appx .lead { font-size: 9pt; color: #56625c; margin-bottom: 5mm; }
+  .gloss-print { columns: 2; column-gap: 9mm; margin: 0; }
+  .gloss-print dt { font: 600 8.5pt/1.4 var(--font-text); margin: 0; padding-top: 1.8mm; color: #1b2621; break-after: avoid; break-inside: avoid; }
+  .gloss-print dd { margin: .6mm 0 0; font-size: 8.5pt; color: #56625c; break-inside: avoid; }
+  .src-print { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 9mm; font-size: 8pt; line-height: 1.45; }
+  :lang(zh) .src-print { line-height: 1.6; }
+  .src-print li { break-inside: avoid; padding: 0 0 2.2mm 12mm; text-indent: -12mm; margin: 0 0 2.2mm; border-bottom: .4pt solid rgba(27,38,33,.14); overflow-wrap: anywhere; }
+  .src-print li > * { text-indent: 0; }
+  .src-print .sid { display: inline-block; width: 12mm; text-indent: 0; font: 500 7pt/1.4 var(--font-text); font-variant-numeric: tabular-nums; letter-spacing: .04em; color: #56625c; }
+  .src-print .surl, .surl { display: block; padding-left: 0; margin-top: .6mm; font-size: 7.2pt; line-height: 1.4; color: #56625c; overflow-wrap: anywhere; word-break: normal; }
+  .src-print .snote, .snote { display: block; padding-left: 0; font-size: 7.2pt; line-height: 1.45; color: #56625c; }
+  .credit-list { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 9mm; font-size: 8pt; line-height: 1.45; }
+  .credit-list li { break-inside: avoid; margin: 0 0 3mm; padding-left: 0; overflow-wrap: anywhere; }
+  .credit-list .surl { display: block; }
+  .qa-unit h2 { font-size: 11pt; margin: 6mm 0 2mm; }
+  .qa-list { padding-left: 1.4em; margin: 0 0 3mm; font-size: 8.5pt; }
+  .qa-list li { break-inside: avoid; margin-bottom: 2.2mm; }
+  .qa-ans { font-size: 8pt; color: #56625c; margin-top: .6mm; }
+  .qa-ans strong { color: #1b2621; font-weight: 500; }
+
+  /* 版權頁：小字、靠下 */
+  .colophon { height: 236mm; display: flex; flex-direction: column; box-sizing: border-box; }
+  .colophon .ch-open { margin-bottom: 0; }
+  .colophon > p { font-size: 8.5pt; line-height: 1.6; color: #56625c; margin: 0 0 2mm; max-width: 110mm; }
+  .colophon > .ch-open + p { margin-top: auto; }
+  .colophon .surl { display: inline; font-size: 8.5pt; overflow-wrap: anywhere; }
 }

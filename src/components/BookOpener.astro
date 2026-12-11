@@ -1,0 +1,11 @@
+---
+// 紀念冊的章首頁標題：大數字（只在列印時顯示）、標題、細線。
+interface Props { n?: number; label?: string; plain?: boolean }
+const { n, label, plain = false } = Astro.props;
+const num = n === undefined ? '' : String(n).padStart(2, '0');
+---
+<header class:list={['ch-open', { 'ch-open--plain': plain || n === undefined }]}>
+  {num && <span class="ch-num" aria-hidden="true">{num}</span>}
+  <h1>{label && <span class="chap-n">{label}</span>}<slot /></h1>
+  <span class="ch-rule" aria-hidden="true"></span>
+</header>

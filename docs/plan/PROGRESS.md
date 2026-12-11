@@ -210,3 +210,10 @@
 - 資料檔：`/data/{facts,sources,works,timeline}.json`、`/data/{facts,works}.csv`。頁面 `/[lang]/data/`。授權 CC BY 4.0。
 - `CITATION.cff`、`docs/WIKIDATA_GUIDE.md`。`npm run check:data`（含負向測試）納入 `npm run check`；`npm run check:dist` 在 build 後檢查實際輸出。
 - 待 Opus 決定：學習單元 LearningResource 的授權（目前暫用 CC BY 4.0）與 educationalLevel 文字；導覽列與頁尾加入 /data/ 連結。
+
+### 2026-12-11 紀念冊 PDF 版面重做（prep/book-design）
+
+- 只改版面，不改內容。封面（滿版常青綠，純字體）、題詞頁（核准的那句話，沿用首頁）、「寫在前面／A note」（沿用首頁文字）、章首頁（大數字、標題、細線）、目錄、頁尾（書名＋頁碼，封面／題詞／前言／封底無）、年表兩欄、Mermaid 改站上配色、附錄小字雙欄、版權頁、封底。
+- 檔案：`src/pages/[lang]/book.astro`、`src/components/BookOpener.astro`（新）、`src/styles/book.css`、`scripts/make-book.mjs`（`printBackground: true`）。足跡章首放 UT Austin 主樓照（原有授權照，照片來源頁已涵蓋）。
+- 頁數：zh 54→51、en 51→50。大小：zh 3.7 MB、en 2.6 MB。截圖在 `docs/plan/shots/book-v3-*.png`。
+- 限制：Mermaid 內字型沿用原本的 Arial（改字型會讓節點文字被截）；zh 版有少數字元由系統後備字型（WenQuanYi）補上。
