@@ -2,6 +2,11 @@
 import Base from '../../layouts/Base.astro';
 import SiteNav from '../../components/SiteNav.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ContinueReading from '../../components/ContinueReading.astro';
+import { eyebrow } from '../../i18n/inner';
+import '../../styles/pages.css';
+import '../../styles/inner.css';
 import credits from "../../../public/assets/img/credits.json";
 import { LOCALES, site, type Lang } from '../../../site.config';
 
@@ -16,22 +21,19 @@ const photos = (credits as { photos: { id: string; alt: string; by: string; lice
 <Base lang={lang} title={`${t.title} | ${site.person.name}`} description={t.lead} path="credits/">
   <SiteNav lang={lang} path="credits/" />
   <main id="main">
-    <div class="doc-block">
-      <div class="wrap grid grid--top">
-        <div class="span-8">
-          <div class="section-head"><h1 class="t-h2">{t.title}</h1><p>{t.lead}</p></div>
-          <ul class="rows">
-            {photos.map((p) => (
-              <li>
-                <span class="rows__name"><a class="link" href={p.page} rel="noopener" target="_blank" lang="en">{p.alt}</a></span>
-                <p>{t.by} <span lang="en">{p.by}</span></p>
-                <span class="rows__value"><a class="link" href={p.licenceUrl} rel="noopener" target="_blank">{p.licence}</a></span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </div>
+    <PageHeader eyebrow={eyebrow(lang)} title={t.title}><p>{t.lead}</p></PageHeader>
+    <div class="wrap rd rd--index"><div class="rd__full">
+      <ul class="rows">
+        {photos.map((p) => (
+          <li>
+            <span class="rows__name"><a class="link" href={p.page} rel="noopener" target="_blank" lang="en">{p.alt}</a></span>
+            <p>{t.by} <span lang="en">{p.by}</span></p>
+            <span class="rows__value"><a class="link" href={p.licenceUrl} rel="noopener" target="_blank">{p.licence}</a></span>
+          </li>
+        ))}
+      </ul>
+    </div></div>
+    <ContinueReading lang={lang} start />
   </main>
   <SiteFooter lang={lang} />
 </Base>

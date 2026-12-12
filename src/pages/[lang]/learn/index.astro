@@ -2,6 +2,11 @@
 import { getCollection } from 'astro:content';
 import Page from '../../../layouts/Page.astro';
 import { url } from '../../../i18n/url';
+import PageHeader from '../../../components/PageHeader.astro';
+import ReadingLayout from '../../../components/ReadingLayout.astro';
+import ContinueReading from '../../../components/ContinueReading.astro';
+import { eyebrow, linkTo, ui } from '../../../i18n/inner';
+
 import { site, type Lang } from '../../../../site.config';
 export function getStaticPaths() { return (['zh-hant', 'en'] as const).map((lang) => ({ params: { lang } })); }
 const lang = Astro.params.lang as Lang;
@@ -10,21 +15,24 @@ const order = ['adaptive-behavior', 'temperament-styles', 'test-adaptation', 'in
 const units = (await getCollection('learn')).filter((e) => e.id.startsWith(`${lang}/`)).sort((a, b) => order.indexOf(a.id.split('/')[1]) - order.indexOf(b.id.split('/')[1]));
 ---
 <Page lang={lang} title={t.title} description={t.lead} path="learn/">
-  <div class="doc-block page-head"><div class="wrap"><div class="prose">
-    <h1 class="t-h2">{t.title}</h1>
-    <p class="t-lead">{t.lead}</p>
-  </div></div></div>
-  <div class="doc-block"><div class="wrap"><div class="prose">
+  <PageHeader eyebrow={eyebrow(lang, 'learn')} title={t.title}><p>{t.lead}</p></PageHeader>
+  <div class="wrap rd rd--index">
+    <div class="rd__full">
     {units.length ? (
-      <ul class="work-list" id="kits">
+      <ol class="idx" id="kits">
         {units.map((u, i) => (
           <li>
-            <span class="wt">T{i + 1} {u.data.title}</span>
-            <span class="wmeta">{u.data.description}</span>
-            <span class="wmeta"><a class="link" href={url(lang, `learn/${u.id.split('/')[1]}/`)}>{t.unit}</a> · <a class="link" href={url(lang, `learn/${u.id.split('/')[1]}/teach/`)}>{t.kit}</a></span>
+            <span class="idx__n">T{i + 1}</span>
+            <div>
+              <h2 class="idx__name">{u.data.title}</h2>
+              <p class="idx__text">{u.data.description}</p>
+            </div>
+            <p class="idx__links"><a class="link" href={url(lang, `learn/${u.id.split('/')[1]}/`)}>{t.unit}</a><a class="link" href={url(lang, `learn/${u.id.split('/')[1]}/teach/`)}>{t.kit}</a></p>
           </li>
         ))}
-      </ul>
+      </ol>
     ) : <p>{t.empty}</p>}
-  </div></div></div>
+    </div>
+  </div>
+  <ContinueReading lang={lang} current="learn" />
 </Page>

@@ -6,6 +6,11 @@ import QuizScript from '../../../components/QuizScript.astro';
 import '../../../styles/learn.css';
 import { url } from '../../../i18n/url';
 import type { Lang } from '../../../../site.config';
+import PageHeader from '../../../components/PageHeader.astro';
+import ReadingLayout from '../../../components/ReadingLayout.astro';
+import ContinueReading from '../../../components/ContinueReading.astro';
+import { eyebrow, linkTo, ui } from '../../../i18n/inner';
+
 
 export async function getStaticPaths() {
   const units = await getCollection('learn');
@@ -13,17 +18,24 @@ export async function getStaticPaths() {
 }
 const lang = Astro.params.lang as Lang;
 const { entry } = Astro.props;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
+const order = ['adaptive-behavior', 'temperament-styles', 'test-adaptation', 'international-school-psychology', 'professional-ethics'];
+const units = (await getCollection('learn')).filter((e) => e.id.startsWith(`${lang}/`)).sort((a, b) => order.indexOf(a.id.split('/')[1]) - order.indexOf(b.id.split('/')[1]));
+const ix = units.findIndex((u) => u.id === entry.id);
+const toc = headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, text: h.text }));
+const prevU = ix > 0 ? { label: units[ix - 1].data.title, href: url(lang, `learn/${units[ix - 1].id.split('/')[1]}/`), kicker: ui[lang].prev } : { ...linkTo(lang, 'learn'), kicker: ui[lang].back };
+const nextU = ix < units.length - 1 ? { label: units[ix + 1].data.title, href: url(lang, `learn/${units[ix + 1].id.split('/')[1]}/`), kicker: ui[lang].next } : linkTo(lang, 'memories', ui[lang].next);
 const t = lang === 'en' ? { learn: 'Learning units', crumbs: 'Breadcrumb' } : { learn: '學習單元', crumbs: '麵包屑' };
 ---
 <Page lang={lang} title={entry.data.title} description={entry.data.description ?? ''} path={`learn/${Astro.params.slug}/`}>
-  <div class="doc-block page-head"><div class="wrap"><div class="prose">
-    <Breadcrumb label={t.crumbs} items={[{ label: t.learn, href: url(lang, 'learn/') }, { label: entry.data.title }]} />
-    <h1 class="t-h2" style="margin-top:24px">{entry.data.title}</h1>
-  </div></div></div>
-  <article class="doc-block unit"><div class="wrap"><div class="prose"><Content /></div></div></article>
-  <div class="doc-block"><div class="wrap"><div class="prose">
-    <p class="t-small" style="color:var(--muted)"><a class="link" href={url(lang, `learn/${Astro.params.slug}/teach/`)}>{lang === 'en' ? 'Teaching kit' : '教學套件'}</a></p>
-  </div></div></div>
+  <PageHeader title={entry.data.title}>
+    <Breadcrumb slot="eyebrow" label={t.crumbs} items={[{ label: t.learn, href: url(lang, 'learn/') }, { label: entry.data.title }]} />
+    {entry.data.description && <p>{entry.data.description}</p>}
+  </PageHeader>
+  <ReadingLayout lang={lang} toc={toc}>
+    <article class="unit"><div class="prose"><Content /></div></article>
+    <p class="t-small" style="margin-top:var(--s-7)"><a class="link" href={url(lang, `learn/${Astro.params.slug}/teach/`)}>{lang === 'en' ? 'Teaching kit' : '教學套件'}</a></p>
+  </ReadingLayout>
   <QuizScript />
+  <ContinueReading lang={lang} prev={prevU} next={nextU} />
 </Page>

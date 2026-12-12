@@ -1,0 +1,19 @@
+---
+// v3 內頁共用標頭：小標、大字襯線標題、導語、細線。可選一張已授權的真實地點照片。
+import { photoSet } from '../i18n/inner';
+interface Props { eyebrow?: string; title: string; photo?: { name: string; alt: string } }
+const { eyebrow, title, photo } = Astro.props;
+const hasLead = Astro.slots.has('default');
+const hasCrumb = Astro.slots.has('eyebrow');
+---
+<header class:list={['ph', { 'ph--photo': photo }]}>
+  <div class="wrap ph__grid">
+    <div class="ph__text">
+      {hasCrumb ? <div class="ph__eyebrow"><slot name="eyebrow" /></div> : eyebrow && <p class="ph__eyebrow">{eyebrow}</p>}
+      <h1>{title}</h1>
+      {hasLead && <div class="ph__lead"><slot /></div>}
+    </div>
+    {photo && <figure class="ph__photo"><img {...photoSet(photo.name, '(min-width: 1024px) 40vw, 100vw')} alt={photo.alt} data-source="commons" data-subject="landmark" loading="eager" /></figure>}
+  </div>
+  <div class="wrap"><div class="ph__rule" aria-hidden="true"></div></div>
+</header>

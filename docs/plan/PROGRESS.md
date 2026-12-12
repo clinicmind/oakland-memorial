@@ -217,3 +217,10 @@
 - 檔案：`src/pages/[lang]/book.astro`、`src/components/BookOpener.astro`（新）、`src/styles/book.css`、`scripts/make-book.mjs`（`printBackground: true`）。足跡章首放 UT Austin 主樓照（原有授權照，照片來源頁已涵蓋）。
 - 頁數：zh 54→51、en 51→50。大小：zh 3.7 MB、en 2.6 MB。截圖在 `docs/plan/shots/book-v3-*.png`。
 - 限制：Mermaid 內字型沿用原本的 Arial（改字型會讓節點文字被截）；zh 版有少數字元由系統後備字型（WenQuanYi）補上。
+
+### 2026-12-12 內頁 v3（prep/inner-v3）
+
+- 全部內頁改為 v3「安靜的紀念室」：共用標頭、閱讀欄加黏貼目錄、信式排版（澳門、傳承）、年份欄、結尾「繼續閱讀」。只改版面與樣式，沒有改文字、事實或來源編號。細節見 `DESIGN_SPEC.md`「v3 內頁」。
+- 新增：`PageHeader.astro`、`ReadingLayout.astro`、`ContinueReading.astro`、`src/i18n/inner.ts`、`src/styles/inner.css`。改動：`[page]`、works、learn（index、單元、教學套件）、tests、glossary、search、data、credits、insights。
+- 驗證：`npm run check`、`build`、`check:dist`、`check:links`（60 頁）通過；axe 16 頁種類 × 中英 × 1440／390：serious／critical 0，無橫向捲動；紀念冊 PDF 頁數不變（zh 51、en 50）。首頁 gate 中英都是 FAIL 1（`copy-headings`，首頁未改動），待處理。
+- 截圖：`docs/plan/shots/inner-v3-{life,macau,legacy,works,learn,memories}-{zh,en}-{1440,390}.png`。

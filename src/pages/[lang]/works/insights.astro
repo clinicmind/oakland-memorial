@@ -7,6 +7,10 @@ import '../../../styles/insights.css';
 import { type Lang } from '../../../../site.config';
 import { wk } from '../../../i18n/pages';
 import { url } from '../../../i18n/url';
+import PageHeader from '../../../components/PageHeader.astro';
+import ContinueReading from '../../../components/ContinueReading.astro';
+import { eyebrow, linkTo, ui } from '../../../i18n/inner';
+
 import { computeInsights, insText } from '../../../i18n/insights';
 
 export function getStaticPaths() { return (['zh-hant', 'en'] as const).map((lang) => ({ params: { lang } })); }
@@ -26,14 +30,11 @@ const mergeText = d.merges.map((m) => `${m.into} (${t.mergeAlso} ${m.from.join('
 const checkedOn = '2026-12-10'; // 與 works 頁的資料說明相同
 ---
 <Page lang={lang} title={t.title} description={t.description} path="works/insights/">
-  <div class="doc-block page-head">
-    <div class="wrap"><div class="prose">
-      <p class="t-small"><a class="link" href={url(lang, 'works/')}>{t.back}</a></p>
-      <h1 class="t-h2">{t.title}</h1>
-      <p class="t-lead">{t.lead}</p>
-      <p class="ins-frame t-small">{t.frame}</p>
-    </div></div>
-  </div>
+  <PageHeader eyebrow={eyebrow(lang)} title={t.title}>
+    <a slot="eyebrow" href={url(lang, 'works/')}>{t.back}</a>
+    <p>{t.lead}</p>
+  </PageHeader>
+  <div class="doc-block"><div class="wrap"><div class="prose"><p class="ins-frame t-small">{t.frame}</p></div></div></div>
 
   <div class="doc-block" aria-labelledby="ins1-h">
     <div class="wrap"><div class="prose">
@@ -135,4 +136,5 @@ const checkedOn = '2026-12-10'; // 與 works 頁的資料說明相同
       </ul>
     </div></div>
   </div>
+  <ContinueReading lang={lang} prev={{ ...linkTo(lang, 'works'), kicker: ui[lang].back }} next={linkTo(lang, 'learn', ui[lang].next)} />
 </Page>

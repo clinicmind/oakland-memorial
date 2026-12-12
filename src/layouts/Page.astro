@@ -3,6 +3,7 @@ import Base from './Base.astro';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import '../styles/pages.css';
+import '../styles/inner.css';
 import { site, type Lang } from '../../site.config';
 interface Props { lang: Lang; title: string; description: string; path: string; noindex?: boolean; ignoreSearch?: boolean; alternates?: boolean }
 const { lang, title, description, path, noindex = false, ignoreSearch = false, alternates = true } = Astro.props;

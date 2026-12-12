@@ -1,0 +1,27 @@
+---
+// 每個內頁的結尾：依敘事順序的「上一篇／下一篇」。
+import { neighbours, ui, linkTo, type NarrKey, type NavLink } from '../i18n/inner';
+import type { Lang } from '../../site.config';
+interface Props { lang: Lang; current?: NarrKey; prev?: NavLink | null; next?: NavLink | null; start?: boolean }
+const { lang, current, start = false } = Astro.props;
+const u = ui[lang];
+let { prev, next } = Astro.props;
+if (current) { const n = neighbours(lang, current); prev = prev === undefined ? n.prev : prev; next = next === undefined ? n.next : next; }
+if (start) next = linkTo(lang, 'life', u.start);
+const cards = [prev && { ...prev, dir: 'prev' }, next && { ...next, dir: 'next' }].filter(Boolean) as (NavLink & { dir: string })[];
+---
+{cards.length > 0 && (
+  <nav class="cont" aria-labelledby="cont-h">
+    <div class="wrap">
+      <h2 class="cont__label" id="cont-h">{u.cont}</h2>
+      <div class:list={['cont__grid', { 'cont__grid--one': cards.length === 1, 'cont__grid--only-next': cards.length === 1 && cards[0].dir === 'next' && !start }]}>
+        {cards.map((c) => (
+          <a class={`cont__card cont__card--${c.dir}`} href={c.href} rel={c.dir}>
+            <span class="cont__k">{c.kicker}</span>
+            <span class="cont__n">{c.label}<svg class="cont__arrow" viewBox="0 0 12 12" aria-hidden="true"><path d={c.dir === 'next' ? 'M1 6h9M6 2l4 4-4 4' : 'M11 6H2M6 2 2 6l4 4'} /></svg></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </nav>
+)}

@@ -1,0 +1,35 @@
+---
+// 閱讀版面：窄閱讀欄，寬螢幕左側放黏貼的本頁目錄。variant：toc（預設）、wide（欄較寬）、solo（無目錄，欄偏移置中）、split（左文右圖）。
+import { ui } from '../i18n/inner';
+import type { Lang } from '../../site.config';
+interface Props { lang: Lang; toc?: { id: string; text: string }[]; variant?: 'toc' | 'wide' | 'solo' | 'split'; letter?: boolean; class?: string }
+const { lang, toc = [], variant = 'toc', letter = false, class: cls } = Astro.props;
+const showToc = toc.length >= 2 && (variant === 'toc' || variant === 'wide');
+const mode = showToc ? variant : variant === 'split' ? 'split' : 'solo';
+const hasSide = Astro.slots.has('side');
+---
+<div class:list={['wrap', 'rd', `rd--${mode}`, { 'rd--letter': letter }, cls]}>
+  {showToc && (
+    <aside class="rd__aside">
+      <nav class="rd__toc" aria-label={ui[lang].toc}>
+        <p class="rd__tocl">{ui[lang].toc}</p>
+        <ol>{toc.map((t) => <li><a href={`#${t.id}`}>{t.text}</a></li>)}</ol>
+      </nav>
+    </aside>
+  )}
+  <div class="rd__main"><slot /></div>
+  {hasSide && <div class="rd__side"><slot name="side" /></div>}
+</div>
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.rd__toc a')];
+  if (links.length && 'IntersectionObserver' in window) {
+    const byId = new Map(links.map((a) => [decodeURIComponent(a.hash.slice(1)), a]));
+    const io = new IntersectionObserver((es) => {
+      for (const e of es) if (e.isIntersecting) {
+        links.forEach((l) => l.removeAttribute('aria-current'));
+        byId.get(e.target.id)?.setAttribute('aria-current', 'location');
+      }
+    }, { rootMargin: '-15% 0px -75% 0px' });
+    byId.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+  }
+</script>
