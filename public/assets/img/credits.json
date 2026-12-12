@@ -54,6 +54,38 @@
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "page": "https://commons.wikimedia.org/wiki/File:Florida_Gymnasium.jpg",
    "source": "Wikimedia Commons"
+  },
+  {
+   "file": "golden-bull-ingredients.webp",
+   "files": [
+    "golden-bull-ingredients.webp",
+    "golden-bull-ingredients-960.webp",
+    "golden-bull-ingredients-500.webp"
+   ],
+   "id": "golden-bull-ingredients",
+   "alt": "Two tubs of ice cream stacked beside a bottle of ginger beer.",
+   "by": "臨床心語（ClinicMind）",
+   "licence": "© the site organiser, used with permission",
+   "licenceUrl": null,
+   "page": null,
+   "source": "The site organiser",
+   "own": true
+  },
+  {
+   "file": "golden-bull-bowl.webp",
+   "files": [
+    "golden-bull-bowl.webp",
+    "golden-bull-bowl-960.webp",
+    "golden-bull-bowl-500.webp"
+   ],
+   "id": "golden-bull-bowl",
+   "alt": "A scoop of rum-raisin ice cream floating in fizzing ginger beer.",
+   "by": "臨床心語（ClinicMind）",
+   "licence": "© the site organiser, used with permission",
+   "licenceUrl": null,
+   "page": null,
+   "source": "The site organiser",
+   "own": true
   }
  ]
 }

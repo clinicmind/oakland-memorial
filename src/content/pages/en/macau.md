@@ -1,7 +1,7 @@
 ---
 title: "The Macau years"
 description: "Thomas D. Oakland at the University of Macau, 2011, told by one of his students."
-factIds: [F16, U1, U2, U3, U4, U5]
+factIds: [F16, U1, U2, U3, U4, U5, U10, U11]
 ---
 ## A teacher who truly cared
 
@@ -14,3 +14,15 @@ The most important thing he taught me was that the work must always be done prof
 ## A wider world
 
 Because I was his student, I was allowed to audit doctoral courses in school psychology at the University of South Florida and to meet faculty and students in the psychology department. That experience opened my eyes to the world. It made me decide to become a professional psychologist.
+
+## A sentence in the gymnasium
+
+On 20 January 2011, my classmates and I met him at the university gymnasium. He said something like this:
+
+> I came to maintain myself; you came to build yourselves.
+
+<p class="recall-note">(As remembered by ClinicMind and translated back from the Chinese. His exact English words were not recorded.)</p>
+
+## The Golden Bull
+
+He left me a small gift: a way of celebrating he called the Golden Bull. He told me that whenever something worth celebrating happened, this is how he marked it.

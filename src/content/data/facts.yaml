@@ -398,3 +398,30 @@
   checkedOn: null
   approvedByUser: true
   note: "Stated by the site organiser; text approved by the user on 2026-11-20 (Q13)."
+- id: U10
+  claim:
+    en: "He celebrated good news with what he called a Golden Bull: ice cream with ginger beer."
+    zh-hant: "他遇到值得高興的事，會用一種叫「金牛」（Golden Bull）的吃法慶祝：冰淇淋加薑汁汽水。"
+  sourceIds: ["UM"]
+  status: U
+  checkedOn: null
+  approvedByUser: true
+  note: "Stated by the site organiser on 2026-12-12; text approved by the user."
+- id: U11
+  claim:
+    en: "On 20 January 2011 he met his Macau students at the university gymnasium."
+    zh-hant: "2011 年 1 月 20 日，他和澳門的學生在大學體育館相遇。"
+  sourceIds: ["UM"]
+  status: U
+  checkedOn: null
+  approvedByUser: true
+  note: "Stated by the site organiser on 2026-12-12; text approved by the user."
+- id: U12
+  claim:
+    en: "In 2023 the site organiser mentioned him in a talk at a psychotherapy conference."
+    zh-hant: "2023 年，網站發起人在一場心理治療研討會的報告中提到他。"
+  sourceIds: ["UM"]
+  status: U
+  checkedOn: null
+  approvedByUser: true
+  note: "Stated by the site organiser on 2026-12-12; text approved by the user."

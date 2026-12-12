@@ -1,0 +1,21 @@
+---
+// 「金牛」兩張照片（站主臨床心語自己拍的，版權屬站主，經同意使用；不是 Wikimedia）。放在澳門頁與紀念冊。
+import { photoSet } from '../i18n/inner';
+import type { Lang } from '../../site.config';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const photos = [
+  { name: 'golden-bull-ingredients.webp', alt: { 'zh-hant': '一盒冰淇淋疊在另一盒上，旁邊是一瓶薑汁汽水。', en: 'Two tubs of ice cream stacked beside a bottle of ginger beer.' } },
+  { name: 'golden-bull-bowl.webp', alt: { 'zh-hant': '碗裡一球葡萄乾冰淇淋浮在冒泡的薑汁汽水上。', en: 'A scoop of rum-raisin ice cream floating in fizzing ginger beer.' } },
+];
+const caption = {
+  'zh-hant': '金牛：一球冰淇淋，倒入薑汁汽水。照片：臨床心語。',
+  en: 'The Golden Bull: a scoop of ice cream with ginger beer poured over it. Photo: ClinicMind.',
+}[lang];
+---
+<figure class="gb">
+  <div class="gb__pair">
+    {photos.map((p) => <img {...photoSet(p.name, '(min-width: 1024px) 320px, (min-width: 640px) 45vw, 100vw')} alt={p.alt[lang]} data-source="client" data-subject="object" loading="lazy" decoding="async" />)}
+  </div>
+  <figcaption>{caption}</figcaption>
+</figure>

@@ -202,3 +202,19 @@ html .rd__main :is(.fact-list, .tl, .work-list, .mem-list) li { margin: 0; max-w
 .ins-svg { max-width: 100%; }
 .rd__main a, .doc-block .prose a { overflow-wrap: anywhere; }
 @media (max-width: 639px) { .doc-block > .wrap > table.src-table { display: block; overflow-x: auto; } }
+
+/* ---------- pull quote from a remembered sentence (Macau), with its honesty note ---------- */
+.rd__main blockquote { margin: var(--s-6) 0 0; padding: 0 0 0 var(--s-5); border-left: 2px solid var(--accent); max-width: 34em; }
+html .rd--letter .rd__main blockquote p { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(26px, 1.6vw + 18px, 38px); line-height: 1.35; letter-spacing: var(--display-tracking); color: var(--ink); margin: 0; text-wrap: balance; }
+html[lang="zh-Hant"] .rd--letter .rd__main blockquote p { line-height: 1.7; }
+html .rd .rd__main .recall-note { margin: var(--s-3) 0 0; padding-left: calc(var(--s-5) + 2px); max-width: 34rem; font-family: var(--font-text); font-weight: 400; font-size: 14px; line-height: 1.6; letter-spacing: 0; color: var(--muted); }
+html[lang="zh-Hant"] .rd .rd__main .recall-note { line-height: 1.8; }
+
+/* the two Golden Bull photographs: side by side, stacked on a phone */
+.gb { margin: var(--s-6) 0 var(--s-7); max-width: 40rem; }
+.gb__pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
+.gb img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-sm); background: var(--surface); }
+.gb figcaption { margin-top: var(--s-3); font-size: 14px; line-height: 1.6; color: var(--muted); max-width: 34em; }
+html[lang="zh-Hant"] .gb figcaption { line-height: 1.8; }
+@media (max-width: 639px) { .gb__pair { grid-template-columns: 1fr; } }
+@media print { .gb__pair { grid-template-columns: 1fr 1fr; } }

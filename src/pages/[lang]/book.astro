@@ -3,6 +3,7 @@
 import { getCollection, getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import BookOpener from '../../components/BookOpener.astro';
+import GoldenBullFigure from '../../components/GoldenBullFigure.astro';
 import '../../styles/book.css';
 import credits from '../../../public/assets/img/credits.json';
 import { copy } from '../../i18n/home';
@@ -21,7 +22,7 @@ const ui = zh ? {
   life: '生平', honors: '榮譽', places: '足跡', macau: '澳門歲月', legacy: '傳承', works: '學術貢獻精選',
   units: '學習單元', glossary: '詞彙表', sources: '資料來源', credits: '照片來源', appendix: '附錄：自我檢核答案', colophon: '版權頁',
   featured: '精選著作', by: '撰文：', macauNews: '來自系刊', answerOf: '答案',
-  creditsLead: '網站使用的照片都來自 Wikimedia Commons，授權如下。照片中沒有 ' + site.person.name + '，它們只是地點的替代照片。',
+  creditsLead: '除了兩張「金牛」照片，網站使用的照片都來自 Wikimedia Commons，授權如下。照片中沒有 ' + site.person.name + '，其他照片只是地點的替代照片。',
   photoBy: '攝影', licence: '授權', built: '建置日期', online: '線上版', thisBook: '本冊網址',
   licenceNote: '本冊文字依 CC BY-NC 4.0 授權，另有註明者除外。引文屬於其來源。照片依各自授權，見「照片來源」。',
   sourcesLead: '每一句事實都標有來源編號。完整網址如下。', checked: '查證日期',
@@ -30,7 +31,7 @@ const ui = zh ? {
   life: 'Life', honors: 'Honors', places: 'Places', macau: 'The Macau years', legacy: 'Legacy', works: 'Selected works',
   units: 'Learning units', glossary: 'Glossary', sources: 'Sources', credits: 'Photograph credits', appendix: 'Appendix: self-check answers', colophon: 'Colophon',
   featured: 'Selected writing', by: 'By ', macauNews: 'From the department newsletter', answerOf: 'Answer',
-  creditsLead: 'The photographs on the website come from Wikimedia Commons under the licences shown. None shows ' + site.person.name + '. They stand in for his places.',
+  creditsLead: 'Apart from the two Golden Bull photographs, the photographs on the website come from Wikimedia Commons under the licences shown. None shows ' + site.person.name + '. The others stand in for his places.',
   photoBy: 'by', licence: 'Licence', built: 'Built on', online: 'Online edition', thisBook: 'This book online',
   licenceNote: 'The text of this book is licensed CC BY-NC 4.0 unless noted. Quotations belong to their sources. Photographs carry their own licences, listed under Photograph credits.',
   sourcesLead: 'Every fact carries a source number. Full addresses follow.', checked: 'Checked',
@@ -84,7 +85,7 @@ const units = await Promise.all(unitSlugs.map(async (s) => {
 }));
 
 const glossary = (await getCollection('glossary')).filter((g) => g.id.startsWith(`${lang}/`)).sort((a, b) => a.data.title.localeCompare(b.data.title, lang));
-const photos = (credits as { photos: { id: string; alt: string; by: string; licence: string; licenceUrl: string; page: string }[] }).photos;
+const photos = (credits as { photos: { id: string; alt: string; by: string; licence: string; licenceUrl: string | null; page: string | null; own?: boolean }[] }).photos;
 
 const numbered = [
   ['life', ui.life], ['honors', ui.honors], ['places', ui.places], ['macau', ui.macau], ['legacy', ui.legacy],
@@ -179,7 +180,7 @@ const bookUrl = new URL(url(lang, 'book/'), Astro.site).href;
 
     <section class="chapter" id="ch-macau">
       <BookOpener n={4} label={ui.ch(4)}>{ui.macau}</BookOpener>
-      <div class="story"><MacauContent /></div>
+      <div class="story"><MacauContent /><GoldenBullFigure lang={lang} /></div>
       <p class="byline">{ui.by}{site.organizer[lang]}</p>
       <div class="fact-group">
         <h2>{ui.macauNews}</h2>
@@ -279,8 +280,8 @@ const bookUrl = new URL(url(lang, 'book/'), Astro.site).href;
         {photos.map((p) => (
           <li>
             <span lang="en">{p.alt}</span>
-            <span class="snote">{ui.photoBy} <span lang="en">{p.by}</span>, {ui.licence}: <span lang="en">{p.licence}</span></span>
-            <span class="surl" lang="en">{p.page}</span>
+            <span class="snote">{ui.photoBy} <span lang={p.own ? undefined : 'en'}>{p.by}</span>, {ui.licence}: <span lang="en">{p.licence}</span></span>
+            {p.page && <span class="surl" lang="en">{p.page}</span>}
           </li>
         ))}
       </ul>

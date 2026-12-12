@@ -224,3 +224,11 @@
 - 新增：`PageHeader.astro`、`ReadingLayout.astro`、`ContinueReading.astro`、`src/i18n/inner.ts`、`src/styles/inner.css`。改動：`[page]`、works、learn（index、單元、教學套件）、tests、glossary、search、data、credits、insights。
 - 驗證：`npm run check`、`build`、`check:dist`、`check:links`（60 頁）通過；axe 16 頁種類 × 中英 × 1440／390：serious／critical 0，無橫向捲動；紀念冊 PDF 頁數不變（zh 51、en 50）。首頁 gate 中英都是 FAIL 1（`copy-headings`，首頁未改動），待處理。
 - 截圖：`docs/plan/shots/inner-v3-{life,macau,legacy,works,learn,memories}-{zh,en}-{1440,390}.png`。
+
+### 2026-12-12 補充三則親述與「金牛」照片（prep/golden-bull）
+
+- 新事實 U10（金牛）、U11（2011-01-20 體育館）、U12（2023 研討會），狀態 U、`approvedByUser: true`、來源沿用 `UM`。原文記在 `MACAU_STORY.md`「2026-12-12 補充（使用者原文）」。
+- 澳門頁新增兩節「體育館裡的一句話」（pull quote，加「依記憶記錄」註記，註記必須保持可見）和「金牛」（兩張並排照片，手機直排）。傳承頁「延續他的工作」結尾加一段（2023）。
+- 照片：站主自己拍的兩張（`golden-bull-ingredients`、`golden-bull-bowl`，webp，已去除所有中繼資料，500／960／原寸 1080）。版權屬站主，經同意使用，不是 CC。`credits.json` 新增 `own: true`、`licenceUrl: null`、`page: null`；照片來源頁與紀念冊的來源章節據此不輸出連結，導語改為「除了兩張金牛照片，其餘來自 Wikimedia Commons」。元件：`GoldenBullFigure.astro`。
+- 未公開：2023 年簡報截圖含他人版權的肖像與書中圖片。
+- 紀念冊 PDF 已重新產生（zh 52 頁、en 51 頁）。截圖：`docs/plan/shots/golden-bull-{zh,en}-{1440,390}.png`。

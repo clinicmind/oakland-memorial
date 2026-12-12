@@ -261,3 +261,15 @@ body { background: #fff; color: var(--p-ink, #1b2621); }
   .colophon > .ch-open + p { margin-top: auto; }
   .colophon .surl { display: inline; font-size: 8.5pt; overflow-wrap: anywhere; }
 }
+
+/* remembered sentence and Golden Bull photographs in the Macau chapter */
+.story blockquote { margin: 10pt 0 0; padding: 0 0 0 12pt; border-left: 1.5pt solid #2e5a48; break-inside: avoid; }
+.story blockquote p { font: 400 15pt/1.5 var(--font-display); margin: 0; }
+.story .recall-note { margin: 4pt 0 10pt; padding-left: 13.5pt; font: 400 8.5pt/1.6 var(--font-text); color: #56625c; break-inside: avoid; }
+.gb { margin: 10pt 0; break-inside: avoid; }
+.gb__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+.gb img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.gb figcaption { margin-top: 2mm; font: 400 8.5pt/1.5 var(--font-text); color: #56625c; }
+.story blockquote { break-after: avoid; }
+.story p:has(+ blockquote) { break-after: avoid; }
+.story .recall-note { break-before: avoid; }
