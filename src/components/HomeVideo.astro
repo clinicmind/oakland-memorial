@@ -1,0 +1,56 @@
+---
+// 「他桌上的我們」：Doug Jones 的影片〈Dr. Oakland's home〉，5:05 處的水晶相框。
+// 隱私：點擊之前不向 YouTube／Google 發出任何請求（沒有縮圖、沒有 iframe）。點擊後才換成 youtube-nocookie 的 iframe。
+// 紀念冊（PDF）不放 iframe，只印網址（.yt__panel 在 book.css 隱藏，連結用 a.ext 印出網址）。
+import type { Lang } from '../../site.config';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const watch = 'https://www.youtube.com/watch?v=T3KcuTpEtKU&t=305s';
+const embed = 'https://www.youtube-nocookie.com/embed/T3KcuTpEtKU?start=305&autoplay=1&rel=0';
+const t = {
+  'zh-hant': {
+    h: '他桌上的我們',
+    p: '老師曾和我們分享一段影片：Doug Jones 拍攝的〈Dr. Oakland\'s home〉。影片 5:05 處，可以看到他家中桌上的一個水晶相框，裡面是我們班的照片。',
+    play: '播放影片（YouTube，從 5:05 開始）',
+    caption: '影片：Doug Jones，YouTube。本站只嵌入影片，不轉存。',
+    link: '在 YouTube 觀看',
+  },
+  en: {
+    h: 'Us, on his table',
+    p: 'He once shared a video with us: "Dr. Oakland\'s home", filmed by Doug Jones. At 5:05 you can see a crystal frame on a table in his home, holding a photograph of our class.',
+    play: 'Play the video (YouTube, starts at 5:05)',
+    caption: 'Video: Doug Jones, on YouTube. This site embeds the video and does not copy it.',
+    link: 'Watch on YouTube',
+  },
+}[lang];
+---
+<section class="yt" aria-labelledby="home-video">
+  <h2 id="home-video">{t.h}</h2>
+  <p>{t.p}</p>
+  <figure class="yt__fig">
+    <div class="yt__panel" data-yt-embed={embed} data-yt-title="Dr. Oakland's home — Doug Jones">
+      <button type="button" class="yt__btn">
+        <svg class="yt__icon" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="2" /><path d="M26 20l20 12-20 12z" fill="currentColor" /></svg>
+        <span class="yt__label">{t.play}</span>
+      </button>
+    </div>
+    <figcaption>{t.caption}</figcaption>
+  </figure>
+  <p class="yt__watch"><a class="link ext" href={watch} rel="noopener" target="_blank">{t.link}</a></p>
+  <noscript><style>.yt__panel { display: none; }</style></noscript>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('.yt__panel[data-yt-embed]').forEach((panel) => {
+    panel.querySelector('button')?.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = panel.dataset.ytEmbed!;
+      f.title = panel.dataset.ytTitle ?? '';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      f.setAttribute('allowfullscreen', '');
+      f.className = 'yt__frame';
+      panel.replaceChildren(f);
+      f.focus();
+    });
+  });
+</script>

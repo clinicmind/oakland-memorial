@@ -232,3 +232,12 @@
 - 照片：站主自己拍的兩張（`golden-bull-ingredients`、`golden-bull-bowl`，webp，已去除所有中繼資料，500／960／原寸 1080）。版權屬站主，經同意使用，不是 CC。`credits.json` 新增 `own: true`、`licenceUrl: null`、`page: null`；照片來源頁與紀念冊的來源章節據此不輸出連結，導語改為「除了兩張金牛照片，其餘來自 Wikimedia Commons」。元件：`GoldenBullFigure.astro`。
 - 未公開：2023 年簡報截圖含他人版權的肖像與書中圖片。
 - 紀念冊 PDF 已重新產生（zh 52 頁、en 51 頁）。截圖：`docs/plan/shots/golden-bull-{zh,en}-{1440,390}.png`。
+
+### 2026-12-12 補充家中影片「他桌上的我們」（prep/home-video）
+
+- 新來源 `YT1`（Doug Jones：〈Dr. Oakland's home〉，YouTube，2026-12-12 取用）。新事實 U13（狀態 U、`approvedByUser: true`、來源 `UM`、`YT1`）。原文記在 `MACAU_STORY.md`「2026-12-12 補充（使用者原文）」。
+- 澳門頁在「金牛」之後新增一節「他桌上的我們」，元件 `HomeVideo.astro`（網頁與紀念冊共用）。本頁內容目錄已加入此節。
+- 影片用 facade：點擊前沒有任何 iframe 或縮圖，不向 YouTube／Google 發出請求。點擊後換成 `youtube-nocookie.com` 的 iframe（`start=305`）。按鈕是真正的 `<button>`；另有「在 YouTube 觀看」連結，無 JS 也能用（無 JS 時隱藏播放面板）。站上沒有 CSP，所以沒有改 `frame-src`；日後若加 CSP，只開 `youtube-nocookie.com`。
+- 紀念冊：不放 iframe，只印本節文字與觀看網址。
+- 不下載、不託管影片的任何畫面。使用者另提供的截圖不放上網站。照片來源頁只列照片，沒有媒體清單，所以沒有加影片一行；影片出處見資料來源頁 `YT1`。
+- 紀念冊 PDF 已重新產生（zh 52 頁、en 51 頁）。截圖：`docs/plan/shots/home-video-{zh,en}-{1440,390}.png`。

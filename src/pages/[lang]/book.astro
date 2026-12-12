@@ -4,6 +4,7 @@ import { getCollection, getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import BookOpener from '../../components/BookOpener.astro';
 import GoldenBullFigure from '../../components/GoldenBullFigure.astro';
+import HomeVideo from '../../components/HomeVideo.astro';
 import '../../styles/book.css';
 import credits from '../../../public/assets/img/credits.json';
 import { copy } from '../../i18n/home';
@@ -180,7 +181,7 @@ const bookUrl = new URL(url(lang, 'book/'), Astro.site).href;
 
     <section class="chapter" id="ch-macau">
       <BookOpener n={4} label={ui.ch(4)}>{ui.macau}</BookOpener>
-      <div class="story"><MacauContent /><GoldenBullFigure lang={lang} /></div>
+      <div class="story"><MacauContent /><GoldenBullFigure lang={lang} /><HomeVideo lang={lang} /></div>
       <p class="byline">{ui.by}{site.organizer[lang]}</p>
       <div class="fact-group">
         <h2>{ui.macauNews}</h2>

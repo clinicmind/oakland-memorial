@@ -98,3 +98,7 @@ Without him, I would not have founded a therapists' association or become a clin
 > 補充一點小故事，附件是金牛（Golden Bull）的吃法，是老師留下來的小禮物，他告訴我以前遇到值得高興的事情就會這樣來慶祝；2023 年時在心理治療研討會時想起他並在報告裡提到老師；我也回想到 2011 年 1 月 20 日我和同學們在大學體育館相遇，那時候他說：我來，是為了維持自我；你們來，是為了建構自我。
 
 未公開：使用者提供的 2023 年簡報截圖含他人版權的肖像與書中圖片，不放上網站。
+
+> a video Prof. Oakland shared with us, especially at 5:05, showed the crystalized frame of our class in there: https://www.youtube.com/watch?v=T3KcuTpEtKU&t=305s
+
+使用者另提供影片截圖（Doug Jones 版權），不放上網站。

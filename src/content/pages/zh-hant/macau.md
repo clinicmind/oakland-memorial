@@ -1,7 +1,7 @@
 ---
 title: "澳門歲月"
 description: "Thomas D. Oakland 在澳門大學（2011），由他的一位學生講述。"
-factIds: [F16, U1, U2, U3, U4, U5, U10, U11]
+factIds: [F16, U1, U2, U3, U4, U5, U10, U11, U13]
 ---
 ## 一位真心的老師
 

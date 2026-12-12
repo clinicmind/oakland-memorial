@@ -1,7 +1,7 @@
 ---
 title: "The Macau years"
 description: "Thomas D. Oakland at the University of Macau, 2011, told by one of his students."
-factIds: [F16, U1, U2, U3, U4, U5, U10, U11]
+factIds: [F16, U1, U2, U3, U4, U5, U10, U11, U13]
 ---
 ## A teacher who truly cared
 

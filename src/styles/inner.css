@@ -218,3 +218,17 @@ html[lang="zh-Hant"] .rd .rd__main .recall-note { line-height: 1.8; }
 html[lang="zh-Hant"] .gb figcaption { line-height: 1.8; }
 @media (max-width: 639px) { .gb__pair { grid-template-columns: 1fr; } }
 @media print { .gb__pair { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- video facade (home video): no request to YouTube until the visitor clicks ---------- */
+.yt__fig { margin: var(--s-6) 0 var(--s-4); max-width: 44rem; }
+.yt__panel { aspect-ratio: 16 / 9; width: 100%; background: #1B2621; border-radius: var(--r-sm); overflow: hidden; }
+.yt__btn { appearance: none; border: 0; margin: 0; padding: var(--s-5); width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s-4); background: #1B2621; color: #F2F3EF; font-family: var(--font-text); font-size: 16px; line-height: 1.5; text-align: center; cursor: pointer; }
+.yt__btn:hover .yt__icon { transform: scale(1.06); }
+.yt__btn:focus-visible { outline: 3px solid #F2F3EF; outline-offset: -8px; }
+.yt__icon { width: 64px; height: 64px; transition: transform .2s ease; }
+.yt__frame { display: block; width: 100%; height: 100%; border: 0; }
+.yt__fig figcaption { margin-top: var(--s-3); font-size: 14px; line-height: 1.6; color: var(--muted); max-width: 34em; }
+html[lang="zh-Hant"] .yt__fig figcaption { line-height: 1.8; }
+.rd__main .yt__watch { margin: 0 0 var(--s-7); font-family: var(--font-text); font-size: 16px; }
+@media (prefers-reduced-motion: reduce) { .yt__icon { transition: none; } }
+@media print { .yt__panel { display: none; } }

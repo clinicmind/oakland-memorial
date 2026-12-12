@@ -425,3 +425,12 @@
   checkedOn: null
   approvedByUser: true
   note: "Stated by the site organiser on 2026-12-12; text approved by the user."
+- id: U13
+  claim:
+    en: "He shared with his Macau students a video of his home, filmed by Doug Jones; at 5:05 it shows a crystal frame with a photograph of their class."
+    zh-hant: "他和澳門的學生分享過一段由 Doug Jones 拍攝的家中影片；影片 5:05 處可以看到放著他們班照片的水晶相框。"
+  sourceIds: ["UM", "YT1"]
+  status: U
+  checkedOn: null
+  approvedByUser: true
+  note: "Stated by the site organiser on 2026-12-12; text approved by the user."

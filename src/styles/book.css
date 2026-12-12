@@ -273,3 +273,9 @@ body { background: #fff; color: var(--p-ink, #1b2621); }
 .story blockquote { break-after: avoid; }
 .story p:has(+ blockquote) { break-after: avoid; }
 .story .recall-note { break-before: avoid; }
+
+/* home video: no player in print; the section text plus the watch address (a.ext prints its URL) */
+.yt__panel { display: none; }
+.yt__fig { margin: 6pt 0 0; break-inside: avoid; }
+.yt__fig figcaption { font: 400 8.5pt/1.5 var(--font-text); color: #56625c; }
+.yt__watch { margin: 3pt 0 10pt; font: 400 10pt/1.5 var(--font-text); }
