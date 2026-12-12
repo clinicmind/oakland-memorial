@@ -80,7 +80,11 @@ export const collections = {
   works,
   pages: defineCollection({
     loader: md('src/content/pages'),
-    schema: longform().extend({ groups: z.array(z.object({ title: z.string(), factIds: z.array(z.string()) })).default([]) }),
+    schema: longform().extend({
+      groups: z.array(z.object({ title: z.string(), factIds: z.array(z.string()) })).default([]),
+      // 生平頁頂端的敘事：每段一個章節標題。每段的 factIds 列出它用到的事實，來源編號由這些事實算出（段尾上標）。
+      story: z.array(z.object({ title: z.string(), text: z.string(), factIds: z.array(z.string()).min(1) })).default([]),
+    }),
   }),
   learn: defineCollection({ loader: md('src/content/learn'), schema: longform() }),
   teach: defineCollection({ loader: md('src/content/teach'), schema: longform() }),
@@ -94,6 +98,13 @@ export const collections = {
       context: z.string().optional(),
       date: z.string().optional(),
       hash: z.string().optional(),
+      // 有標題的回憶卡：heading 是卡片標題，title 仍是署名。order 小的在前（同一天時）。
+      heading: z.string().optional(),
+      order: z.number().optional(),
+      // 依記憶記錄的註記，顯示在卡片文字下方。
+      note: z.string().optional(),
+      // 這是哪一則原文的翻譯（原文的 id，如 zh-hant/organiser-golden-bull）。翻譯在原文語言以外的頁面顯示並標示為翻譯。
+      translationOf: z.string().optional(),
     }),
   }),
 };

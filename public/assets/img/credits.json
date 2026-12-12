@@ -104,6 +104,25 @@
     "zh-hant": "Oakland 教授與臨床心語，2011，澳門",
     "en": "Professor Oakland and ClinicMind, Macau, 2011"
    }
+  },
+  {
+   "file": "oakland-portrait-2011.webp",
+   "files": [
+    "oakland-portrait-2011.webp",
+    "oakland-portrait-2011-500.webp"
+   ],
+   "id": "oakland-portrait-2011",
+   "alt": "Professor Oakland, Macau, 2011",
+   "by": "臨床心語（ClinicMind）",
+   "licence": "© the site organiser, used with permission",
+   "licenceUrl": null,
+   "page": null,
+   "source": "The site organiser",
+   "own": true,
+   "title": {
+    "zh-hant": "Oakland 教授，2011，澳門",
+    "en": "Professor Oakland, Macau, 2011"
+   }
   }
  ]
 }

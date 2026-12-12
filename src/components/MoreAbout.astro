@@ -1,0 +1,32 @@
+---
+// 「想多認識他」：外部連結清單，網址取自 sources.yaml。
+import { getCollection } from 'astro:content';
+import { moreGroups, moreText } from '../i18n/more';
+import type { Lang } from '../../site.config';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = moreText[lang];
+const src = new Map((await getCollection('sources')).map((s) => [s.id, s.data]));
+---
+<section class="more" id="more" aria-labelledby="more-h" style="scroll-margin-top: calc(var(--nav, 72px) + 24px)">
+  <h2 id="more-h" class="more__h">{t.h}</h2>
+  <p class="more__note">{t.note}</p>
+  {moreGroups.map((g) => (
+    <div class="more__group">
+      <h3>{g.title[lang]}</h3>
+      <ul class="more__list">
+        {g.items.map((it) => {
+          const s = src.get(it.id);
+          if (!s?.url) throw new Error(`MoreAbout: source ${it.id} has no url`);
+          return (
+            <li>
+              <a href={s.url} rel="noopener" lang="en">{it.label[lang]}</a>
+              <span class="more__by">{it.by[lang]}</span>
+              {it.note && <span class="more__by">{it.note[lang]}</span>}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  ))}
+</section>

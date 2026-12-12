@@ -1,0 +1,40 @@
+---
+// 一則回憶卡：標題、一個具體的場景、署名。內容一律當純文字輸出。
+// 段落以「> 」開頭時，當作引文。有 translationOf 的卡片標示為翻譯。
+import { memParas, bylineOf, type Memory } from '../i18n/memories';
+import type { Lang } from '../../site.config';
+interface Props { m: Memory; lang: Lang; level?: 2 | 3 | 4 }
+const { m, lang, level = 3 } = Astro.props;
+const Tag = `h${level}` as 'h3';
+const rel = {
+  student: { en: 'Student', 'zh-hant': '學生' },
+  colleague: { en: 'Colleague', 'zh-hant': '同事' },
+  friend: { en: 'Friend', 'zh-hant': '朋友' },
+  family: { en: 'Family', 'zh-hant': '家屬' },
+  other: { en: 'Other', 'zh-hant': '其他' },
+};
+const paras = memParas(m);
+const translated = Boolean(m.data.translationOf);
+---
+<article class="mcard">
+  {m.data.heading && <Tag class="mcard__h">{m.data.heading}</Tag>}
+  <div class="mcard__text">
+    {paras.map((x) => x.startsWith('> ')
+      ? <blockquote class="mcard__q"><p>{x.slice(2)}</p></blockquote>
+      : <p>{x}</p>)}
+  </div>
+  {m.data.note && <p class="mcard__note">{m.data.note}</p>}
+  <p class="mcard__by">{bylineOf(m, lang, rel)}{translated && <span class="mcard__tr">{lang === 'en' ? 'Translated from the Chinese original.' : '譯自原文。'}</span>}</p>
+</article>
+<style>
+  .mcard { display: flex; flex-direction: column; gap: var(--s-3); height: 100%; padding: var(--s-5) var(--s-5) var(--s-4); background: var(--surface, transparent); border: 1px solid var(--line); border-top: 2px solid var(--accent); border-radius: var(--r-md); }
+  .mcard__h { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(22px, .6vw + 18px, 28px); line-height: 1.25; color: var(--ink); }
+  .mcard__text { display: grid; gap: var(--s-3); }
+  .mcard__text p { margin: 0; max-width: none; line-height: 1.7; }
+  :global(html[lang="zh-Hant"]) .mcard__text p { line-height: 1.85; }
+  .mcard__q { margin: var(--s-1) 0 0; padding-left: var(--s-4); border-left: 2px solid var(--accent); }
+  .mcard__q p { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(19px, .5vw + 16px, 23px); line-height: 1.5; color: var(--ink); }
+  .mcard__note { margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink); }
+  .mcard__by { margin: auto 0 0; padding-top: var(--s-3); font-size: 15px; line-height: 1.6; color: var(--muted); }
+  .mcard__tr { display: block; font-size: 13px; }
+</style>

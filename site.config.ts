@@ -9,6 +9,9 @@ export const site = {
     name: 'Thomas D. Oakland',
     born: '1939',
     died: '2015',
+    // 紀念日（月-日），首頁當天在瀏覽器顯示一行字。來源：事實 F2（出生）、F3（離世）。
+    birthMonthDay: '11-23',
+    deathMonthDay: '03-04',
     // 導覽列標誌（mark）用的單一字母。favicon 的字母在 public/assets/favicon.svg 另改。
     initial: 'O',
   },

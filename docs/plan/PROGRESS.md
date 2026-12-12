@@ -250,3 +250,16 @@
 - `#note` 的 `no-visual` waiver 已移除（現在有照片）。waiver 剩 4 個。首頁 gate 中英都只剩 `copy-headings`（原本就有，與本次無關）。axe 首頁與照片來源頁 × 中英 × 1440／390：serious／critical 0。
 - 文字：照片來源頁與紀念冊導語改為「除了臨床心語提供的照片，……Wikimedia 的照片中沒有他，只是地點的替代照片」。首頁頁尾連結由「照片來自 Wikimedia Commons」改為「照片來源」（原句已不全對）。`MASTER_PLAN.md` Q17（2026-11-20 決定先用替代照片）是歷史紀錄，未改。
 - 截圖：`docs/plan/shots/duo-{zh,en}-{1440,390}.png`。
+
+### 2026-12-12 追思感改版 v4（prep/v4-memorial，未合併 main）
+
+- 首頁兩個錯誤：(1) 「一生的幾個地方」不再釘住（pinned-chapters）。釘住的舞台在整頁截圖會留下一屏空白；改成兩屏的四列靜態排版（左文右圖）。(2) 頁尾「分享回憶」改為一般主要按鈕（原本是整列寬的淡色長條）。
+- 肖像 hero：`oakland-portrait-2011.webp`（590x1050）與 `-500.webp`，不放大、無中繼資料。圖在右（桌機）／名字上方（手機），名字下方寫「1939 – 2015」，保留兩個按鈕。已加入 `credits.json`（`own: true`）與 `photos.json`。未放進紀念冊封面（封面維持純字體設計），分享圖維持純文字。
+- 生平頁：頂端新增「他的一生」九段敘事（`life.md` 的 `story`，每段有 `factIds`，段尾上標來源編號由這些事實的 `sourceIds` 算出）。原本的逐句清單移到「逐條查證」，另補 F1、F3。`check-content` 會檢查 `story` 的 factIds（C/X 或未確認 U 會失敗）。只用狀態 V 的事實。
+- 追思牆：新增 8 則回憶卡（zh 原文 4 則、en 翻譯 4 則：金牛 U10、體育館 U11、2023 研討會 U12、專業 U4）。schema 新增選填欄位 `heading`、`order`、`note`、`translationOf`。署名「臨床心語，2010–2011 年澳門大學學生」。體育館卡保留「依記憶記錄」註記。數字（「目前有 N 則回憶」）在建置時由資料算出。邏輯在 `src/i18n/memories.ts`，卡片在 `MemoryCard.astro`。
+- 追思頁：順序改為回憶牆、分享一則回憶（三個提問＋表單按鈕或「表單還在準備中」）、流程與隱私。沒有信箱設定，所以沒有寫「可寄信給站主」。頁面標題改為「追思紀念」／「Memories of him」。
+- 紀念日：首頁 hero 內一行，只在 11 月 23 日與 3 月 4 日由瀏覽器顯示（`site.config.ts` 的 `birthMonthDay`、`deathMonthDay`；來源 F2、F3）。預設隱藏。
+- 首頁順序：hero、寫在前面、追思卡（最新 2 則）、一生的幾個地方、其餘。首頁原本的三步驟說明移除（頁面上有提問與流程）。
+- 想多認識他：生平頁尾新增外部連結區（`MoreAbout.astro`、`src/i18n/more.ts`，網址取自 sources.yaml）。新來源 `UF2015`、`ISPA-AWD`（只列為延伸閱讀，沒有新增事實）。首頁「一生的幾個地方」下有連結。
+- Waiver 共 5 個：`no-visual #memories` 改為 `text-only #memories`；新增 `hero-maxchars`（壓力測試的 54 字 h1）。
+- 驗證：check、build、check:dist、check:links（60 頁）通過；紀念冊 zh 52 頁（4.9 MB）、en 51 頁（3.9 MB）；axe 12 組 serious／critical 0，無橫向捲動；首頁 gate 中英只剩 `copy-headings`（原本就有）。截圖：`docs/plan/shots/v4-{home,life,memories}-{zh,en}-{1440,390}.png`。

@@ -1,9 +1,7 @@
 ---
-title: "Share a memory"
-description: "How to send a memory of Thomas D. Oakland to this site."
+title: "Memories of him"
+description: "Memories of Thomas D. Oakland written by his students, colleagues and friends, and how to send one to this site."
 ---
-Students, colleagues and friends can send a few lines about him: what he taught you, a moment you remember, how his work reached you.
-
 ## How it works
 
 1. You write a few lines and choose a name, or stay anonymous.

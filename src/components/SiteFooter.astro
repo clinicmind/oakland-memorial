@@ -17,7 +17,7 @@ const arrow = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
     <div class="wrap">
       <div class="closing__cta close--type">
         <div class="section-head"><h2 id="close-h">{c.close.h2}</h2><p>{c.close.p}</p></div>
-        <a class="btn btn--primary btn--xl btn--wide" href={share}>{c.share}<Fragment set:html={arrow} /></a>
+        <a class="btn btn--primary closing__btn" href={share}>{c.share}</a>
       </div>
       <div class="closing__links">
         <div class="grid">
@@ -57,6 +57,8 @@ const arrow = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
     </div>
   </footer>
 <style is:global>
+  /* the close: one ordinary button under the line, at its natural width (the old full-width bar read as broken) */
+  .closing__cta > .closing__btn { align-self: flex-start; }
   /* tablet: the link columns share the row evenly, the lede takes the first row */
   @media (min-width: 640px) and (max-width: 1023px) {
     .closing__links .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }

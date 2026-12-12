@@ -85,6 +85,17 @@
   url: "https://api.openalex.org/works"
   accessedOn: "2026-12-10"
   note: "Used for catalogue entries that have no Crossref record (for example ERIC reports and conference papers). Entries added on 2026-12-10 were also re-checked in Crossref on the same day."
+- id: UF2015
+  title: "University of Florida School Psychology Program: 2015 Newsletter (PDF)"
+  url: "https://education.ufl.edu/school-psychology/files/2016/03/2015_Newsletter.pdf"
+  accessedOn: "2026-12-12"
+  quote: "remembered ... as generous, kind, thoughtful, and insightful"
+  note: "Contains a remembrance paragraph about him. Listed as further reading only; no fact on this site is taken from it."
+- id: ISPA-AWD
+  title: "ISPA: Tom Oakland ISPA Outstanding International Scholar Award"
+  url: "https://ispaweb.org/about-ispa/ispa-awards/the-ispa-outstanding-international-scholar-award/"
+  accessedOn: "2026-12-12"
+  note: "ISPA lists this award in his name on its awards page (https://ispaweb.org/about-ispa/ispa-awards/). Listed as further reading only; the site does not state when or why it was created."
 - id: UM
   title: "Stated by the site organiser (ClinicMind, clinical psychologist); approved on 2026-11-20"
   url: null

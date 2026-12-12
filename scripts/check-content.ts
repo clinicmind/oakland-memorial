@@ -68,6 +68,10 @@ export function checkContent(root: string, forbiddenNames: string[]): Problem[] 
       const { data: fm, body } = frontmatter(readFileSync(f, 'utf8'));
       for (const id of fm.factIds ?? []) checkFactRef(`${coll}/${r.join('/')}`, id);
       for (const g of fm.groups ?? []) for (const id of g.factIds ?? []) checkFactRef(`${coll}/${r.join('/')}`, id);
+      for (const [i, ch] of (fm.story ?? []).entries()) {
+        if (!Array.isArray(ch.factIds) || ch.factIds.length === 0) problems.push(`[狀態] ${coll}/${r.join('/')}: story 第 ${i + 1} 段沒有 factIds`);
+        for (const id of ch.factIds ?? []) checkFactRef(`${coll}/${r.join('/')} story ${i + 1}`, id);
+      }
       for (const m of body.matchAll(/\{fact:([A-Za-z0-9]+)\}/g)) checkFactRef(`${coll}/${r.join('/')}`, m[1]);
       for (const s of fm.sourceIds ?? [])
         if (!sourceIds.has(s)) problems.push(`[來源] ${coll}/${r.join('/')}: sourceId ${s} 不存在`);

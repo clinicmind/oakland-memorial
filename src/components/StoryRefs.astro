@@ -1,0 +1,11 @@
+---
+// 敘事段尾的來源編號：小的上標數字（S2 顯示為 2），連到來源頁。
+import { url } from '../i18n/url';
+import type { Lang } from '../../site.config';
+interface Props { ids: string[]; lang: Lang }
+const { ids, lang } = Astro.props;
+const label = lang === 'en' ? 'Source' : '來源';
+const num = (id: string) => id.replace(/^S/, '');
+const sorted = [...ids].sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+---
+<sup class="sref">{sorted.map((id, i) => <>{i > 0 && <span class="sref__sep" aria-hidden="true">,</span>}<a href={url(lang, `sources/#${id}`)} aria-label={`${label} ${id}`}>{num(id)}</a></>)}</sup>

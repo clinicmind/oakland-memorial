@@ -14,6 +14,11 @@ import { site, type Lang } from '../../../site.config';
 import { ps } from '../../i18n/pages';
 import { url, memoryFormHref } from '../../i18n/url';
 import { copy } from '../../i18n/home';
+import { loadWall, countText } from '../../i18n/memories';
+import MemoryCard from '../../components/MemoryCard.astro';
+import StoryRefs from '../../components/StoryRefs.astro';
+import { moreText } from '../../i18n/more';
+import MoreAbout from '../../components/MoreAbout.astro';
 
 // life、honors、places、sources：由 src/content/pages/<lang>/<slug>.md 產生。
 export function getStaticPaths() {
@@ -33,23 +38,13 @@ const mapCss = `${import.meta.env.BASE_URL}assets/fx-map/component.css`.replace(
 const longform = ['macau', 'legacy', 'memories'].includes(slug);
 const other: Lang = lang === 'en' ? 'zh-hant' : 'en';
 const formHref = memoryFormHref(lang);
-const relLabel = {
-  student: { en: 'Student', 'zh-hant': '學生' },
-  colleague: { en: 'Colleague', 'zh-hant': '同事' },
-  friend: { en: 'Friend', 'zh-hant': '朋友' },
-  family: { en: 'Family', 'zh-hant': '家屬' },
-  other: { en: 'Other', 'zh-hant': '其他' },
-} as const;
-// 追思牆：只顯示同語言、已同意公開的回憶，新的在前。
-const allMemories = slug === 'memories' ? (await getCollection('memories')).filter((m) => m.data.consentToPublish === true) : [];
-const langOf = (m: (typeof allMemories)[number]) => m.data.lang ?? m.id.split('/')[0];
-const memories = allMemories
-  .filter((m) => langOf(m) === lang)
-  .sort((a, b) => (b.data.date ?? '').localeCompare(a.data.date ?? '') || b.id.localeCompare(a.id));
-// 追思內容一律當純文字輸出（不轉 Markdown、不自動變連結），避免投稿中的網址或標記被渲染。
-const memPlain = (b: string) => b.replace(/\\([\\`*_\[\]<>#|~+\-.)])/g, '$1').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
-const memoryBodies = memories.map((m) => ({ m, paras: memPlain(m.body ?? '').split(/\n{2,}/).map((x) => x.trim()).filter(Boolean) }));
-const otherCount = allMemories.filter((m) => langOf(m) === other).length;
+// 追思牆：只顯示同語言、已同意公開的回憶，新的在前；數字在建置時由資料算出。
+const wall = slug === 'memories' ? await loadWall(lang) : { mine: [], count: 0, otherCount: 0 };
+const memories = wall.mine;
+const otherCount = wall.otherCount;
+const prompts = lang === 'en'
+  ? ['Where did you meet him?', 'What did he say that you still remember?', 'What did he change in you?']
+  : ['你在哪裡認識他？', '他說過哪一句話，你到現在還記得？', '他改變了你的什麼？'];
 const kinds = [...new Set(timeline.map((x) => x.data.kind))];
 const narr = (narrative as readonly string[]).includes(slug) ? (slug as NarrKey) : undefined;
 // 榮譽頁的年份欄：取自年表（有 factIds 對應的那一筆），不從句子解析。
@@ -59,11 +54,11 @@ const showYears = slug === 'honors' && entry.data.groups.every((g) => g.factIds.
 const mdToc = headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, text: h.text }));
 const groupToc = entry.data.groups.map((g, i) => ({ id: `g${i + 1}`, text: g.title }));
 const toc =
-  slug === 'life' ? [...groupToc, { id: 'timeline', text: t.timeline }]
+  slug === 'life' ? [{ id: 'story', text: t.storyH }, { id: 'verify', text: t.verifyH }, { id: 'timeline', text: t.timeline }, { id: 'more', text: moreText[lang].h }]
   : slug === 'places' ? groupToc
   : slug === 'sources' ? [...mdToc, { id: 'src-table', text: entry.data.title }]
   : slug === 'macau' ? [...mdToc, { id: 'home-video', text: lang === 'en' ? 'Us, on his table' : '他桌上的我們' }]
-  : slug === 'memories' ? [...mdToc, { id: 'mem-h', text: lang === 'en' ? 'Memories' : '回憶' }]
+  : slug === 'memories' ? [{ id: 'mem-h', text: lang === 'en' ? 'The memory wall' : '回憶牆' }, { id: 'prompts-h', text: lang === 'en' ? 'Share a memory' : '分享一則回憶' }, ...mdToc]
   : mdToc;
 const variant = slug === 'sources' ? 'wide' : 'toc';
 ---
@@ -78,7 +73,7 @@ const variant = slug === 'sources' ? 'wide' : 'toc';
   <ReadingLayout lang={lang} toc={toc} variant={variant} letter={slug === 'macau' || slug === 'legacy'}>
     {longform ? (
       <>
-        <Content />
+        {slug !== 'memories' && <Content />}
         {slug === 'macau' && <GoldenBullFigure lang={lang} />}
         {slug === 'macau' && <HomeVideo lang={lang} />}
         {slug !== 'memories' && <p class="sign">{lang === 'en' ? 'By ' : '撰文：'}{site.organizer[lang]}</p>}
@@ -92,38 +87,40 @@ const variant = slug === 'sources' ? 'wide' : 'toc';
         )}
         {slug === 'memories' && (
           <>
-            <p style="margin-top:32px">
-              {formHref
-                ? <a class="btn btn--primary" href={formHref} rel="noopener" target="_blank">{lang === 'en' ? 'Share a memory' : '分享回憶'}</a>
-                : <span class="t-small">{lang === 'en' ? 'The sharing form opens soon.' : '投稿表單即將開放。'}</span>}
-            </p>
             <section class="mem-wall" aria-labelledby="mem-h">
-              <h2 id="mem-h">{lang === 'en' ? 'Memories' : '回憶'}</h2>
+              <h2 id="mem-h">{lang === 'en' ? 'The memory wall' : '回憶牆'}</h2>
+              <p class="mem-count" data-count={wall.count}>{countText(lang, wall.count)}</p>
               {otherCount > 0 && (
                 <p class="t-small mem-other">
                   {lang === 'en' ? 'Some memories are written in Chinese. ' : '有些回憶以英文寫成。'}
                   <a class="link" href={url(other, 'memories/')} lang={other === 'en' ? 'en' : 'zh-Hant'}>{lang === 'en' ? '閱讀中文頁' : 'Read the English page'}</a>
                 </p>
               )}
-              {memoryBodies.length === 0 ? (
+              {memories.length === 0 ? (
                 <p class="mem-empty">{lang === 'en'
-                  ? 'No memories yet. You can be the first: use the Share a memory button above.'
-                  : '目前還沒有回憶。你可以是第一位：請按上方的「分享回憶」。'}</p>
+                  ? 'No memories yet. You can be the first.'
+                  : '目前還沒有回憶。你可以是第一位。'}</p>
               ) : (
                 <ol class="mem-list">
-                  {memoryBodies.map(({ m, paras }) => (
-                    <li class="mem">
-                      <div class="mem__text" style="white-space: pre-line">{paras.map((x) => <p>{x}</p>)}</div>
-                      <p class="mem__by">
-                        <span class="mem__name">{m.data.title}</span>
-                        {m.data.relationship && <span> · {relLabel[m.data.relationship][lang]}</span>}
-                        {m.data.context && <span> · {m.data.context}</span>}
-                      </p>
-                    </li>
-                  ))}
+                  {memories.map((m) => <li class="mem"><MemoryCard m={m} lang={lang} level={3} /></li>)}
                 </ol>
               )}
             </section>
+            <section class="mem-share" aria-labelledby="prompts-h">
+              <h2 id="prompts-h">{lang === 'en' ? 'Share a memory' : '分享一則回憶'}</h2>
+              <p class="mem-share__lead">{lang === 'en'
+                ? 'Students, colleagues and friends can send a few lines about him: what he taught you, a moment you remember, how his work reached you. If you do not know where to start, answer one of these:'
+                : '學生、同事與朋友，都可以寫幾行關於他的話：他教過你什麼、你記得的一個時刻、他的工作如何影響你。不知道從哪裡開始，可以回答其中一題：'}</p>
+              <ul class="mem-prompts">
+                {prompts.map((q) => <li>{q}</li>)}
+              </ul>
+              {formHref
+                ? <p><a class="btn btn--primary" href={formHref} rel="noopener" target="_blank">{lang === 'en' ? 'Share a memory' : '分享回憶'}</a></p>
+                : <p class="mem-soon" role="status">{lang === 'en'
+                    ? 'The sharing form is being prepared. When it opens, the button will appear here.'
+                    : '投稿表單還在準備中。開放後，按鈕會出現在這裡。'}</p>}
+            </section>
+            <Content />
           </>
         )}
       </>
@@ -152,9 +149,37 @@ const variant = slug === 'sources' ? 'wide' : 'toc';
       </>
     ) : (
       <>
+        {slug === 'life' && entry.data.story.length > 0 && (
+          <section class="story" id="story" aria-labelledby="story-h" style="scroll-margin-top: calc(var(--nav, 72px) + 24px)">
+            <h2 id="story-h" class="story__title">{t.storyH}</h2>
+            <ol class="story__list">
+              {entry.data.story.map((ch) => {
+                const ids = [...new Set(ch.factIds.flatMap((id) => {
+                  const f = facts.get(id);
+                  if (!f) throw new Error(`Unknown fact ${id}`);
+                  return f.sourceIds;
+                }))];
+                return (
+                  <li class="story__ch">
+                    <h3>{ch.title}</h3>
+                    <p>{ch.text}<StoryRefs ids={ids} lang={lang} />
+                      {site.deathNotice && ch.factIds.includes(site.deathNotice.factId) && <> <a class="link" href={site.deathNotice.url} rel="noopener" target="_blank" lang="en">{site.deathNotice.label[lang]}</a></>}</p>
+                  </li>
+                );
+              })}
+            </ol>
+            <p class="story__more t-small">{t.storyMore} <a class="link" href={url(lang, 'macau/')}>{t.macauLink}</a> · <a class="link" href={url(lang, 'legacy/')}>{t.legacyLink}</a></p>
+          </section>
+        )}
+        {slug === 'life' && (
+          <div class="verify" id="verify" style="scroll-margin-top: calc(var(--nav, 72px) + 24px)">
+            <h2 class="verify__h">{t.verifyH}</h2>
+            <p class="verify__lead">{t.verifyLead}</p>
+          </div>
+        )}
         {entry.data.groups.map((g, gi) => (
           <div class="fact-group" id={`g${gi + 1}`} style="scroll-margin-top: calc(var(--nav, 72px) + 24px)">
-            <h2>{slug === 'places' && <span class="pm-no" aria-hidden="true">{gi + 1}</span>}{g.title}</h2>
+            {slug === 'life' ? <h3>{g.title}</h3> : <h2>{slug === 'places' && <span class="pm-no" aria-hidden="true">{gi + 1}</span>}{g.title}</h2>}
             <ul class:list={['fact-list', { 'fact-list--years': showYears }]}>
               {g.factIds.map((id) => {
                 const f = facts.get(id);
@@ -195,6 +220,7 @@ const variant = slug === 'sources' ? 'wide' : 'toc';
             </script>
           </div>
         )}
+        {slug === 'life' && <MoreAbout lang={lang} />}
         {slug === 'life' && <BookDownload lang={lang} />}
       </>
     )}

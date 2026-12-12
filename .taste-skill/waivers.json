@@ -15,8 +15,13 @@
   "reason": "DESIGN_SPEC v3 section 3.6: the learning units are one large line each, a type-led index. The only licensed photographs are of his universities and they sit in the places and Macau sections."
  },
  {
-  "check": "no-visual",
+  "check": "text-only",
   "target": "section#memories",
-  "reason": "DESIGN_SPEC v3 section 3.8: this section explains how to send a memory, and shows the latest memory as text when one exists. A stock photograph here would be an atmosphere photo, which v3 removes."
+  "reason": "DESIGN_SPEC v4 (memorial warmth): this section is the memory cards themselves, real recollections as text. A stock or atmosphere photograph beside a student's own words would cheapen them; the portrait and the duo photo are on the screens just above."
+ },
+ {
+  "check": "hero-maxchars",
+  "target": "section.hero.hero--statement",
+  "reason": "Stress test sets a 54-character h1 over a portrait; the real h1 is his 17-character name, and the real hero (portrait, name, dates, lead, buttons) measured at 390x844 fits the first screen."
  }
 ]

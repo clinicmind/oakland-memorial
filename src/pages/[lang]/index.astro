@@ -2,10 +2,12 @@
 import Base from '../../layouts/Base.astro';
 import { copy, factIds } from '../../i18n/home';
 import { LOCALES, HTML_LANG, site, type Lang } from '../../../site.config';
-import { getCollection } from 'astro:content';
 import { url, shareHref } from '../../i18n/url';
 import dims from '../../i18n/photos.json';
 import NoteFigure from '../../components/NoteFigure.astro';
+import { moreText } from '../../i18n/more';
+import MemoryCard from '../../components/MemoryCard.astro';
+import { loadWall, countText } from '../../i18n/memories';
 import SiteNav from '../../components/SiteNav.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 
@@ -35,13 +37,12 @@ const P = {
 const chapterImgs = [P.indiana, P.ut, P.uf, P.macau];
 const diagramSpec = JSON.stringify({ layout: 'hub', alt: c.work.diagram.alt, center: { label: c.work.diagram.center }, spokes: c.work.diagram.spokes.map((label) => ({ label })) });
 const arrow = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>`;
-// 最新一則已同意公開的回憶（同語言）。目前沒有回憶時不顯示。內容一律當純文字輸出。
-const memPlain = (b: string) => b.replace(/\\([\\`*_\[\]<>#|~+\-.)])/g, '$1').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
-const langOf = (m: { id: string; data: { lang?: string } }) => m.data.lang ?? m.id.split('/')[0];
-const latest = (await getCollection('memories'))
-  .filter((m) => m.data.consentToPublish === true && langOf(m) === lang)
-  .sort((a, b) => (b.data.date ?? '').localeCompare(a.data.date ?? '') || b.id.localeCompare(a.id))[0];
-const latestPara = latest ? memPlain(latest.body ?? '').split(/\n{2,}/).map((x) => x.trim()).filter(Boolean)[0] : undefined;
+// 追思牆：最新的 3 則回憶卡（同語言），數字在建置時由資料算出。
+const wall = await loadWall(lang);
+const strip = wall.mine.slice(0, 2);
+const [bm, bd] = site.person.birthMonthDay.split('-');
+const [dm, dd] = site.person.deathMonthDay.split('-');
+const portrait = pa('oakland-portrait-2011.webp', '(min-width: 640px) 590px, 100vw');
 
 ---
 <Base lang={lang} title={c.title} description={c.description} path="">
@@ -49,9 +50,14 @@ const latestPara = latest ? memPlain(latest.body ?? '').split(/\n{2,}/).map((x) 
 
   <main id="top" data-facts={factIds.join(',')}>
     <section class="hero hero--statement ground-brand" data-enter aria-labelledby="hero-h">
-      <div class="wrap"><div class="hero-text hero__in">
-        <h1 id="hero-h">{c.hero.h1}</h1>
-        <div>
+      <div class="wrap"><div class="hero-text hero__in hero-portrait">
+        <div class="hero-portrait__id">
+          <h1 id="hero-h">{c.hero.h1}</h1>
+          <p class="hero__years">{c.hero.years}</p>
+        </div>
+        <figure class="hero-portrait__fig"><img {...portrait} alt={c.hero.alt} data-source="client" data-subject="person" fetchpriority="high" decoding="async" /></figure>
+        <div class="hero-portrait__foot">
+          <p class="hero__today" data-today hidden data-birth={`${bm}-${bd}`} data-death={`${dm}-${dd}`} data-died={site.person.died} data-t-birth={c.today.birth} data-t-death={c.today.death}></p>
           <p class="hero__lead">{c.hero.lead}</p>
           <div class="btn-row">
             <a class="btn btn--primary" href={share}>{c.share}</a>
@@ -59,6 +65,19 @@ const latestPara = latest ? memPlain(latest.body ?? '').split(/\n{2,}/).map((x) 
           </div>
         </div>
       </div></div>
+      <script is:inline>
+        // 紀念日：只在 11 月 23 日（生日）與 3 月 4 日（離世日）顯示一行字。預設不顯示。日期由瀏覽器的本地日期判斷。
+        (function () {
+          var e = document.querySelector('[data-today]');
+          if (!e) return;
+          var d = new Date(), md = ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+          if (md === e.dataset.birth) { e.textContent = e.dataset.tBirth; e.hidden = false; }
+          else if (md === e.dataset.death) {
+            var n = d.getFullYear() - parseInt(e.dataset.died, 10);
+            if (n > 0) { e.textContent = e.dataset.tDeath.replace('{n}', n); e.hidden = false; }
+          }
+        })();
+      </script>
     </section>
 
     <section class="section note" id="note" style="--h: 1" aria-labelledby="note-h">
@@ -72,22 +91,31 @@ const latestPara = latest ? memPlain(latest.body ?? '').split(/\n{2,}/).map((x) 
       </div>
     </section>
 
-    <section class="section" id="life" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="life-h">
-      <div class="wrap mo-pc__grid">
-        <div class="mo-pc__text">
-          <h2 id="life-h">{c.life.h2}</h2>
-          <ol class="mo-pc__steps">
-            {c.life.chapters.map((ch, i) => (
-              <li class="mo-pc__step">
-                <h3 lang="en">{ch.h}</h3>
-                <p>{ch.p}</p>
-                <figure class="mo-pc__visual"><img {...pa(chapterImgs[i], '(min-width: 1024px) 50vw, 100vw')} alt={ch.alt} data-source="commons" data-subject="landmark" loading="lazy" /></figure>
-              </li>
-            ))}
-          </ol>
-          <p><a class="link" href={url(lang, 'life/#timeline')}>{c.more.life}</a></p>
+    <section class="section" id="memories" style="--h: 1" aria-labelledby="memories-h">
+      <div class="wrap">
+        <div class="section-head"><h2 id="memories-h">{c.memories.h2}</h2></div>
+        <p class="mem-count" data-count={wall.count}>{countText(lang, wall.count)}</p>
+        <ol class="mem-strip">
+          {strip.map((m) => <li><MemoryCard m={m} lang={lang} level={3} /></li>)}
+        </ol>
+        <div class="btn-row">
+          <a class="btn btn--secondary" href={url(lang, 'memories/')}>{c.memories.read}</a>
         </div>
-        <div class="mo-pc__visuals frame"></div>
+      </div>
+    </section>
+
+    <section class="section life" id="life" style="--h: 2; --hm: 2" aria-labelledby="life-h">
+      <div class="wrap life__wrap">
+        <h2 id="life-h" class="life__h">{c.life.h2}</h2>
+        <ol class="life__rows">
+          {c.life.chapters.map((ch, i) => (
+            <li class="life__row">
+              <div class="life__text"><h3 lang="en">{ch.h}</h3><p>{ch.p}</p></div>
+              <figure class="life__fig"><img {...pa(chapterImgs[i], '(min-width: 1024px) 50vw, 100vw')} alt={ch.alt} data-source="commons" data-subject="landmark" loading="lazy" /></figure>
+            </li>
+          ))}
+        </ol>
+        <p class="life__more"><a class="link" href={url(lang, 'life/#timeline')}>{c.more.life}</a> <span aria-hidden="true">·</span> <a class="link" href={url(lang, 'life/#more')}>{moreText[lang].link}</a></p>
       </div>
     </section>
 
@@ -137,23 +165,6 @@ const latestPara = latest ? memPlain(latest.body ?? '').split(/\n{2,}/).map((x) 
       </div>
     </section>
 
-    <section class="section" id="memories" style="--h: 1" aria-labelledby="memories-h">
-      <div class="wrap">
-        <div class="section-head"><h2 id="memories-h">{c.memories.h2}</h2><p>{c.memories.p} <a class="link" href={url(lang, 'legacy/')}>{c.more.legacy}</a></p></div>
-        {latestPara && (
-          <blockquote class="latest">
-            <p>{latestPara}</p>
-            <footer>{latest?.data.title}</footer>
-          </blockquote>
-        )}
-        <ol class="grid steps3">
-          {c.memories.steps.map((st, i) => (
-            <li class="span-4"><span class="steps3__n" aria-hidden="true">{i + 1}</span><p class="steps3__name">{st.name}</p><p>{st.text}</p></li>
-          ))}
-        </ol>
-        <div class="btn-row"><a class="btn btn--secondary" href={url(lang, 'memories/')}>{c.memories.read}</a></div>
-      </div>
-    </section>
   </main>
 
   <SiteFooter lang={lang} home />
@@ -163,10 +174,26 @@ const latestPara = latest ? memPlain(latest.body ?? '').split(/\n{2,}/).map((x) 
     .rows__name a { position: relative; }
     .rows__name a::before { content: ''; position: absolute; inset: -13px 0; }
   }
-  /* the first screen: the name set large at the top, the lead and the buttons docked at the foot */
-  .hero--statement h1 { font-size: clamp(56px, 12.5vw, 184px); line-height: 1; max-width: 6em; }
+  /* the first screen: his portrait and his name. Wide: the words at the left (name and dates at the top, the lead and the buttons at the foot), the portrait at the right as tall as the hero. A phone: the portrait above the name. */
+  .hero-portrait { display: flex; flex-direction: column; gap: var(--s-4); height: auto; }
+  .hero-portrait__fig { margin: 0; order: -1; width: 100%; aspect-ratio: 16 / 11; overflow: hidden; border-radius: var(--r-md); }
+  .hero-portrait__fig img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 16%; }
+  .hero-portrait__id { display: grid; gap: var(--s-2); min-width: 0; }
+  .hero--statement h1 { font-size: clamp(48px, 13vw, 96px); line-height: 1; max-width: 6em; }
   html[lang="zh-Hant"] .hero--statement h1 { line-height: 1.05; }
+  .hero__years { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(24px, 1vw + 18px, 36px); line-height: 1.2; font-variant-numeric: lining-nums tabular-nums; opacity: .86; }
+  .hero-portrait__foot { display: grid; gap: var(--s-3); }
   .hero--statement .hero__lead { text-wrap: balance; max-width: 34ch; font-size: clamp(20px, .6vw + 16px, 26px); margin-top: 0; }
+  .hero__today { margin: 0; font-family: var(--font-display); font-size: clamp(20px, .6vw + 16px, 26px); line-height: 1.4; padding-left: var(--s-4); border-left: 2px solid currentColor; }
+  .hero__today[hidden] { display: none; }
+  @media (min-width: 640px) {
+    .hero-portrait { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr); column-gap: var(--gutter); row-gap: var(--s-4); height: 100%; }
+    .hero-portrait__id { grid-column: 1 / span 6; grid-row: 1; }
+    .hero-portrait__foot { grid-column: 1 / span 6; grid-row: 2; align-self: end; }
+    .hero-portrait__fig { grid-column: 7 / -1; grid-row: 1 / span 2; order: 0; width: auto; aspect-ratio: auto; min-height: 0; height: 100%; }
+    .hero-portrait__fig img { object-position: 50% 22%; max-width: 590px; margin-left: auto; }
+    .hero--statement h1 { font-size: clamp(56px, 8.4vw, 132px); }
+  }
   /* the note: a letter, set in the display face with a generous line height */
   .note__grid { row-gap: var(--s-4); }
   .note-fig { margin: 0; display: grid; justify-items: start; align-content: start; width: 100%; }
@@ -184,8 +211,6 @@ const latestPara = latest ? memPlain(latest.body ?? '').split(/\n{2,}/).map((x) 
   .note__letter p { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(24px, 1.6vw + 10px, 34px); line-height: 1.55; max-width: 60ch; }
   html[lang="zh-Hant"] .note__letter p { line-height: 1.9; font-size: clamp(26px, 2.1vw + 10px, 42px); }
   @media (min-width: 1024px) { html[lang="zh-Hant"] .note__letter p:first-child { margin-top: -.25em; } html[lang="zh-Hant"] .note__letter p { font-size: clamp(26px, 1.2vw + 14px, 34px); line-height: 1.85; } }
-  /* a phone: the places section is two whole screens, as the other sections are whole screens */
-  @media (max-width: 639px) { main > #life[data-moment]:not(.is-live) { min-height: 200svh; } }
   .note__letter .note__by, html[lang="zh-Hant"] .note__letter .note__by { font-family: var(--font-text); font-size: var(--t-body); line-height: 1.7; color: var(--muted); }
   /* the statement band: the word-highlight line, larger than the base, and its signature */
   .statement .mo-wh__text { font-size: clamp(36px, 3.6vw + 14px, 76px); max-width: 30ch; line-height: 1.15; }
@@ -202,40 +227,38 @@ const latestPara = latest ? memPlain(latest.body ?? '').split(/\n{2,}/).map((x) 
   .index__text { color: var(--muted); }
   .index a:hover .index__name { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
   @media (max-width: 639px) { .index a { grid-template-columns: 1fr; gap: var(--s-1); } }
-  /* memories: three plain steps, then the way in */
-  .steps3 { margin-top: var(--s-7); row-gap: var(--s-6); }
-  .steps3 li { border-top: 1px solid var(--line-strong); padding-top: var(--s-4); display: grid; gap: var(--s-2); align-content: start; }
-  .steps3__n { font-family: var(--font-display); font-size: clamp(40px, 2vw + 20px, 64px); line-height: 1; color: var(--accent); }
-  .steps3__name { font-family: var(--font-display); font-size: var(--t-h3); line-height: 1.25; }
-  .steps3 + .btn-row { margin-top: var(--s-7); }
-  .latest { margin: var(--s-6) 0 0; padding-left: var(--s-5); border-left: 2px solid var(--accent); max-width: 60ch; }
-  .latest p { font-family: var(--font-display); font-size: var(--t-h3); line-height: 1.4; }
-  .latest footer { margin-top: var(--s-3); color: var(--muted); }
+  /* the places: four rows over two screens, the words at the left, his place at the right (no pinning: a fixed stage left an empty screen) */
+  .life__wrap { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; row-gap: var(--s-6); }
+  .life__rows { display: grid; grid-auto-rows: minmax(0, 1fr); min-height: 0; }
+  .life__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); align-items: center; padding: var(--s-5) 0; border-top: 1px solid var(--line-strong); min-height: 0; }
+  .life__text { display: grid; gap: var(--s-2); }
+  .life__text h3 { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(24px, 1.2vw + 16px, 36px); line-height: 1.2; }
+  .life__text p { max-width: 40ch; }
+  .life__fig { margin: 0; height: 100%; min-height: 0; border-radius: var(--r-md); overflow: hidden; }
+  .life__fig img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 639px) {
+    .life__rows { grid-auto-rows: auto; }
+    .life__row { grid-template-columns: 1fr; row-gap: var(--s-3); padding: var(--s-4) 0; }
+    .life__fig { height: auto; aspect-ratio: 2 / 1; }
+  }
+  /* memories: the count, then the latest cards side by side */
+  #memories .section-head p { max-width: none; }
+  .mem-count { margin: var(--s-4) 0 0; font-family: var(--font-display); font-size: var(--t-h3); line-height: 1.3; color: var(--accent); }
+  .mem-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); margin-top: var(--s-4); align-items: stretch; }
+  .mem-strip + .btn-row { margin-top: var(--s-6); }
+  @media (max-width: 639px) { .mem-strip { grid-template-columns: 1fr; gap: var(--s-4); } }
   /* phone: keep the learning and memories sections within one screen */
   @media (max-width: 639px) {
     #learn .section-head p { display: none; }
     .section-head p > .link { display: flex; margin-top: var(--s-2); }
     .index { margin-top: var(--s-5); }
     .index a { padding: var(--s-3) 0; }
-    .steps3 { margin-top: var(--s-5); row-gap: var(--s-4); }
-    .steps3 li { grid-template-columns: auto 1fr; column-gap: var(--s-4); }
-    .steps3__n { grid-row: 1 / span 2; font-size: 36px; }
-    .steps3 + .btn-row { margin-top: var(--s-5); }
   }
-  /* tablet: the places section is two whole screens, the letter is set larger, the work section fits one screen */
+  /* tablet: the letter is set larger, the work section fits one screen */
   @media (min-width: 640px) and (max-width: 1023px) {
-    main > #life[data-moment]:not(.is-live) { min-height: 200svh; }
-    main > #life[data-moment]:not(.is-live) .mo-pc__step { grid-template-columns: 1fr; }
-    main > #life[data-moment]:not(.is-live) .mo-pc__step .mo-pc__visual { grid-column: 1; grid-row: auto; margin-top: var(--s-4); }
-    main > #life[data-moment]:not(.is-live) .mo-pc__visual > img { aspect-ratio: auto; height: calc((200svh - 1010px) / 4); max-height: none; }
     .note__letter p { font-size: clamp(28px, 4vw, 36px); }
     html[lang="zh-Hant"] .note__letter p { font-size: clamp(30px, 4.8vw, 42px); }
     #work .panel { --p-h: 150px; }
     #macau .pl-photo { --pl-r: 1.6 !important; }
-    .steps3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .steps3 > li { grid-column: auto; padding-top: var(--s-6); }
-    .steps3 { margin-top: var(--s-9); }
-    .steps3__n { font-size: 96px; }
-    .steps3 + .btn-row { margin-top: var(--s-8); }
   }
 </style>

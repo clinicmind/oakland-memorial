@@ -9,7 +9,8 @@ export interface HomeCopy {
   title: string; description: string; skip: string; menu: string;
   nav: { life: string; work: string; learn: string; writing: string; macau: string; memories: string };
   share: string; readLife: string; otherLang: { label: string; href: string };
-  hero: { h1: string; lead: string };
+  hero: { h1: string; years: string; lead: string; alt: string };
+  today: { birth: string; death: string };
   note: { h2: string; paras: string[]; by: string };
   life: { h2: string; chapters: { h: string; p: string; alt: string }[] };
   work: { h2: string; lead: string; diagram: { center: string; spokes: string[]; alt: string }; items: { name: string; text: string; value: string; href: string }[] };
@@ -23,7 +24,7 @@ export interface HomeCopy {
   more: { kits: string; insights: string; data: string; life: string; work: string; writing: string; macau: string; legacy: string; glossary: string };
 }
 
-export const factIds = ['F1','F5','F6','F8','F9','F10','F11','F16','F17','F19','F20','F28','F30','F32'];
+export const factIds = ['F1','F2','F3','F5','F6','F8','F9','F10','F11','F16','F17','F19','F20','F28','F30','F32','U4','U10','U11','U12'];
 
 export const copy: Record<Lang, HomeCopy> = {
   en: {
@@ -35,8 +36,12 @@ export const copy: Record<Lang, HomeCopy> = {
     otherLang: { label: '繁體中文', href: '' },
     hero: {
       h1: NAME,
-      lead: `School psychologist, ${YEARS}. He co-authored tests and worked in more than 40 countries.`,
+      years: `${BORN} – ${DIED}`,
+      lead: 'School psychologist. He co-authored tests and worked in more than 40 countries.',
+      alt: 'Macau, 2011: Professor Oakland, smiling.',
     },
+    // 紀念日當天由瀏覽器顯示（{n} = 離世後第幾年）。日期在 site.config，來源 F2、F3。
+    today: { birth: 'Today would have been his birthday.', death: 'Today marks {n} years since he died.' },
     note: {
       h2: 'A note before you begin',
       paras: [
@@ -108,7 +113,7 @@ export const copy: Record<Lang, HomeCopy> = {
         { name: 'Say how you knew him', text: 'Student, colleague or friend.' },
         { name: 'Allow us to publish', text: 'We read every memory before it goes up.' },
       ],
-      read: 'Read the memorial notes',
+      read: 'Read all the memories',
       latest: 'The latest memory',
     },
     close: { h2: 'Share a memory', p: 'A few lines about what he taught you. Each one is read before it goes up.' },
@@ -131,8 +136,11 @@ export const copy: Record<Lang, HomeCopy> = {
     otherLang: { label: 'English', href: '' },
     hero: {
       h1: NAME,
-      lead: `學校心理學家（${YEARS}）。他共同編製測驗，足跡遍及 40 多個國家。`,
+      years: `${BORN} – ${DIED}`,
+      lead: '學校心理學家。他共同編製測驗，足跡遍及 40 多個國家。',
+      alt: '2011 年，澳門：Oakland 教授微笑著。',
     },
+    today: { birth: '今天是他的冥誕。', death: '今天是他離世 {n} 週年。' },
     note: {
       h2: '寫在前面',
       paras: [
@@ -204,7 +212,7 @@ export const copy: Record<Lang, HomeCopy> = {
         { name: '說明你怎麼認識他', text: '學生、同事或朋友。' },
         { name: '同意我們公開', text: '每一則回憶都先經過閱讀。' },
       ],
-      read: '閱讀追思紀念',
+      read: '閱讀全部回憶',
       latest: '最新的一則回憶',
     },
     close: { h2: '分享回憶', p: '寫幾行他教過你的事。每一則都先經過閱讀，才會公開。' },

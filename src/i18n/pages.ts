@@ -7,6 +7,9 @@ export const ps = {
     sourceCol: 'Source', checked: 'Checked', notChecked: 'Not checked', open: 'Open the source',
     unopened: 'Not opened', readFull: 'Read the full timeline', allHonors: 'See all honors', places: 'See the places',
     deathLink: 'UF College of Education statement',
+    storyH: 'His life', verifyH: 'Every fact, with its source',
+    verifyLead: 'The same facts, one by one. The small numbers in the story above point to these sources.',
+    storyMore: 'Read more from his students:', macauLink: 'The Macau years', legacyLink: 'Legacy',
   },
   'zh-hant': {
     timeline: '年表', filter: '篩選年表', all: '全部',
@@ -14,6 +17,9 @@ export const ps = {
     sourceCol: '來源', checked: '查證日期', notChecked: '尚未查證', open: '開啟來源',
     unopened: '未能打開', readFull: '閱讀完整年表', allHonors: '查看所有榮譽', places: '查看足跡',
     deathLink: 'UF 教育學院聲明',
+    storyH: '他的一生', verifyH: '逐條查證',
+    verifyLead: '同樣的事實，一條一條列出。上面故事裡的小數字，對應這裡的來源。',
+    storyMore: '想多讀一些，可以看他的學生寫的：', macauLink: '澳門歲月', legacyLink: '傳承',
   },
 } satisfies Record<Lang, unknown>;
 
