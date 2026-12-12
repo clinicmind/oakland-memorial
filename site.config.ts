@@ -44,4 +44,4 @@ export const site = {
 export const PREVIEW = true;
 
 // 追思投稿表單（Tally）。使用者建立表單後，把網址填在這裡。null 時，按鈕連到說明頁。
-export const MEMORY_FORM_URL: string | null = null;
+export const MEMORY_FORM_URL: string | null = 'https://tally.so/r/e5B7PJ';
