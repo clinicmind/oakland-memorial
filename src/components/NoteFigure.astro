@@ -7,8 +7,8 @@ import type { Lang } from '../../site.config';
 interface Props { lang: Lang; book?: boolean }
 const { lang, book = false } = Astro.props;
 const alt = {
-  'zh-hant': 'Oakland 教授搭著學生的肩膀，兩人都在笑。',
-  en: 'Professor Oakland with his arm around a student; both are smiling.',
+  'zh-hant': '2011 年，澳門：Oakland 教授搭著學生的肩膀，兩人都在笑。',
+  en: 'Macau, 2011: Professor Oakland with his arm around a student; both are smiling.',
 }[lang];
 const caption = { 'zh-hant': '2011，澳門。', en: 'Macau, 2011.' }[lang];
 ---
