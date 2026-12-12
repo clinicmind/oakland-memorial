@@ -11,11 +11,6 @@
  },
  {
   "check": "no-visual",
-  "target": "section#note",
-  "reason": "DESIGN_SPEC v3: this is a first-person letter from the site's author. No licensed photograph of a real object or place belongs to it, and v3 removes atmosphere stock photos on purpose."
- },
- {
-  "check": "no-visual",
   "target": "section#learn",
   "reason": "DESIGN_SPEC v3 section 3.6: the learning units are one large line each, a type-led index. The only licensed photographs are of his universities and they sit in the places and Macau sections."
  },

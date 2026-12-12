@@ -279,3 +279,8 @@ body { background: #fff; color: var(--p-ink, #1b2621); }
 .yt__fig { margin: 6pt 0 0; break-inside: avoid; }
 .yt__fig figcaption { font: 400 8.5pt/1.5 var(--font-text); color: #56625c; }
 .yt__watch { margin: 3pt 0 10pt; font: 400 10pt/1.5 var(--font-text); }
+
+/* the photograph on the "A note" page: portrait, beside the end of the letter, one page */
+.note-fig--book { margin: 8mm 0 0; break-inside: avoid; }
+.note-fig--book img { display: block; width: 60mm; height: auto; aspect-ratio: 2 / 3; object-fit: cover; }
+.note-fig--book figcaption { margin-top: 2mm; font: 400 8.5pt/1.5 var(--font-text); color: #56625c; }

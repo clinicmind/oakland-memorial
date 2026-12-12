@@ -115,7 +115,7 @@ export const copy: Record<Lang, HomeCopy> = {
     footer: {
       lede: 'A memorial and learning site. Every fact on it has a source.',
       made: site.organizer.en,
-      credits: 'Photographs via Wikimedia Commons',
+      credits: 'Photograph credits',
       colA: 'Story', colB: 'Reference', colC: 'Resources',
       res: { data: 'Open data', insights: 'Catalogue insights', book: 'Memorial book PDF', kits: 'Teaching kits', oral: 'Oral history kit', reuse: 'Reuse this site' },
       links: { life: 'Life and timeline', honors: 'Honors', places: 'Places', works: 'Works', macau: 'The Macau years', legacy: 'Legacy', learn: 'Learning units', memorial: 'Memorial notes', sources: 'Sources', search: 'Search' },
@@ -211,7 +211,7 @@ export const copy: Record<Lang, HomeCopy> = {
     footer: {
       lede: '紀念與學習網站。所有事實都有來源。',
       made: site.organizer['zh-hant'],
-      credits: '照片來自 Wikimedia Commons',
+      credits: '照片來源',
       colA: '故事', colB: '參考', colC: '資源',
       res: { data: '開放資料', insights: '著作目錄分析', book: '紀念冊 PDF', kits: '教學套件', oral: '口述歷史工具包', reuse: '重用本站' },
       links: { life: '生平與年表', honors: '榮譽', places: '足跡', works: '學術貢獻', macau: '澳門歲月', legacy: '傳承', learn: '學習單元', memorial: '追思紀念', sources: '資料來源', search: '搜尋' },

@@ -1,0 +1,18 @@
+---
+// 「寫在前面」旁的照片：站主臨床心語（右）與 Oakland 教授（左），2011，澳門。站主自己的照片，經同意使用，不是 CC。
+// 說明文字（2011，澳門。）只在紀念冊印出：首頁 gate 的 visual-caption 規則不允許圖下有說明文字，首頁靠 alt 傳達。
+// 用在首頁 #note 和紀念冊的「寫在前面」頁。原檔只有 480x720，所以顯示寬度不可超過約 420px（不放大）。
+import { photoSet } from '../i18n/inner';
+import type { Lang } from '../../site.config';
+interface Props { lang: Lang; book?: boolean }
+const { lang, book = false } = Astro.props;
+const alt = {
+  'zh-hant': 'Oakland 教授搭著學生的肩膀，兩人都在笑。',
+  en: 'Professor Oakland with his arm around a student; both are smiling.',
+}[lang];
+const caption = { 'zh-hant': '2011，澳門。', en: 'Macau, 2011.' }[lang];
+---
+<figure class:list={['note-fig', { 'note-fig--book': book }]}>
+  <img {...photoSet('oakland-and-student-2011.webp', book ? '60mm' : '(min-width: 1024px) 420px, 320px')} alt={alt} data-source="client" data-subject="person" decoding="async" />
+  {book && <figcaption>{caption}</figcaption>}
+</figure>

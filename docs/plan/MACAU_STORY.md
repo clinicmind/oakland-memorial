@@ -102,3 +102,5 @@ Without him, I would not have founded a therapists' association or become a clin
 > a video Prof. Oakland shared with us, especially at 5:05, showed the crystalized frame of our class in there: https://www.youtube.com/watch?v=T3KcuTpEtKU&t=305s
 
 使用者另提供影片截圖（Doug Jones 版權），不放上網站。
+
+使用者提供與老師的合照（2011，澳門），同意公開。其他含同學的照片待同學同意。
