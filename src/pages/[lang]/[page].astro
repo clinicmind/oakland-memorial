@@ -127,7 +127,7 @@ const variant = slug === 'sources' ? 'wide' : 'toc';
     ) : slug === 'sources' ? (
       <>
         <div class="sec"><Content /></div>
-        <div class="table-scroll" id="src-table" style="scroll-margin-top: calc(var(--nav, 72px) + 24px)">
+        <div class="table-scroll" id="src-table" style="scroll-margin-top: var(--anchor-offset)">
           <table class="src-table">
             <thead><tr><th scope="col">{t.sourceCol}</th><th scope="col"></th><th scope="col">{t.checked}</th></tr></thead>
             <tbody>
@@ -150,7 +150,7 @@ const variant = slug === 'sources' ? 'wide' : 'toc';
     ) : (
       <>
         {slug === 'life' && entry.data.story.length > 0 && (
-          <section class="story" id="story" aria-labelledby="story-h" style="scroll-margin-top: calc(var(--nav, 72px) + 24px)">
+          <section class="story" id="story" aria-labelledby="story-h" style="scroll-margin-top: var(--anchor-offset)">
             <h2 id="story-h" class="story__title">{t.storyH}</h2>
             <ol class="story__list">
               {entry.data.story.map((ch) => {
@@ -172,13 +172,13 @@ const variant = slug === 'sources' ? 'wide' : 'toc';
           </section>
         )}
         {slug === 'life' && (
-          <div class="verify" id="verify" style="scroll-margin-top: calc(var(--nav, 72px) + 24px)">
+          <div class="verify" id="verify" style="scroll-margin-top: var(--anchor-offset)">
             <h2 class="verify__h">{t.verifyH}</h2>
             <p class="verify__lead">{t.verifyLead}</p>
           </div>
         )}
         {entry.data.groups.map((g, gi) => (
-          <div class="fact-group" id={`g${gi + 1}`} style="scroll-margin-top: calc(var(--nav, 72px) + 24px)">
+          <div class="fact-group" id={`g${gi + 1}`} style="scroll-margin-top: var(--anchor-offset)">
             {slug === 'life' ? <h3>{g.title}</h3> : <h2>{slug === 'places' && <span class="pm-no" aria-hidden="true">{gi + 1}</span>}{g.title}</h2>}
             <ul class:list={['fact-list', { 'fact-list--years': showYears }]}>
               {g.factIds.map((id) => {
@@ -194,7 +194,7 @@ const variant = slug === 'sources' ? 'wide' : 'toc';
           </div>
         ))}
         {slug === 'life' && (
-          <div id="timeline" style="scroll-margin-top: calc(var(--nav, 72px) + 24px)">
+          <div id="timeline" style="scroll-margin-top: var(--anchor-offset)">
             <h2 class="tl-head">{t.timeline}</h2>
             <div class="tl-filters" role="group" aria-label={t.filter}>
               <button type="button" data-f="all" aria-pressed="true">{t.all}</button>

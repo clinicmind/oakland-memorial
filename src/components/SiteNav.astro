@@ -10,13 +10,23 @@ const at = (id: string) => (id === 'work' ? url(lang, 'works/') : id === 'life' 
 const share = shareHref(lang);
 const top = home ? '#top' : url(lang);
 const items = [['life', c.nav.life], ['work', c.nav.work], ['learn', c.nav.learn], ['memories', c.nav.memories]] as const;
+// 目前位置：該區的首頁標 aria-current="page"，區內的頁面標 "true"。memories 連到首頁的區塊，不標。
+const section: Record<string, string> = { life: 'life/', work: 'works/', learn: 'learn/' };
+const sub: Record<string, string[]> = { work: ['works/', 'tests/'], learn: ['learn/'] };
+const current = (id: string) => {
+  if (home || !section[id]) return undefined;
+  if (path === section[id]) return 'page';
+  return (sub[id] ?? []).some((p) => path.startsWith(p)) ? 'true' : undefined;
+};
+// 跳到主要內容：首頁的 main 是 #top，其他頁是 #main（Page.astro）。
+const skipTo = home ? '#top' : '#main';
 ---
   <header class="nav nav--centre">
     <div class="wrap nav__bar">
-      <a class="skip-link" href={top}>{c.skip}</a>
+      <a class="skip-link" href={skipTo}>{c.skip}</a>
       <a class="nav__logo" href={top}><span class="mark mark--initial" aria-hidden="true">{site.person.initial}</span>{site.person.name}</a>
       <nav class="nav__links" aria-label={lang === 'en' ? 'Main' : '主要導覽'}>
-        {items.map(([id, label]) => <div class="nav__item"><a class="nav__link" href={at(id)}>{label}</a></div>)}
+        {items.map(([id, label]) => <div class="nav__item"><a class="nav__link" href={at(id)} aria-current={current(id)}>{label}</a></div>)}
       </nav>
       <div class="nav__actions">
         <a class="nav__link" href={url(other, path)} lang={HTML_LANG[other]} hreflang={HTML_LANG[other]}>{c.otherLang.label}</a>

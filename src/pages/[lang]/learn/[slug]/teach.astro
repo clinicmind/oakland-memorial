@@ -24,12 +24,12 @@ const unit = (await getCollection('learn')).find((u) => u.id === `${lang}/${slug
 const toc = headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, text: h.text }));
 const t = {
   en: {
-    learn: 'Learning units', crumbs: 'Breadcrumb', unit: 'Back to the unit', print: 'Print this kit',
+    learn: 'Learning units', unit: 'Back to the unit', print: 'Print this kit',
     licence: 'Licence: CC BY-NC 4.0. Credit: 臨床心語 (ClinicMind).',
     disclaimer: 'This kit is for educational use. It is not a substitute for professional training or supervision.',
   },
   'zh-hant': {
-    learn: '學習單元', crumbs: '麵包屑', unit: '回到單元', print: '列印此套件',
+    learn: '學習單元', unit: '回到單元', print: '列印此套件',
     licence: '授權：CC BY-NC 4.0。署名：臨床心語（ClinicMind）。',
     disclaimer: '本套件用於教育，不能取代專業培訓或督導。',
   },
@@ -37,7 +37,7 @@ const t = {
 ---
 <Page lang={lang} title={entry.data.title} description={entry.data.description ?? ''} path={`learn/${slug}/teach/`}>
   <PageHeader title={entry.data.title}>
-    <Breadcrumb slot="eyebrow" label={t.crumbs} items={[{ label: t.learn, href: url(lang, 'learn/') }, { label: unit?.data.title ?? slug, href: url(lang, `learn/${slug}/`) }, { label: entry.data.title }]} />
+    <Breadcrumb slot="eyebrow" lang={lang} items={[{ label: t.learn, href: url(lang, 'learn/') }, { label: unit?.data.title ?? slug, href: url(lang, `learn/${slug}/`) }, { label: entry.data.title }]} />
     <p class="teach-licence"><a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">{t.licence}</a></p>
     <p class="no-print"><a class="link" href={url(lang, `learn/${slug}/`)}>{t.unit}</a></p>
   </PageHeader>

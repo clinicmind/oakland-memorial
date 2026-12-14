@@ -111,7 +111,7 @@ const portrait = pa('oakland-portrait-2011.webp', '(min-width: 640px) 590px, 100
           {c.life.chapters.map((ch, i) => (
             <li class="life__row">
               <div class="life__text"><h3 lang="en">{ch.h}</h3><p>{ch.p}</p></div>
-              <figure class="life__fig"><img {...pa(chapterImgs[i], '(min-width: 1024px) 50vw, 100vw')} alt={ch.alt} data-source="commons" data-subject="landmark" loading="lazy" /></figure>
+              <figure class="life__fig"><img {...pa(chapterImgs[i], '(min-width: 1024px) 50vw, 100vw')} alt={ch.alt} data-source="commons" data-subject="landmark" loading="lazy" decoding="async" /></figure>
             </li>
           ))}
         </ol>
@@ -161,7 +161,7 @@ const portrait = pa('oakland-portrait-2011.webp', '(min-width: 640px) 590px, 100
           <div class="section-head"><h2 id="macau-h">{c.macau.h2}</h2><p>{c.macau.p}</p></div>
           <p><a class="link" href={url(lang, 'macau/')}>{c.more.macau}</a></p>
         </div>
-        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1"><img {...pa(P.macauDetail, '(min-width: 1024px) 50vw, 100vw')} alt={c.macau.alt} data-source="commons" data-subject="landmark" loading="lazy" /></figure>
+        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1"><img {...pa(P.macauDetail, '(min-width: 1024px) 50vw, 100vw')} alt={c.macau.alt} data-source="commons" data-subject="landmark" loading="lazy" decoding="async" /></figure>
       </div>
     </section>
 

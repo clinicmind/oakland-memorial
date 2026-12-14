@@ -28,7 +28,7 @@ const diagram = slug === 'abas-3'
 ---
 <Page lang={lang} title={entry.data.title} description={entry.data.description ?? ''} path={`tests/${slug}/`}>
   <PageHeader title={entry.data.title}>
-    <Breadcrumb slot="eyebrow" label={lang === 'en' ? 'Breadcrumb' : '頁面路徑'} items={[{ label: t.title, href: url(lang, 'works/') }, { label: entry.data.title }]} />
+    <Breadcrumb slot="eyebrow" lang={lang} items={[{ label: t.title, href: url(lang, 'works/') }, { label: entry.data.title }]} />
     <Content />
   </PageHeader>
   <ReadingLayout lang={lang} variant="split">

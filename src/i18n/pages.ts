@@ -33,6 +33,7 @@ export const wk = {
     count: (n: number, total: number) => `${n} of ${total} works`, after: 'Published after 2015', testNote: 'Tests have their own pages.', doi: 'DOI',
     note: 'Data from Crossref, checked entry by entry on 2026-12-10. The list may be incomplete.',
     dlAll: 'Download all works', dlSel: 'Download the filtered selection', bib: 'BibTeX (.bib)', ris: 'RIS (.ris)', copy: 'Copy citation (APA 7)', copied: 'Copied', copyFail: 'Copy failed',
+    none: 'No works match these words and filters.', noneHint: 'Try other words, or set Type and Topic back to All.', reset: 'Clear the search',
   },
   'zh-hant': {
     title: '學術貢獻', description: 'Thomas D. Oakland 的測驗、書籍、章節與論文，資料來自 Crossref。只有書目資料。',
@@ -43,5 +44,6 @@ export const wk = {
     count: (n: number, total: number) => `顯示 ${n} 筆，共 ${total} 筆`, after: '2015 年後出版', testNote: '測驗有各自的頁面。', doi: 'DOI',
     note: '資料來自 Crossref，2026-12-10 逐筆核對。清單可能不完整。',
     dlAll: '下載全部著作', dlSel: '下載目前篩選結果', bib: 'BibTeX (.bib)', ris: 'RIS (.ris)', copy: '複製引用 (APA 7)', copied: '已複製', copyFail: '複製失敗',
+    none: '沒有符合這些字詞和篩選的著作。', noneHint: '試試其他字詞，或把類型和主題改回「全部」。', reset: '清除搜尋',
   },
 } satisfies Record<Lang, unknown>;

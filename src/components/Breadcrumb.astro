@@ -1,9 +1,12 @@
 ---
-interface Props { items: { label: string; href?: string }[]; label: string }
-const { items, label } = Astro.props;
+// 頁面路徑（麵包屑）。最後一項是目前頁面，用 aria-current。樣式在 src/styles/v3.css 的 .crumbs。
+import type { Lang } from '../../site.config';
+interface Props { items: { label: string; href?: string }[]; lang: Lang }
+const { items, lang } = Astro.props;
+const label = lang === 'en' ? 'Breadcrumb' : '頁面路徑';
 ---
 <nav class="crumbs" aria-label={label}>
-  <ol style="list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;font-size:var(--t-small)">
-    {items.map((i, n) => <li>{i.href && n < items.length - 1 ? <a class="link" href={i.href}>{i.label}</a> : <span aria-current="page">{i.label}</span>}</li>)}
+  <ol>
+    {items.map((i, n) => <li>{i.href && n < items.length - 1 ? <a href={i.href}>{i.label}</a> : <span aria-current="page">{i.label}</span>}</li>)}
   </ol>
 </nav>

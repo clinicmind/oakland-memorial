@@ -263,3 +263,14 @@
 - 想多認識他：生平頁尾新增外部連結區（`MoreAbout.astro`、`src/i18n/more.ts`，網址取自 sources.yaml）。新來源 `UF2015`、`ISPA-AWD`（只列為延伸閱讀，沒有新增事實）。首頁「一生的幾個地方」下有連結。
 - Waiver 共 5 個：`no-visual #memories` 改為 `text-only #memories`；新增 `hero-maxchars`（壓力測試的 54 字 h1）。
 - 驗證：check、build、check:dist、check:links（60 頁）通過；紀念冊 zh 52 頁（4.9 MB）、en 51 頁（3.9 MB）；axe 12 組 serious／critical 0，無橫向捲動；首頁 gate 中英只剩 `copy-headings`（原本就有）。截圖：`docs/plan/shots/v4-{home,life,memories}-{zh,en}-{1440,390}.png`。
+
+### 2026-12-14 30 個 UI 概念審核與套用（prep/ui30）
+
+- 逐項判斷與證據：`docs/plan/UI30_REVIEW.md`（已做 15、加強 9、新做 2、不適用 4）。只改版面、樣式與介面字串；沒有改事實、內容文字、來源編號；發牌 token 值不變。
+- 新增 token（`src/styles/v3.css`）：`--tap`、`--ratio-photo`、`--ratio-video`、`--anchor-offset`。等於 kit 尺度的寫死間距改用 `--s-*`。
+- 導覽與定位：導覽列標出目前所在區（`aria-current`）；`Breadcrumb` 自帶語言標籤並加分隔符，目錄分析頁改用它；內頁的跳到主要內容改連 `#main`（原本連回首頁）。
+- 空狀態與系統狀態：著作篩選 0 筆的說明與「清除搜尋」；搜尋頁載入中、失敗、無 JS 的說明；Pagefind 中文介面改用繁體字串（原本落到簡體），0 筆時提示下一步。
+- 觸控目標：小測驗答案列、著作按鈕、目錄分析展開列、目錄連結（觸控螢幕）、延伸閱讀連結、麵包屑點擊範圍都達 44px。
+- 無障礙：修正生平頁來源上標的 axe serious（label-content-name-mismatch）。
+- 圖片：首頁「寫在前面」照片 lazy、其餘補 `decoding="async"`。不需要新圖。紀念冊沒有受影響的部分，PDF 未重新產生。
+- 驗證：`npm run check`、`build`、`check:dist`、`check:links`（60 頁）通過。axe 37 頁 × 1440／390：改動前 70/74 組乾淨（生平頁中英 × 兩寬各 1 個 serious），改動後 74/74，serious／critical 0，無橫向捲動。首頁 gate 未重跑（build 已結束，重新 arm 會改 `.taste-skill` 狀態檔）；首頁只加了圖片屬性。

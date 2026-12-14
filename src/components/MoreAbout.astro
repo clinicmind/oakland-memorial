@@ -8,7 +8,7 @@ const { lang } = Astro.props;
 const t = moreText[lang];
 const src = new Map((await getCollection('sources')).map((s) => [s.id, s.data]));
 ---
-<section class="more" id="more" aria-labelledby="more-h" style="scroll-margin-top: calc(var(--nav, 72px) + 24px)">
+<section class="more" id="more" aria-labelledby="more-h" style="scroll-margin-top: var(--anchor-offset)">
   <h2 id="more-h" class="more__h">{t.h}</h2>
   <p class="more__note">{t.note}</p>
   {moreGroups.map((g) => (

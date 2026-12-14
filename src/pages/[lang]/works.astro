@@ -92,6 +92,11 @@ const topicKeys = Object.keys(t.topics) as (keyof typeof t.topics)[];
         <button type="button" class="dl-btn" data-fmt="ris" data-src={risHref}>{t.ris}</button>
       </p>
       <p class="t-small" id="wb-copy-status" role="status" aria-live="polite"></p>
+      <div class="ui-note" id="wb-none" hidden data-pagefind-ignore>
+        <p>{t.none}</p>
+        <p>{t.noneHint}</p>
+        <button type="button" class="dl-btn" id="wb-reset">{t.reset}</button>
+      </div>
       <ol class="work-list" id="wb-list">
         {rest.map((w) => (
           <li data-id={w.id} data-type={w.type} data-topics={w.topics.join(' ')} data-text={`${w.title} ${w.authors.join(' ')} ${w.venue ?? ''} ${w.year}`.toLowerCase()}>
@@ -119,7 +124,11 @@ const topicKeys = Object.keys(t.topics) as (keyof typeof t.topics)[];
             li.hidden = !ok; if (ok) n++;
           }
           out.textContent = fmt(n);
+          // 空狀態：沒有結果時說明原因與下一步
+          none.hidden = n > 0;
         };
+        const none = document.getElementById('wb-none');
+        document.getElementById('wb-reset').addEventListener('click', () => { q.value = ''; ty.value = ''; tp.value = ''; run(); q.focus(); });
         [q, ty, tp].forEach((el) => el.addEventListener('input', run));
 
         // 漸進增強：沒有 JS 時，按鈕保持隱藏，下載連結照常運作。
@@ -138,7 +147,7 @@ const topicKeys = Object.keys(t.topics) as (keyof typeof t.topics)[];
           const b = li.querySelector('[data-copy-apa]');
           b.hidden = false;
           b.addEventListener('click', async () => {
-            try { await copyText(apaOf(li)); say(msg.copied); } catch { say(msg.fail); }
+            try { await copyText(apaOf(li)); say(msg.copied); b.dataset.done = ''; setTimeout(() => { delete b.dataset.done; }, 1600); } catch { say(msg.fail); }
           });
         });
         const dl = document.getElementById('wb-dl');

@@ -13,6 +13,6 @@ const alt = {
 const caption = { 'zh-hant': '2011，澳門。', en: 'Macau, 2011.' }[lang];
 ---
 <figure class:list={['note-fig', { 'note-fig--book': book }]}>
-  <img {...photoSet('oakland-and-student-2011.webp', book ? '60mm' : '(min-width: 1024px) 420px, 320px')} alt={alt} data-source="client" data-subject="person" decoding="async" />
+  <img {...photoSet('oakland-and-student-2011.webp', book ? '60mm' : '(min-width: 1024px) 420px, 320px')} alt={alt} data-source="client" data-subject="person" loading={book ? undefined : "lazy"} decoding="async" />
   {book && <figcaption>{caption}</figcaption>}
 </figure>

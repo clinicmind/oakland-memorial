@@ -13,7 +13,8 @@
 .ins-tick { stroke: var(--accent); stroke-width: 2; }
 .ins-cap { margin: var(--s-2) 0 0; color: var(--muted); font-size: var(--t-small, 14px); }
 .ins-det { margin: 0 0 var(--s-6, 32px); }
-.ins-det summary { cursor: pointer; font-size: var(--t-small, 14px); min-height: 32px; padding: 4px 0; }
+.ins-det summary { cursor: pointer; font-size: var(--t-small, 14px); min-height: 32px; padding: var(--s-1) 0; }
+@media (pointer: coarse) { .ins-det summary { min-height: var(--tap); padding-block: var(--s-3); box-sizing: border-box; } }
 .ins-scroll { overflow-x: auto; max-width: 100%; }
 .ins-table { border-collapse: collapse; font-size: var(--t-small, 14px); min-width: 100%; }
 .ins-table th, .ins-table td { text-align: left; padding: var(--s-2) var(--s-3) var(--s-2) 0; border-bottom: 1px solid var(--line); vertical-align: top; }

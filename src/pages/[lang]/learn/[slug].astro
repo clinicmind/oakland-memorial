@@ -25,11 +25,11 @@ const ix = units.findIndex((u) => u.id === entry.id);
 const toc = headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, text: h.text }));
 const prevU = ix > 0 ? { label: units[ix - 1].data.title, href: url(lang, `learn/${units[ix - 1].id.split('/')[1]}/`), kicker: ui[lang].prev } : { ...linkTo(lang, 'learn'), kicker: ui[lang].back };
 const nextU = ix < units.length - 1 ? { label: units[ix + 1].data.title, href: url(lang, `learn/${units[ix + 1].id.split('/')[1]}/`), kicker: ui[lang].next } : linkTo(lang, 'memories', ui[lang].next);
-const t = lang === 'en' ? { learn: 'Learning units', crumbs: 'Breadcrumb' } : { learn: '學習單元', crumbs: '麵包屑' };
+const t = lang === 'en' ? { learn: 'Learning units' } : { learn: '學習單元' };
 ---
 <Page lang={lang} title={entry.data.title} description={entry.data.description ?? ''} path={`learn/${Astro.params.slug}/`}>
   <PageHeader title={entry.data.title}>
-    <Breadcrumb slot="eyebrow" label={t.crumbs} items={[{ label: t.learn, href: url(lang, 'learn/') }, { label: entry.data.title }]} />
+    <Breadcrumb slot="eyebrow" lang={lang} items={[{ label: t.learn, href: url(lang, 'learn/') }, { label: entry.data.title }]} />
     {entry.data.description && <p>{entry.data.description}</p>}
   </PageHeader>
   <ReadingLayout lang={lang} toc={toc}>

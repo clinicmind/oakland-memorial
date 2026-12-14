@@ -8,17 +8,40 @@ import { eyebrow, linkTo, ui } from '../../i18n/inner';
 
 export function getStaticPaths() { return (['zh-hant', 'en'] as const).map((lang) => ({ params: { lang } })); }
 const lang = Astro.params.lang as Lang;
-const t = { en: { title: 'Search', lead: 'Search every page of this site, in English or Chinese.' }, 'zh-hant': { title: '搜尋', lead: '搜尋本站所有頁面，可用中文或英文。' } }[lang];
+const t = {
+  en: { title: 'Search', lead: 'Search every page of this site, in English or Chinese.', loading: 'Loading the search box.', failed: 'The search box did not load. Reload the page, or use the menu to find a page.', noscript: 'Search needs JavaScript. Use the menu, or the glossary and the sources page, to find a page.' },
+  'zh-hant': { title: '搜尋', lead: '搜尋本站所有頁面，可用中文或英文。', loading: '正在載入搜尋欄。', failed: '搜尋欄沒有載入。請重新整理頁面，或用選單找頁面。', noscript: '搜尋需要 JavaScript。請用選單，或詞彙表與資料來源頁找頁面。' },
+}[lang];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// Pagefind 依 <html lang> 選介面語言；zh-Hant 會落到簡體，所以中文頁自帶繁體字串。
+// 沒有結果時，訊息也說下一步可以怎樣做（空狀態）。
+const translations = lang === 'en'
+  ? { zero_results: 'No results for [SEARCH_TERM]. Try a shorter word, or search in Chinese.' }
+  : {
+      placeholder: '搜尋', clear_search: '清除', load_more: '載入更多結果', search_label: '搜尋本站', filters_label: '篩選',
+      zero_results: '找不到「[SEARCH_TERM]」的相關結果。試試較短的字詞，或改用英文搜尋。',
+      many_results: '找到 [COUNT] 個「[SEARCH_TERM]」的相關結果', one_result: '找到 [COUNT] 個「[SEARCH_TERM]」的相關結果',
+      alt_search: '找不到「[SEARCH_TERM]」的相關結果。改為顯示「[DIFFERENT_TERM]」的相關結果',
+      search_suggestion: '找不到「[SEARCH_TERM]」的相關結果。請試試以下的建議。',
+      searching: '正在搜尋「[SEARCH_TERM]」', results_label: '搜尋結果', error_search: '搜尋失敗', loading: '載入中',
+    };
 ---
 <Page lang={lang} title={t.title} description={t.lead} path="search/">
   <link rel="stylesheet" href={`${base}/pagefind/pagefind-ui.css`} />
   <PageHeader eyebrow={eyebrow(lang)} title={t.title}><p>{t.lead}</p></PageHeader>
-  <div class="wrap rd rd--index"><div class="rd__full rd__full--narrow"><div id="search"></div></div></div>
-  <script is:inline define:vars={{ base, lang }}>
+  <div class="wrap rd rd--index"><div class="rd__full rd__full--narrow" data-pagefind-ignore>
+    {/* 系統狀態：載入中、載入失敗、沒有 JavaScript 時各有一句說明（搜尋框載入前不留空白） */}
+    <p class="ui-note" id="search-status" role="status" hidden>{t.loading}</p>
+    <noscript><p class="ui-note">{t.noscript}</p></noscript>
+    <div id="search"></div>
+  </div></div>
+  <script is:inline define:vars={{ base, translations, msg: { failed: t.failed } }}>
+    const st = document.getElementById('search-status');
+    st.hidden = false;
     const s = document.createElement('script');
     s.src = base + '/pagefind/pagefind-ui.js';
-    s.onload = () => new PagefindUI({ element: '#search', showSubResults: true, baseUrl: base + '/', bundlePath: base + '/pagefind/' });
+    s.onload = () => { new PagefindUI({ element: '#search', showSubResults: true, baseUrl: base + '/', bundlePath: base + '/pagefind/', translations }); st.hidden = true; st.textContent = ''; };
+    s.onerror = () => { st.textContent = msg.failed; };
     document.head.appendChild(s);
   </script>
   <ContinueReading lang={lang} start />

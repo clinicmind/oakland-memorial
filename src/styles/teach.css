@@ -1,6 +1,6 @@
 /* 教學套件：螢幕上沿用長文版面；列印時輸出乾淨的 A4 講義。 */
 .teach-licence { font-size: var(--t-small, 14px); color: var(--muted); }
-.teach-disclaimer { margin-top: 24px; color: var(--muted); }
+.teach-disclaimer { margin-top: var(--s-5); color: var(--muted); }
 
 @page { size: A4; margin: 18mm 16mm; }
 

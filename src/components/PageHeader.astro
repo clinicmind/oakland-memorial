@@ -13,7 +13,7 @@ const hasCrumb = Astro.slots.has('eyebrow');
       <h1>{title}</h1>
       {hasLead && <div class="ph__lead"><slot /></div>}
     </div>
-    {photo && <figure class="ph__photo"><img {...photoSet(photo.name, '(min-width: 1024px) 40vw, 100vw')} alt={photo.alt} data-source="commons" data-subject="landmark" loading="eager" /></figure>}
+    {photo && <figure class="ph__photo"><img {...photoSet(photo.name, '(min-width: 1024px) 40vw, 100vw')} alt={photo.alt} data-source="commons" data-subject="landmark" loading="eager" decoding="async" /></figure>}
   </div>
   <div class="wrap"><div class="ph__rule" aria-hidden="true"></div></div>
 </header>

@@ -14,3 +14,33 @@ html[lang="zh-Hant"] h1 { line-height: 1.2; }
 .prose p { line-height: inherit; }
 html[lang="zh-Hant"] .prose { max-width: 34em; }
 html[lang="zh-Hant"] .section-head p { max-width: 34em; }
+
+/* ---------- UI pass (2026-12-14): tokens added, none of the dealt values changed ----------
+   The kit already gives the spacing scale (--s-1 to --s-10), radii (--r-*), durations (--dur, --m-in) and
+   --btn-h. These four are the only new names. */
+html:root {
+  --tap: 44px;        /* touch target for controls that are not inline text links */
+  --ratio-photo: 4 / 3;
+  --ratio-video: 16 / 9;
+  --anchor-offset: calc(var(--nav, 72px) + var(--s-5));   /* scroll-margin for in-page anchors under the fixed nav */
+}
+
+/* where you are: the nav link of the current section (the kit styles aria-current="page"; "true" is a page inside it) */
+.nav__link[aria-current="true"]::after { content: ""; position: absolute; left: var(--s-3); right: var(--s-3); bottom: -2px; height: 2px; border-radius: 2px; background: currentColor; }
+@media (min-width: 1024px) and (max-width: 1279px) { .nav__link[aria-current="true"]::after { left: var(--s-2); right: var(--s-2); } }
+
+/* breadcrumb trail (learn units, teaching kits, tests, insights) */
+.crumbs ol { list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2); padding: 0; margin: 0; font-size: var(--t-small); }
+.crumbs li { display: block; min-width: 0; }
+.crumbs li + li::before { content: "›"; content: "›" / ""; margin-right: var(--s-2); color: var(--muted); }
+/* the hit area grows to --tap without moving the line (the same way the kit grows .rows__name links) */
+.crumbs a { position: relative; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+.crumbs a:hover { color: var(--ink); text-decoration-color: currentColor; }
+.crumbs a::after { content: ""; position: absolute; inset: calc((var(--tap) - 1.4em) / -2) calc(var(--s-1) * -1); }
+
+/* a quiet note for an empty result or a loading area: says what happened and what to do next */
+.ui-note { margin: var(--s-4) 0; padding: var(--s-4) var(--s-5); border-left: 2px solid var(--line-strong); color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 40em; }
+.ui-note[hidden] { display: none; }
+html .ui-note p { margin: 0; max-width: none; }
+html .ui-note p + p { margin-top: var(--s-2); }
+.ui-note button { margin-top: var(--s-3); }
