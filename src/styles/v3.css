@@ -25,6 +25,10 @@ html:root {
   --anchor-offset: calc(var(--nav, 72px) + var(--s-5));   /* scroll-margin for in-page anchors under the fixed nav */
 }
 
+/* v4.1: every in-page anchor lands below the fixed header (the learning list, #kits, had no offset) */
+html:root { scroll-padding-top: var(--anchor-offset); }
+.idx { scroll-margin-top: var(--anchor-offset); }
+
 /* where you are: the nav link of the current section (the kit styles aria-current="page"; "true" is a page inside it) */
 .nav__link[aria-current="true"]::after { content: ""; position: absolute; left: var(--s-3); right: var(--s-3); bottom: -2px; height: 2px; border-radius: 2px; background: currentColor; }
 @media (min-width: 1024px) and (max-width: 1279px) { .nav__link[aria-current="true"]::after { left: var(--s-2); right: var(--s-2); } }

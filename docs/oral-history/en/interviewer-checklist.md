@@ -17,7 +17,7 @@ His death was violent. Some narrators may carry grief or distress. Your job is t
 - [ ] Answer questions about the form. Do not pressure anyone to join.
 - [ ] Choose a quiet, private place or a private video call.
 - [ ] Test the recorder and its battery. Bring a notebook.
-- [ ] Fill in [contact email], the withdrawal date and the storage place on the form.
+- [ ] Check the contact route on the form (the memory form, https://tally.so/r/e5B7PJ), fill in the withdrawal date and the storage place on the form.
 - [ ] Prepare the support resources:
   - Local crisis line: [local crisis line and number]
   - Local counselling service: [local counselling service and contact]

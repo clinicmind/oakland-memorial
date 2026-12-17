@@ -30,7 +30,7 @@ const topicKeys = Object.keys(t.topics) as (keyof typeof t.topics)[];
     <div class="rd__intro">
       <p class="t-small">{t.note}</p>
       <p class="dl-row t-small">
-        <span>{t.dlAll} ({all.length}):</span>
+        <span>{t.dlAll} ({t.dlNote(all.length, rest.length, tests.length)}):</span>
         <a class="link" href={bibHref} download>{t.bib}</a>
         <a class="link" href={risHref} download>{t.ris}</a>
       </p>

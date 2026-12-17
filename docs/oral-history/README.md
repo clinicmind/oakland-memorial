@@ -60,7 +60,7 @@ flowchart LR
 
 ### 聯絡
 
-[contact email]（請站主在使用前換成真實信箱）
+請使用本站的回憶表單：https://tally.so/r/e5B7PJ。也可以到[追思紀念頁](https://clinicmind.github.io/oakland-memorial/zh-hant/memories/)。
 
 ---
 
@@ -120,4 +120,4 @@ flowchart LR
 
 ### Contact
 
-[contact email] (the site owner replaces this with a real address before use)
+Please use the site's memory form: https://tally.so/r/e5B7PJ. You can also go to the [memories page](https://clinicmind.github.io/oakland-memorial/en/memories/).

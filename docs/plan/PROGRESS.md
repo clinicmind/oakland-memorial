@@ -274,3 +274,25 @@
 - 無障礙：修正生平頁來源上標的 axe serious（label-content-name-mismatch）。
 - 圖片：首頁「寫在前面」照片 lazy、其餘補 `decoding="async"`。不需要新圖。紀念冊沒有受影響的部分，PDF 未重新產生。
 - 驗證：`npm run check`、`build`、`check:dist`、`check:links`（60 頁）通過。axe 37 頁 × 1440／390：改動前 70/74 組乾淨（生平頁中英 × 兩寬各 1 個 serious），改動後 74/74，serious／critical 0，無橫向捲動。首頁 gate 未重跑（build 已結束，重新 arm 會改 `.taste-skill` 狀態檔）；首頁只加了圖片屬性。
+
+### 2026-12-17 QA 修正 v4.1（prep/v4-1-fixes，未合併 main）
+
+來源：Muse 在真實瀏覽器（桌機 1920）做的人工 QA。逐項結果：
+
+- A1 生平頁 zh 年表 2003：資料裡 `timeline.yaml` 的 T2003b 有 zh 文字（「APA 國際心理學進展傑出貢獻獎」），建置結果也有，所以「第二項是空的」在目前版本無法重現（瀏覽器實測該列可見、opacity 1）。仍依指示改成和其他獎項一致：保留英文獎名，後接中文譯名「（國際心理學進展傑出貢獻獎）」。
+- A2 生平頁 en「想多認識他」：中英兩頁都由同一份 `moreGroups` 產生，三組標題與 11 個項目一致（實測）。無法重現，未改結構。新增兩項（見 B）後仍一致。
+- A3 回憶卡：譯註原本是署名段落內的 `span`，純文字讀取時會黏在一起。改成獨立的 `<p class="mcard__tr">`。
+- A4 「目前沒有官方紀念網站」改為「除了本站，目前沒有其他專門紀念他的網站。」中英都改。
+- A5 首頁 hero：Base.astro 的頭部腳本改為同時加 `m-enter` 與 `m-enter-done`，kit 的「先 opacity 0」等待規則不再生效；文字與肖像一開始就可見。動態只剩 `@media (prefers-reduced-motion: no-preference)` 下的 transform 位移（從可見狀態開始）。沒有改 kit 檔（改 kit 會觸發 gate 的 kit-edited FAIL）。`data-enter` 與 `m-enter` 都保留，gate 的 hero-enter 通過。
+- A6 著作頁：下載按鈕的 285 是全部紀錄（含 3 項測驗，測驗列在上方獨立區塊）；下方清單與「282 of 282」只算非測驗著作。數字本身都正確，是標示不一致。改成「下載全部（共 285 筆：下方清單 282 筆著作，加上上方 3 項測驗）」。
+- A7 口述歷史工具包：`[contact email]` 全部換成回憶表單網址（https://tally.so/r/e5B7PJ）。其他方括號是給訪談者填的欄位（日期、當地危機專線），是範本設計，保留。`docs/plan/outreach/` 是內部信件草稿，不屬公開網站，未動。
+- A8 zh 搜尋框 placeholder：目前建置為「搜尋」，是繁體；全站 zh 頁掃描也沒有簡體字。UI30 已修，無法重現。
+- A9 追思頁側邊目錄：改用捲動位置判斷（最後一個頂端已捲過 `--anchor-offset` 的標題），點目錄後標示一定對得上；實測每個連結點擊後標題頂端 96px，標示正確。
+- A10 `#kits`：加 `html { scroll-padding-top: var(--anchor-offset) }` 與 `.idx` 的 scroll-margin。
+- A11 en 學習單元：五個單元與教學套件的英文頁都有英文內容，連結都指向 `/en/`，頁面無中文（掃描 en 全站）。無法重現，未加「(in Chinese)」標示。
+- A12 首頁追思：連結改為「閱讀全部 N 則回憶 →」（N 由資料算出），在卡片正下方。
+
+B 新連結：UFGIVE、FASP-USF 兩個來源加入 `sources.yaml`（引文照指示原文），「他的名字仍在」群組加兩項；UFGIVE 下加一行「想以行動紀念他的人，可以從這裡捐款。」不點名 FASP 獎助的得主。
+C 加入行事曆：`public/assets/oakland-dates.ics`（兩個每年全日事件：11 月 23 日冥誕、3 月 4 日紀念日；CRLF、UID、DTSTAMP、RRULE:FREQ=YEARLY）。連結放在追思頁「分享一則回憶」之後。日期來自 F2、F3。
+
+- 補充：搜尋頁輸入框補 `aria-label`（axe `label-title-only`，原本只有 title）。axe 5 頁種類（首頁、生平、追思、著作、搜尋）× zh/en × 1440/390：serious／critical 0。首頁 gate zh 與 en 都只剩 `copy-headings`（原本就有）；waiver 沒有增減。紀念冊已重新產生。截圖 `docs/plan/shots/v41-*.png`。

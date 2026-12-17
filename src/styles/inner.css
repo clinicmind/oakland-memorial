@@ -274,3 +274,6 @@ html .rd__main .mem-list > li.mem { padding: 0; border: 0; }
 /* the link box reaches --tap; its padding replaces the li padding above it, so the text does not move */
 .more__list a { padding-top: var(--s-2); min-height: var(--tap); box-sizing: border-box; }
 .more__by { color: var(--muted); font-size: 15px; line-height: 1.5; }
+.more__give { font-size: 14px; }
+.mem-cal { margin: var(--s-6) 0 0; }
+.mem-cal .t-small { color: var(--muted); }

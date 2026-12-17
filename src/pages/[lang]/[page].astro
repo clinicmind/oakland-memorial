@@ -60,6 +60,7 @@ const toc =
   : slug === 'macau' ? [...mdToc, { id: 'home-video', text: lang === 'en' ? 'Us, on his table' : '他桌上的我們' }]
   : slug === 'memories' ? [{ id: 'mem-h', text: lang === 'en' ? 'The memory wall' : '回憶牆' }, { id: 'prompts-h', text: lang === 'en' ? 'Share a memory' : '分享一則回憶' }, ...mdToc]
   : mdToc;
+const icsHref = `${import.meta.env.BASE_URL}/assets/oakland-dates.ics`.replace(/\/{2,}/g, '/');
 const variant = slug === 'sources' ? 'wide' : 'toc';
 ---
 <Page lang={lang} title={entry.data.title} description={entry.data.description ?? ''} path={`${slug}/`}>
@@ -120,6 +121,10 @@ const variant = slug === 'sources' ? 'wide' : 'toc';
                     ? 'The sharing form is being prepared. When it opens, the button will appear here.'
                     : '投稿表單還在準備中。開放後，按鈕會出現在這裡。'}</p>}
             </section>
+            <p class="mem-cal">
+              <a class="link" href={icsHref} download>{lang === 'en' ? 'Add to calendar' : '加入行事曆'}</a>
+              <span class="t-small">{lang === 'en' ? ' · His birthday (23 November) and 4 March, every year. A small file; nothing is tracked.' : ' · 他的冥誕（11 月 23 日）與 3 月 4 日，每年提醒一次。只是一個小檔案，不追蹤任何資料。'}</span>
+            </p>
             <Content />
           </>
         )}

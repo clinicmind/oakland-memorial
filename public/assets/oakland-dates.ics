@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ClinicMind//Oakland Memorial//ZH-EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Thomas D. Oakland
+BEGIN:VEVENT
+UID:birthday@clinicmind.github.io/oakland-memorial
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20271123
+RRULE:FREQ=YEARLY
+SUMMARY:Thomas D. Oakland 冥誕 / Birthday
+DESCRIPTION:11 月 23 日。紀念網站：https://clinicmind.github.io/oak
+ land-memorial/zh-hant/ ／ 23 November. Memorial site: https://clinicmind.
+ github.io/oakland-memorial/en/
+URL:https://clinicmind.github.io/oakland-memorial/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:remembrance@clinicmind.github.io/oakland-memorial
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270304
+RRULE:FREQ=YEARLY
+SUMMARY:Thomas D. Oakland 紀念日 / Remembrance day
+DESCRIPTION:3 月 4 日。紀念網站：https://clinicmind.github.io/oakla
+ nd-memorial/zh-hant/ ／ 4 March. Memorial site: https://clinicmind.github
+ .io/oakland-memorial/en/
+URL:https://clinicmind.github.io/oakland-memorial/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

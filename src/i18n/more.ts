@@ -1,7 +1,7 @@
 import type { Lang } from '../../site.config';
 // 「想多認識他」：外部連結。網址一律取自 sources.yaml（sourceId），這裡只放中性的標示。
 // 只列公開資料；不描述離世原因。ISPA 獎只寫「ISPA 以他的名字頒發這個獎」。
-type Item = { id: string; label: Record<Lang, string>; by: Record<Lang, string>; note?: Record<Lang, string> };
+type Item = { id: string; label: Record<Lang, string>; by: Record<Lang, string>; note?: Record<Lang, string>; extra?: Record<Lang, string> };
 export const moreGroups: { title: Record<Lang, string>; items: Item[] }[] = [
   {
     title: { 'zh-hant': '訃聞與悼念', en: 'Obituaries and tributes' },
@@ -18,6 +18,8 @@ export const moreGroups: { title: Record<Lang, string>; items: Item[] }[] = [
     title: { 'zh-hant': '他的名字仍在', en: 'His name lives on' },
     items: [
       { id: 'ISPA-AWD', label: { 'zh-hant': 'Tom Oakland ISPA Outstanding International Scholar Award', en: 'Tom Oakland ISPA Outstanding International Scholar Award' }, by: { 'zh-hant': 'International School Psychology Association（ISPA）', en: 'International School Psychology Association (ISPA)' }, note: { 'zh-hant': 'ISPA 以他的名字頒發這個獎。', en: 'ISPA awards this prize in his name.' } },
+      { id: 'UFGIVE', label: { 'zh-hant': 'Thomas Oakland International School Psychology Fellowship Endowment', en: 'Thomas Oakland International School Psychology Fellowship Endowment' }, by: { 'zh-hant': 'University of Florida Advancement', en: 'University of Florida Advancement' }, note: { 'zh-hant': '佛羅里達大學有一個以他命名的獎學金基金，資助學校心理學博士生。', en: 'The University of Florida has a fellowship endowment in his name for doctoral students in school psychology.' }, extra: { 'zh-hant': '想以行動紀念他的人，可以從這裡捐款。', en: 'If you wish to honour him, you can give here.' } },
+      { id: 'FASP-USF', label: { 'zh-hant': 'Thomas Oakland Research Grant', en: 'Thomas Oakland Research Grant' }, by: { 'zh-hant': 'Florida Association of School Psychologists（FASP），出處：USF College of Education 新聞，2017', en: 'Florida Association of School Psychologists (FASP); source: USF College of Education news, 2017' }, note: { 'zh-hant': '佛州學校心理學家協會（FASP）以他的名字設立研究獎助（Thomas Oakland Research Grant），支持國際與跨文化等主題的研究。', en: 'The Florida Association of School Psychologists (FASP) has a research grant in his name (Thomas Oakland Research Grant), supporting research on topics such as international and intercultural contexts.' } },
     ],
   },
   {
@@ -31,6 +33,6 @@ export const moreGroups: { title: Record<Lang, string>; items: Item[] }[] = [
   },
 ];
 export const moreText = {
-  'zh-hant': { h: '想多認識他', note: '目前沒有官方紀念網站。以下是公開的資料。', link: '想多認識他' },
-  en: { h: 'To learn more about him', note: 'There is no official memorial website. These are public sources.', link: 'To learn more about him' },
+  'zh-hant': { h: '想多認識他', note: '除了本站，目前沒有其他專門紀念他的網站。以下是公開的資料。', link: '想多認識他' },
+  en: { h: 'To learn more about him', note: 'Apart from this site, there is no other website dedicated to his memory. These are public sources.', link: 'To learn more about him' },
 } satisfies Record<Lang, unknown>;

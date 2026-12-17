@@ -99,7 +99,7 @@ const portrait = pa('oakland-portrait-2011.webp', '(min-width: 640px) 590px, 100
           {strip.map((m) => <li><MemoryCard m={m} lang={lang} level={3} /></li>)}
         </ol>
         <div class="btn-row">
-          <a class="btn btn--secondary" href={url(lang, 'memories/')}>{c.memories.read}</a>
+          <a class="btn btn--secondary" href={url(lang, 'memories/')}>{c.memories.read.replace('{n}', String(wall.count))}<span aria-hidden="true"> →</span></a>
         </div>
       </div>
     </section>
@@ -170,6 +170,14 @@ const portrait = pa('oakland-portrait-2011.webp', '(min-width: 640px) 590px, 100
   <SiteFooter lang={lang} home />
 </Base>
 <style is:global>
+  /* v4.1: the hero is never hidden before script or animation runs (Base.astro marks m-enter-done at once, so the
+     kit's entrance, which starts from opacity 0, never holds the words back). The only motion is a short rise by
+     transform, from a visible start, and only when the visitor allows motion. */
+  @keyframes hero-rise { from { transform: translateY(10px); } to { transform: none; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-portrait__id, .hero-portrait__foot, .hero-portrait__fig { animation: hero-rise 700ms cubic-bezier(.22, 1, .36, 1) both; }
+    .hero-portrait__foot { animation-delay: 120ms; }
+  }
   @media (max-width: 820px) {
     .rows__name a { position: relative; }
     .rows__name a::before { content: ''; position: absolute; inset: -13px 0; }

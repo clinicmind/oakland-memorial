@@ -23,6 +23,7 @@ const src = new Map((await getCollection('sources')).map((s) => [s.id, s.data]))
               <a href={s.url} rel="noopener" lang="en">{it.label[lang]}</a>
               <span class="more__by">{it.by[lang]}</span>
               {it.note && <span class="more__by">{it.note[lang]}</span>}
+              {it.extra && <span class="more__by more__give">{it.extra[lang]}</span>}
             </li>
           );
         })}

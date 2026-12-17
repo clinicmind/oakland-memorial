@@ -49,7 +49,7 @@ Tick one box in each group.
 
 - You may stop the interview at any time, and skip any question.
 - You may withdraw your consent at any time before the excerpts are published. We will delete the recording, notes and transcript.
-- After publication, write to [contact email]. We will take the excerpt off the site. Copies already saved by search engines or other people may stay for some time. We cannot control them.
+- After publication, send a message through the memory form: https://tally.so/r/e5B7PJ. We will take the excerpt off the site. Copies already saved by search engines or other people may stay for some time. We cannot control them.
 - Withdrawal date: you can withdraw without difficulty until [date, set by the interviewer]. After that date, material is already on the site and removal takes more effort.
 
 ## 6. Storage and deletion
@@ -65,7 +65,7 @@ You keep the copyright in your words. You give the site permission to publish th
 
 ## 8. Contact
 
-Questions or withdrawal: [contact email]
+Questions or withdrawal: use the memory form, https://tally.so/r/e5B7PJ
 
 ## 9. Signature
 
