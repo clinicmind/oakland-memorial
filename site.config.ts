@@ -45,3 +45,6 @@ export const PREVIEW = true;
 
 // 追思投稿表單（Tally）。使用者建立表單後，把網址填在這裡。null 時，按鈕連到說明頁。
 export const MEMORY_FORM_URL: string | null = 'https://tally.so/r/e5B7PJ';
+
+// 點燈表單（Tally，T009）。提交後跳回追思頁 #candles。
+export const CANDLE_FORM_URL: string | null = 'https://tally.so/r/1WKER4';

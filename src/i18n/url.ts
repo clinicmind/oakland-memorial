@@ -1,4 +1,4 @@
-import { HTML_LANG, MEMORY_FORM_URL, type Lang } from '../../site.config';
+import { CANDLE_FORM_URL, HTML_LANG, MEMORY_FORM_URL, type Lang } from '../../site.config';
 // 站內連結。目錄式網址以斜線結尾；帶錨點（#id）的不再加斜線。
 export const url = (lang: Lang | string, path = '') => {
   const joined = `${import.meta.env.BASE_URL}/${lang}/${path}`.replace(/\/{2,}/g, '/');
@@ -14,3 +14,11 @@ export const memoryFormHref = (lang: Lang): string | null => {
   return u.toString();
 };
 export const shareHref = (lang: Lang) => memoryFormHref(lang) ?? url(lang, 'memories/');
+
+// 點燈按鈕的目標。表單以 ?lang=zh-hant／en 分語言（T009 設定）。
+export const candleFormHref = (lang: Lang): string | null => {
+  if (!CANDLE_FORM_URL) return null;
+  const u = new URL(CANDLE_FORM_URL);
+  u.searchParams.set('lang', lang);
+  return u.toString();
+};

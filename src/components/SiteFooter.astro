@@ -58,7 +58,7 @@ const arrow = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
   </footer>
 <style is:global>
   /* the close: one ordinary button under the line, at its natural width (the old full-width bar read as broken) */
-  .closing__cta > .closing__btn { align-self: flex-start; }
+  .closing__cta > .closing__btn { align-self: flex-start; flex: none; min-height: var(--btn-h); }
   /* tablet: the link columns share the row evenly, the lede takes the first row */
   @media (min-width: 640px) and (max-width: 1023px) {
     .closing__links .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }

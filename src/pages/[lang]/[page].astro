@@ -12,7 +12,7 @@ import ContinueReading from '../../components/ContinueReading.astro';
 import { eyebrow, narrative, type NarrKey } from '../../i18n/inner';
 import { site, type Lang } from '../../../site.config';
 import { ps } from '../../i18n/pages';
-import { url, memoryFormHref } from '../../i18n/url';
+import { url, memoryFormHref, candleFormHref } from '../../i18n/url';
 import { copy } from '../../i18n/home';
 import { loadWall, countText } from '../../i18n/memories';
 import MemoryCard from '../../components/MemoryCard.astro';
@@ -38,6 +38,7 @@ const mapCss = `${import.meta.env.BASE_URL}assets/fx-map/component.css`.replace(
 const longform = ['macau', 'legacy', 'memories'].includes(slug);
 const other: Lang = lang === 'en' ? 'zh-hant' : 'en';
 const formHref = memoryFormHref(lang);
+const candleHref = candleFormHref(lang);
 // 追思牆：只顯示同語言、已同意公開的回憶，新的在前；數字在建置時由資料算出。
 const wall = slug === 'memories' ? await loadWall(lang) : { mine: [], count: 0, otherCount: 0 };
 const memories = wall.mine;
@@ -120,6 +121,11 @@ const variant = slug === 'sources' ? 'wide' : 'toc';
                 : <p class="mem-soon" role="status">{lang === 'en'
                     ? 'The sharing form is being prepared. When it opens, the button will appear here.'
                     : '投稿表單還在準備中。開放後，按鈕會出現在這裡。'}</p>}
+            </section>
+            <section class="mem-share" id="candles" aria-labelledby="candles-h" style="scroll-margin-top: var(--anchor-offset)">
+              <h2 id="candles-h">{lang === 'en' ? 'Light a candle' : '點一盞燈'}</h2>
+              <p class="mem-share__lead">{lang === 'en' ? 'Leave your name to light a candle for him.' : '留下你的名字，為他點一盞燈。'}</p>
+              {candleHref && <p><a class="btn btn--primary" href={candleHref} rel="noopener" target="_blank">{lang === 'en' ? 'Light a candle' : '點一盞燈'}</a></p>}
             </section>
             <p class="mem-cal">
               <a class="link" href={icsHref} download>{lang === 'en' ? 'Add to calendar' : '加入行事曆'}</a>
