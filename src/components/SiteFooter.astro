@@ -59,6 +59,13 @@ const arrow = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
 <style is:global>
   /* the close: one ordinary button under the line, at its natural width (the old full-width bar read as broken) */
   .closing__cta > .closing__btn { align-self: flex-start; flex: none; min-height: var(--btn-h); }
+  /* desktop: footer.closing is fixed at one screen (100svh) in system.css, but the close
+     (heading + line + button) plus the link columns do not fit one short screen, so the
+     first grid row shrinks and the button overflows over the brand name below. Let the
+     footer grow past one screen when its content needs it (phone/tablet already do). */
+  @media (min-width: 1280px) {
+    footer.closing { height: auto; min-height: calc(var(--h, 1) * 100svh); }
+  }
   /* tablet: the link columns share the row evenly, the lede takes the first row */
   @media (min-width: 640px) and (max-width: 1023px) {
     .closing__links .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
